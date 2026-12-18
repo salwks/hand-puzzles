@@ -1,4 +1,4 @@
-// Solitaire chess scene: the 4x4 board and pieces with grab/carry/drop physics.
+// 마지막 한 말 scene: the 4x4 board and pieces with grab/carry/drop physics.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { buildPiece } from './pieces.js';

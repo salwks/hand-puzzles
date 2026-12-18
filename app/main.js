@@ -1,4 +1,4 @@
-// Solitaire chess: game state and rules-facing UI. Camera, hand input and the shared
+// 마지막 한 말: game state and rules-facing UI. Camera, hand input and the shared
 // chrome (drawer, toasts, intro) live in shell.js.
 import { CELLS, captures, allMoves, solve, generate } from './game.js';
 import { Scene3D } from './scene.js';

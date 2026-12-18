@@ -1,4 +1,4 @@
-// 주차장 탈출 (Parking Jam) rules engine: a 6×6 lot of cars and trucks that slide only along
+// 주차장 탈출 rules engine: a 6×6 lot of cars and trucks that slide only along
 // their own length; get the red car (A) to the exit on the right of its row. Reads boards in
 // Michael Fogleman's 36-character format, knows how far each car can slide, applies moves,
 // solves any position by breadth-first search (so hints and "minimum moves" are exact), and

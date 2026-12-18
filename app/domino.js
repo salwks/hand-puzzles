@@ -1,4 +1,4 @@
-// 도미노 미로: the game page. A puzzle from domino-logic.js goes on the 3D board (domino-scene.js).
+// 도미노 연쇄: the game page. A puzzle from domino-logic.js goes on the 3D board (domino-scene.js).
 // The player's dominoes are picked up by pinch or mouse and set on a free square (or back in the
 // tray); a quick tap, the wrist while holding (its angle since the pinch, snapped to 45° steps),
 // or the mouse wheel turns a piece. A tap on the start domino — or the 밀기 button — pushes it,

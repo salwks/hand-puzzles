@@ -700,9 +700,37 @@ body.parking .p-levels, body.laser .p-levels, body.domino .p-levels, body.hacker
   body.parking .dock button, body.match .dock button, body.laser .dock button, body.domino .dock button, body.hacker .dock button { width: auto; flex: 1; height: 52px; padding: 0 6px; gap: 6px; font-size: 12px; letter-spacing: 0.02em; }
 }
 
-/* 해커: which of the three phases you're in */
+/* 코드 요원: which of the three phases you're in */
 .h-phase { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
 .h-phase span { padding: 3px 8px; border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; }
 .h-phase span.on { color: var(--gold-hi); border-color: var(--gold); }
 .h-phase span.past { color: #7dffb4; border-color: rgba(125,255,180,0.4); }
 .h-phase i { font-style: normal; opacity: 0.5; }
+
+/* dev-only tools are hidden on the public site */
+body:not(.dev) .field:has(#tune-wilor), body:not(.dev) #log-status { display: none; }
+
+/* ---------- information pages and the site footer ---------- */
+body.doc, body.hub { user-select: text; -webkit-user-select: text; }
+body.doc { overflow: auto; }
+.doc-main { max-width: 760px; margin: 0 auto; padding: clamp(28px, 6vh, 72px) var(--pad) 40px; display: flex; flex-direction: column; gap: 28px; }
+.doc-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; }
+.doc-nav a, .site-foot a, .doc-main a { color: var(--gold-hi); text-decoration: none; }
+.doc-nav a:hover, .site-foot a:hover, .doc-main a:hover { text-decoration: underline; }
+.doc-main h1 { font-family: var(--serif); font-size: clamp(30px, 4vw, 44px); font-weight: 400; letter-spacing: 0.04em; }
+.doc-main h2 { font-family: var(--serif); font-size: 22px; font-weight: 400; margin-top: 12px; color: var(--ivory); }
+.doc-main h3 { font-size: 16px; font-weight: 500; margin: 8px 0 0; color: var(--gold-hi); }
+.doc-main p, .doc-main li { font-size: 15px; line-height: 1.85; color: #cfc7b8; }
+.doc-main ul, .doc-main ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+.doc-main section { display: flex; flex-direction: column; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.doc-main .meta { font-size: 13px; color: var(--muted); }
+.doc-main table { border-collapse: collapse; font-size: 14px; }
+.doc-main td, .doc-main th { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; color: #cfc7b8; }
+.site-foot { width: 100%; max-width: 1240px; margin: 0 auto; padding: 28px var(--pad) 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; font-size: 13px; color: var(--muted); }
+.ad { display: none; width: 100%; max-width: 970px; margin: 0 auto; min-height: 100px; text-align: center; }
+.ad.on { display: block; }
+.ad .ad-label { display: block; font-size: 11px; letter-spacing: 0.2em; color: var(--muted); margin-bottom: 6px; }
+.hub-intro { max-width: 860px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+.hub-intro p { font-size: 15px; line-height: 1.85; color: var(--muted); }
+.start .legal { margin-top: 6px; }
+.start .legal a { color: var(--gold-hi); }

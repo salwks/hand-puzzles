@@ -2,7 +2,7 @@
 
 웹캠 핸드 트래킹(MediaPipe)으로 만든 3D 손으로 말과 조각을 집어 옮기는 퍼즐 모음. Three.js 3D, 마우스/터치도 지원.
 
-- **솔리테어 체스** (`chess.html`) — 4×4 판에서 매 수마다 반드시 말을 잡아 하나만 남긴다.
+- **마지막 한 말** (`chess.html`) — 4×4 판에서 매 수마다 반드시 말을 잡아 하나만 남긴다.
 - **다섯 칸** (`penta.html`) — 펜토미노 조각을 돌리고 뒤집어 5×N 판을 빈칸 없이 채운다.
   - 회전: 집은 채 손목 비틀기(1.6배 증폭, 90° 스냅) · 마우스 휠 · R/Q/E · 도크 버튼
   - 뒤집기: 집은 채 손을 뒤집기(손바닥↔손등, 2D 관절 배치의 부호로 판정) · 우클릭 · F · 도크 버튼
@@ -12,11 +12,22 @@
 - **물놀이** (`water.html`) — 물이 든 수조를 손으로 휘젓는 놀이. WebGPU에서는 [Splash](https://github.com/matsuoka-601/Splash)(MIT, `vendor/splash/`)의 입자 물(MLS-MPM), 그 밖에서는 얕은 물 방정식 수면 버전. 배경 스카이박스: three.js 예제 "Bridge2" (Emil Persson, aka Humus, http://www.humus.name — 출처 표기 조건으로 무료).
 - **궤도 방어** (`orbit.html`) — 가운데 우주선으로 사방에서 돌진하는 적(15종)과 스테이지 보스(5종)를 막는 슈팅. 펴진 손의 손목 각도로 포신을 겨누는 다이얼 조작(±90° → 360°), 레이저 자동 연사, 주먹 = EMP. 규칙 엔진 `app/orbit-logic.js`, 테스트 `tools/test-orbit-logic.mjs`. 효과음: Kenney "Sci-fi Sounds"·"Digital Audio" (CC0, `assets/sfx/orbit/`).
 - **성냥개비** (`match.html`) — 7세그먼트 수식(+ − × =)과 정사각형·삼각형 도형 퍼즐. 성냥을 핀치로 집어 옮기고, 정답이면 성냥 머리에 불이 붙음. 문제는 시드로 무한 생성되고 모든 답을 전수 탐색으로 검증(정확히 k번 이동, 답 1~2개), 단계 5개. 규칙 엔진 `app/match-logic.js`, 테스트 `tools/test-match-logic.mjs`. 성냥 긋는·타는 소리: BigSoundBank (CC0, `assets/sfx/match/`).
-- **주차장 탈출** (`parking.html`) — 6×6 슬라이딩 퍼즐: 차를 집어 제 방향으로만 밀어 빨간 차를 출구로. 문제는 Michael Fogleman의 Rush Hour 데이터베이스(MIT, https://github.com/fogleman/rush)에서 단계별로 고른 2,659개(`tools/pick-parking.mjs` → `app/parking-db.js`), 최소 수·힌트는 브라우저 안 BFS 풀이기. 규칙 엔진 `app/parking-logic.js`, 테스트 `tools/test-parking-logic.mjs`. 실물 보드게임처럼 밝은 회색 플라스틱 판(솟은 칸 타일, 오른쪽 셋째 줄 출구, 앞쪽 서랍의 문제 카드)과 옆모습을 조형한 광택 플라스틱 승용차·골 파인 짐칸 트럭. 조명: Poly Haven "Studio Small 09" HDRI (CC0, `assets/hdri/`).
-- **레이저 미로** (`laser.html`) — ThinkFun Laser Maze 규칙의 5×5 빛 꺾기 퍼즐: 조각(목표·거울, 양면 거울, 빔 분할기, 통과점, 칸 막이)을 핀치로 놓고, 살짝 집었다 놓거나 손목을 비틀어 돌립니다. 빛은 실시간으로 추적. 문제는 빛을 따라가는 탐색으로 즉석 생성하며 답이 하나뿐인 것만 냅니다(입문·초급·중급·고급). 규칙 엔진 `app/laser-logic.js`, 테스트 `tools/test-laser-logic.mjs`(무차별 대입과 대조). 조명·책상은 주차장 탈출과 공유(`app/studio.js`).
-- **도미노 미로** (`domino.html`) — ThinkFun Domino Maze에서 착안한 6×6 도미노 사슬 퍼즐(규칙은 자체 정의): 8방향 도미노는 45°까지만 꺾어 이어지고, 회전판은 90° 꺾고, 막이에서 멈춥니다. 목표물 I·II·III을 순서대로, 도미노는 모두 쓰러뜨리면 성공. 도미노를 핀치로 세우고 살짝 집었다 놓거나 손목을 비틀어 45°씩 돌린 뒤, 빨간 시작 도미노를 살짝 집어 밉니다. 문제는 사슬을 따라가는 탐색으로 즉석 생성하며 답이 하나뿐인 것만 냅니다. 규칙 엔진 `app/domino-logic.js`, 테스트 `tools/test-domino-logic.mjs`(무차별 대입과 대조).
-- **해커** (`hacker.html`) — ThinkFun Hacker에서 착안한 코딩 퍼즐(규칙은 자체 정의): 5×5 판에서 요원이 프로그램 칸의 이동 타일을 한 박자씩 실행하고, 2×2 회전 발판은 정해진 박자에 저절로 돕니다. 작성(문서를 줍고 출구로) → 해킹(타일 순서는 그대로, 좌우로만 밀어 바이러스로) → 방어(붙은 두 타일을 연결해 모든 해킹 차단)의 세 단계. 타일은 핀치로 옮기고 밉니다. 문제는 즉석 생성하며, 어떤 정답 프로그램으로 풀어도 해킹과 방어가 가능한 것만 냅니다. 규칙 엔진 `app/hacker-logic.js`, 테스트 `tools/test-hacker-logic.mjs`(무차별 대입과 대조).
+- **주차장 탈출** (`parking.html`) — 6×6 슬라이딩 퍼즐: 차를 집어 제 방향으로만 밀어 빨간 차를 출구로. 문제는 Michael Fogleman의 슬라이딩 블록 퍼즐 데이터베이스(MIT, https://github.com/fogleman/rush)에서 단계별로 고른 2,659개(`tools/pick-parking.mjs` → `app/parking-db.js`), 최소 수·힌트는 브라우저 안 BFS 풀이기. 규칙 엔진 `app/parking-logic.js`, 테스트 `tools/test-parking-logic.mjs`. 밝은 회색 플라스틱 판(솟은 칸 타일, 오른쪽 셋째 줄 출구, 앞쪽 서랍의 문제 카드)과 옆모습을 조형한 광택 플라스틱 승용차·골 파인 짐칸 트럭. 조명: Poly Haven "Studio Small 09" HDRI (CC0, `assets/hdri/`).
+- **빛의 길** (`laser.html`) — 5×5 빛 꺾기 퍼즐: 조각(목표·거울, 양면 거울, 빔 분할기, 통과점, 칸 막이)을 핀치로 놓고, 살짝 집었다 놓거나 손목을 비틀어 돌립니다. 빛은 실시간으로 추적. 문제는 빛을 따라가는 탐색으로 즉석 생성하며 답이 하나뿐인 것만 냅니다(입문·초급·중급·고급). 규칙 엔진 `app/laser-logic.js`, 테스트 `tools/test-laser-logic.mjs`(무차별 대입과 대조). 조명·책상은 주차장 탈출과 공유(`app/studio.js`).
+- **도미노 연쇄** (`domino.html`) — 6×6 도미노 사슬 퍼즐: 8방향 도미노는 45°까지만 꺾어 이어지고, 회전판은 90° 꺾고, 막이에서 멈춥니다. 목표물 I·II·III을 순서대로, 도미노는 모두 쓰러뜨리면 성공. 도미노를 핀치로 세우고 살짝 집었다 놓거나 손목을 비틀어 45°씩 돌린 뒤, 빨간 시작 도미노를 살짝 집어 밉니다. 문제는 사슬을 따라가는 탐색으로 즉석 생성하며 답이 하나뿐인 것만 냅니다. 규칙 엔진 `app/domino-logic.js`, 테스트 `tools/test-domino-logic.mjs`(무차별 대입과 대조).
+- **코드 요원** (`hacker.html`) — 3단계 코딩 퍼즐: 5×5 판에서 요원이 프로그램 칸의 이동 타일을 한 박자씩 실행하고, 2×2 회전 발판은 정해진 박자에 저절로 돕니다. 작성(문서를 줍고 출구로) → 침투(타일 순서는 그대로, 좌우로만 밀어 바이러스로) → 방어(붙은 두 타일을 연결해 모든 해킹 차단)의 세 단계. 타일은 핀치로 옮기고 밉니다. 문제는 즉석 생성하며, 어떤 정답 프로그램으로 풀어도 침투와 방어가 가능한 것만 냅니다. 규칙 엔진 `app/hacker-logic.js`, 테스트 `tools/test-hacker-logic.mjs`(무차별 대입과 대조).
 - `index.html` — 게임 선택 화면.
+
+## 공개 사이트 (game.salwks.com)
+
+GitHub Pages로 배포한다(`.github/workflows/pages.yml`: main에 푸시하면 사이트 파일만 모아 올린다).
+
+- 도메인: `CNAME` = `game.salwks.com`. DNS에 `game` → `salwks.github.io` CNAME 레코드가 필요하다.
+- 광고: Google AdSense. 승인 후 `node tools/set-site.mjs --adsense ca-pub-… --slot-hub … --slot-guide … --email …`
+  → `app/site-config.js`, `ads.txt`, 각 페이지의 확인용 메타 태그가 채워진다. 설정 전에는 광고 코드가 아예 실리지 않는다.
+- 광고는 게임 목록(`index.html`)과 게임 방법(`guide.html`)에만 둔다. 게임 화면에는 손 커서·핀치 클릭이 광고에 닿지 않도록 광고를 두지 않는다(자동 광고를 켤 때도 게임 페이지는 제외할 것).
+- 정책 페이지: `about.html`, `guide.html`, `privacy.html`, `terms.html`, `credits.html`(외부 자료 라이선스), `404.html`, `sitemap.xml`, `robots.txt`.
+- 진단 로그와 WiLoR 보정은 localhost에서만 켜지고, 공개 사이트에서는 보정 패널에서도 숨겨진다.
 
 ## 실행
 
@@ -38,7 +49,7 @@ python3 serve.py
 - `app/materials.js` — 절차적 PBR 재질: 니스 칠한 나무(색·범프 맵), 상아, 가죽, 접촉 그림자
 - `app/log.js`, `tools/analyze_log.py` — 진단 로그
 
-솔리테어 체스
+마지막 한 말
 - `app/game.js` — 규칙, DFS 솔버, 퍼즐 생성기 · `app/pieces.js` — 3D 말 · `app/scene.js` — 체스 씬 · `app/main.js` — 게임
 
 다섯 칸

@@ -1,5 +1,5 @@
 // Photo-studio lighting and a pale desk, shared by the scenes that show glossy plastic pieces
-// (주차장 탈출, 레이저 미로). A studio HDRI (Poly Haven "Studio Small 09", CC0) lights the scene and
+// (주차장 탈출, 빛의 길). A studio HDRI (Poly Haven "Studio Small 09", CC0) lights the scene and
 // is what the clear coat reflects; the stage's lamp stays only as a faint key for soft contact
 // shadows. Neutral tone mapping keeps colours clean (ACES flattened them to haze), and no fog.
 import * as THREE from 'three';
@@ -31,7 +31,7 @@ export function studioLight(stage, { lampScale = 4.6, envIntensity = 0.75 } = {}
 }
 
 /**
- * The pieces sit on a pale matte desk, as in photos of the real games. The desk is lightest in
+ * The pieces sit on a pale matte desk, like a real tabletop. The desk is lightest in
  * the middle and darkens towards the edges of the view, so the HUD in the corners stays readable.
  */
 export function lightDesk(stage, { centre = '#d9d3c8', mid = '#cfc8bb' } = {}) {

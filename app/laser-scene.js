@@ -1,4 +1,4 @@
-// 레이저 미로: the 3D board, modelled on the real puzzle — a black 5×5 board with a well for every
+// 빛의 길: the 3D board, in the style of a plastic board game — a black 5×5 board with a well for every
 // square, translucent coloured tokens with the mirror inside them, and a red beam that is traced
 // live as tokens move. The tokens the player places wait in a tray at the front.
 // Square (r, c) sits at world (c − 2, ·, r − 2): row 0 is the far side, north is −z.
@@ -16,7 +16,7 @@ const X = (c) => c - (N - 1) / 2;
 const Z = (r) => r - (N - 1) / 2;
 const HINT = 0x2fae7f;
 
-// the real set's colours
+// bright toy colours
 const COLORS = { laser: 0x2a2a2e, target: 0x8a4fd8, double: 0x2f7fe8, splitter: 0x2fbf6a, check: 0xf2c21b, block: 0x1c1c1f };
 export const NAMES = { laser: '레이저', target: '목표·거울', double: '양면 거울', splitter: '빔 분할기', check: '통과점', block: '칸 막이' };
 

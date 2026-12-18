@@ -1,4 +1,4 @@
-// 해커: the 3D board. A dark circuit board of 5×5 squares with server racks (walls), revolving
+// 코드 요원: the 3D board. A dark circuit board of 5×5 squares with server racks (walls), revolving
 // platforms (glowing discs that turn a quarter on their beats, carrying what's on them), the agent,
 // the data chip, the exit portal, the virus and the alarm. In front, the program: a row of T slots
 // (each marked with the platforms that turn on that beat) and, below it, the supply of move tiles.

@@ -1,4 +1,4 @@
-// 주차장 탈출: the 3D board, modelled on the real puzzle — a pale grey plastic tray with a
+// 주차장 탈출: the 3D board, in the style of a plastic board game — a pale grey plastic tray with a
 // raised tile for every cell, a rounded rim with the exit cut into the right of the third row, a
 // challenge card in the drawer at the front, and glossy moulded plastic cars (hood, windscreen,
 // roof, boot) and trucks (cab and ribbed box). A picked-up car lifts and a rail lights the cells
@@ -12,7 +12,7 @@ import { studioLight, lightDesk } from './studio.js';
 
 const TOP = 0.16;        // tile surface height
 const LIFT = 0.28;       // how high a held car rides
-// the real set's colours: only the escape car is red
+// bright toy colours: only the escape car is red
 const CAR_COLORS = [0x8fd46a, 0xf08a24, 0x2bc3c9, 0xf28fb8, 0x1f3f9e, 0x7b4fc2, 0xc6d12b, 0x2a2a2e, 0xe8d3a8, 0x5c7a2c, 0x7a4a2a];
 const TRUCK_COLORS = [0xf2c21b, 0x8a5ad0, 0x2f63d8, 0x22a58f];
 const RED = 0xd8231c;
@@ -120,7 +120,7 @@ class Car {
   }
 }
 
-/** The challenge card in the drawer: the puzzle's layout, like the printed cards of the real set. */
+/** The challenge card in the drawer: the puzzle's layout, like a printed puzzle card. */
 function cardTexture(pos, label, best) {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 360;

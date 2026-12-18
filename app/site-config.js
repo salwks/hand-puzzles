@@ -1,0 +1,12 @@
+// Site settings for the public site (game.salwks.com). Set them with
+//   node tools/set-site.mjs --adsense ca-pub-XXXXXXXXXXXXXXXX [--slot-hub 123] [--slot-guide 456] [--email you@example.com]
+// which also writes ads.txt and the AdSense verification tag into the pages.
+// Until an AdSense client is set, no ad code loads and the ad boxes stay hidden.
+window.SITE = {
+  name: '손으로 두는 퍼즐',
+  url: 'https://game.salwks.com',
+  adsenseClient: '',            // ca-pub-…
+  slots: { hub: '', guide: '' }, // display ad unit ids (data-ad-slot)
+  contactEmail: '',             // shown on the policy pages; empty → GitHub issues
+  issues: 'https://github.com/salwks/hand-puzzles/issues',
+};

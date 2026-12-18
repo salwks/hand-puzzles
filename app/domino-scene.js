@@ -1,4 +1,4 @@
-// 도미노 미로: the 3D board. A pale plastic board with a socket for each of the 6×6 squares;
+// 도미노 연쇄: the 3D board. A pale plastic board with a socket for each of the 6×6 squares;
 // glossy plastic dominoes with an arrow on top (the start one red), numbered target towers,
 // pivots with a turning arm, grey blockers. Pushing plays the chain with the times the rules
 // engine worked out: each piece tips over its front edge and rests against the next. The

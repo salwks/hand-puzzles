@@ -1,4 +1,4 @@
-// 해커: the game page, three phases per puzzle (hacker-logic.js on hacker-scene.js).
+// 코드 요원: the game page, three phases per puzzle (hacker-logic.js on hacker-scene.js).
 //   작성: carry move tiles from the supply into the program slots, then 실행 to watch the agent.
 //   해킹: slide tiles left or right (never past each other; locked ones stay) so the agent walks
 //         into the virus instead.

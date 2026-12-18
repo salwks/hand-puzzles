@@ -1,0 +1,35 @@
+# Publishes the game site to GitHub Pages (game.salwks.com) on every push to main.
+# Only the files the site serves are published: no tools, logs, dev servers or notes.
+name: Deploy site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp *.html style.css CNAME robots.txt sitemap.xml .nojekyll _site/
+          [ -f ads.txt ] && cp ads.txt _site/ || true
+          cp -r app assets _site/
+          mkdir -p _site/vendor/splash && cp vendor/splash/splash-tank.js vendor/splash/LICENSE _site/vendor/splash/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

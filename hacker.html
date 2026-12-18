@@ -3,11 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>해커</title>
+  <title>코드 요원 · 손으로 두는 퍼즐</title>
+  <meta name="description" content="이동 타일로 요원을 움직이는 3단계 코딩 퍼즐: 프로그램 작성, 박자를 바꿔 침투, 연결로 방어.">
+  <link rel="canonical" href="https://game.salwks.com/hacker.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="손으로 두는 퍼즐">
+  <meta property="og:title" content="코드 요원 · 손으로 두는 퍼즐">
+  <meta property="og:description" content="이동 타일로 요원을 움직이는 3단계 코딩 퍼즐: 프로그램 작성, 박자를 바꿔 침투, 연결로 방어.">
+  <meta property="og:url" content="https://game.salwks.com/hacker.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="hacker">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,13 +35,13 @@
     </defs>
   </svg>
 
-  <canvas id="stage" aria-label="해커 판"></canvas>
+  <canvas id="stage" aria-label="코드 요원 판"></canvas>
 
   <div id="app">
     <header id="hud">
       <a class="back" href="./"><svg class="icon"><use href="#i-back"/></svg><span>게임 선택</span></a>
-      <div class="overline">HACKER</div>
-      <h1>해커</h1>
+      <div class="overline">CODE AGENT</div>
+      <h1>코드 요원</h1>
       <div class="hud-tools"><div id="h-levels" class="p-levels"></div><button id="b-sound" class="btn small sound-toggle" aria-label="소리 켜기/끄기"></button></div>
       <dl class="stats">
         <div><dt>실행</dt><dd><span id="h-runs">0</span><small>번</small></dd></div>
@@ -121,8 +129,8 @@
 
   <section id="modal-start" class="start">
     <div class="start-copy">
-      <div class="overline">HACKER</div>
-      <h2>해커</h2>
+      <div class="overline">CODE AGENT</div>
+      <h2>코드 요원</h2>
       <div class="ornament"><i class="gem"></i></div>
       <p class="lead">명령 타일로 요원을 움직이는 코딩 퍼즐.<br>짜고, 뚫고, 막는 세 단계로 이어집니다.</p>
       <ol class="steps">
@@ -134,7 +142,8 @@
         <button id="btn-start-cam" class="btn primary"><svg class="icon"><use href="#i-camera"/></svg><span>카메라로 시작</span></button>
         <button id="btn-start-mouse" class="btn"><svg class="icon"><use href="#i-mouse"/></svg><span>마우스로 시작</span></button>
       </div>
-      <p class="fine">ThinkFun의 보드게임 Hacker에서 착안한 규칙이며, 문제는 어떤 정답으로 풀어도 해킹과 방어가 가능한 것만 즉석에서 만듭니다. 영상은 기기 밖으로 전송되지 않습니다.</p>
+      <p class="fine">문제는 어떤 정답으로 풀어도 해킹과 방어가 가능한 것만 즉석에서 만듭니다. 영상은 기기 밖으로 전송되지 않습니다.</p>
+      <p class="fine legal"><a href="./">게임 목록</a> · <a href="guide.html">게임 방법</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="credits.html">저작권 표기</a></p>
     </div>
   </section>
 

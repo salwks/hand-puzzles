@@ -1,4 +1,4 @@
-// Solitaire Chess rules, solver and puzzle generator.
+// 마지막 한 말 (chess capture puzzle) rules, solver and puzzle generator.
 // Board: array of 16 cells (row-major, row 0 = top), each null or one of 'KQRBNP'.
 // Every move must capture. Pawns capture diagonally upward and never promote.
 

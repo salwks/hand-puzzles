@@ -1,4 +1,4 @@
-// 레이저 미로 (Laser Maze) rules engine: a 5×5 board, one laser, and tokens that bend, split or
+// 빛의 길 rules engine: a 5×5 board, one laser, and tokens that bend, split or
 // catch its beam. A puzzle gives some tokens already on the board (a few with their direction
 // left open), tokens to add, and how many targets must light. Solved when exactly that many
 // targets are lit, every token is touched by the beam, no beam hits a token's blocked side, and

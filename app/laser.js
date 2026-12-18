@@ -1,4 +1,4 @@
-// 레이저 미로: the game page. A puzzle from laser-logic.js goes on the 3D board (laser-scene.js).
+// 빛의 길: the game page. A puzzle from laser-logic.js goes on the 3D board (laser-scene.js).
 // The player's tokens are picked up by pinch or mouse and put on a free square (or back in the
 // tray); a quick tap, a wrist twist while holding (a ratchet: each clear twist is one quarter
 // turn, as in 펜토미노), or the mouse wheel turns a token. The beam is traced live, including

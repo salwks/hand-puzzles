@@ -1,5 +1,4 @@
-// 해커 (Hacker) rules engine: a coding puzzle in three phases, inspired by ThinkFun's Hacker (the
-// exact rules here are ours). A 5×5 board holds an agent, a data file, an exit, a virus, maybe an
+// 코드 요원 rules engine: a coding puzzle in three phases. A 5×5 board holds an agent, a data file, an exit, a virus, maybe an
 // alarm, some server racks (walls) and revolving platforms: 2×2 blocks that turn a quarter on their
 // own at scheduled beats, carrying whatever stands on them. The program is a row of T slots; each
 // slot is empty (the agent waits a beat) or holds a move tile (↑ → ↓ ←). Beat t: the agent runs

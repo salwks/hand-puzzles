@@ -1,6 +1,6 @@
-// 도미노 미로 (Domino Maze) rules engine: a 6×6 board, a start domino, and a chain to build so
+// 도미노 연쇄 rules engine: a 6×6 board, a start domino, and a chain to build so
 // that pushing the start knocks the targets down in order (I, then II, then III) and every
-// domino on the board falls. Inspired by ThinkFun's Domino Maze; the exact rules here are ours:
+// domino on the board falls. The rules:
 //
 //   Directions are the 8 compass points, 0 = north (row − 1), clockwise in 45° steps.
 //   A falling piece knocks whatever stands on the square next to it in the way it falls.

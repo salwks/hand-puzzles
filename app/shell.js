@@ -256,6 +256,8 @@ export function createShell({ scene, gameId }) {
     document.body.classList.remove('intro');
     scene.setShift(0);
   }
+  // dev-only tools (WiLoR server, diagnostic log) are shown only when served from this machine
+  document.body.classList.toggle('dev', ['localhost', '127.0.0.1'].includes(location.hostname));
   document.body.classList.add('intro');
   scene.setShift(introShift(), true);
   window.addEventListener('resize', () => { if (!el.modalStart.hidden) scene.setShift(introShift(), true); });
