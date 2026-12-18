@@ -1,6 +1,6 @@
 // 코드 요원: the 3D board. A dark circuit board of 5×5 squares with server racks (walls), revolving
 // platforms (glowing discs that turn a quarter on their beats, carrying what's on them), the agent,
-// the data chip, the exit portal, the virus and the alarm. In front, the program: a row of T slots
+// the key card, the exit portal, the trap and the alarm. In front, the program: a row of T slots
 // (each marked with the platforms that turn on that beat) and, below it, the supply of move tiles.
 // Square (r, c) sits at world (c − 2, ·, r − 2 − BOARD_Z); row 0 is the far side, north is −z.
 import * as THREE from 'three';
@@ -228,17 +228,16 @@ export class HackerScene extends Stage {
     g.add(body, head, visor);
     return g;
   }
+  /** The key card the agent must pick up: a gold card with a chip, standing on a little stand. */
   makeData() {
     const g = new THREE.Group();
-    const chip = rounded(0.4, 0.06, 0.3, plastic(0x1c2230), 0.02);
-    chip.position.y = 0.32;
-    for (let k = 0; k < 5; k++) for (const sz of [-1, 1]) {
-      const pin = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 0.07), plastic(0xd9b45a, { metalness: 0.9, roughness: 0.2 }));
-      pin.position.set(-0.14 + k * 0.07, 0.31, sz * 0.18); g.add(pin);
-    }
-    const lab = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.012, 0.14), glowing(0xffc94d, 1.3));
-    lab.position.y = 0.356;
-    g.add(chip, lab);
+    const card = rounded(0.36, 0.24, 0.025, plastic(0xf2c94c, { metalness: 0.3, roughness: 0.3 }), 0.02);
+    card.position.y = 0.34;
+    const chip = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.06, 0.03), plastic(0x8a6d2b, { metalness: 0.8, roughness: 0.25 }));
+    chip.position.set(-0.09, 0.35, 0);
+    const stripe = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.035, 0.028), glowing(0x2f6fdb, 0.8));
+    stripe.position.y = 0.42;
+    g.add(card, chip, stripe);
     g.userData.spin = true;
     return g;
   }
@@ -252,19 +251,20 @@ export class HackerScene extends Stage {
     g.userData.pulse = pad;
     return g;
   }
+  /** The trap: a dark pit in the floor ringed with hazard stripes. */
   makeVirus() {
     const g = new THREE.Group();
-    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 1), glowing(0xff3b6b, 1.1));
-    core.position.y = 0.36; core.castShadow = true;
-    g.add(core);
-    for (let k = 0; k < 12; k++) {
-      const sp = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.14, 8), glowing(0xff7a9a, 0.8));
-      const v = new THREE.Vector3().setFromSphericalCoords(0.24, Math.acos(1 - 2 * ((k + 0.5) / 12)), k * 2.4);
-      sp.position.copy(v).add(new THREE.Vector3(0, 0.36, 0));
-      sp.lookAt(new THREE.Vector3(0, 0.36, 0)); sp.rotateX(-Math.PI / 2);
-      g.add(sp);
-    }
-    g.userData.spin = true;
+    const pit = new THREE.Mesh(new THREE.CircleGeometry(0.34, 40), new THREE.MeshBasicMaterial({ color: 0x05070a }));
+    pit.rotation.x = -Math.PI / 2; pit.position.y = 0.012;
+    const stripes = canvasTex(128, (gg, s2) => {
+      for (let k = 0; k < 16; k++) { gg.fillStyle = k % 2 ? '#141414' : '#ffb020'; gg.beginPath(); gg.moveTo(s2 / 2, s2 / 2); gg.arc(s2 / 2, s2 / 2, s2 / 2, (k * Math.PI) / 8, ((k + 1) * Math.PI) / 8); gg.fill(); }
+    });
+    const ringM = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.44, 48), new THREE.MeshStandardMaterial({ map: stripes, roughness: 0.5 }));
+    ringM.rotation.x = -Math.PI / 2; ringM.position.y = 0.01;
+    const glow = new THREE.Mesh(new THREE.CircleGeometry(0.3, 40), new THREE.MeshBasicMaterial({ color: 0xff3b2f, transparent: true, opacity: 0.25, depthWrite: false }));
+    glow.rotation.x = -Math.PI / 2; glow.position.y = 0.014;
+    g.add(pit, ringM, glow);
+    g.userData.pulse = glow;
     return g;
   }
   makeAlarm() {

@@ -1,6 +1,6 @@
 // 코드 요원: the game page, three phases per puzzle (hacker-logic.js on hacker-scene.js).
 //   작성: carry move tiles from the supply into the program slots, then 실행 to watch the agent.
-//   해킹: slide tiles left or right (never past each other; locked ones stay) so the agent walks
+//   교란: slide tiles left or right (never past each other; locked ones stay) so the agent walks
 //         into the virus instead.
 //   방어: pinch the link between two tiles that run back to back; if no sliding can reach the
 //         virus any more, the program is safe.
@@ -15,9 +15,9 @@ const $ = (sel) => document.querySelector(sel);
 const SAVE_KEY = 'hacker-progress';
 const MOVE = 0.25; // squares of hand/mouse travel before a press becomes a carry
 const UNLOCK = 3;
-const PHASES = { code: '작성', hack: '해킹', fix: '방어', done: '완료' };
+const PHASES = { code: '작성', hack: '교란', fix: '방어', done: '완료' };
 const WHY = {
-  alarm: '<b>경보</b>가 울렸습니다', virus: '<b>바이러스</b>에 감염됐습니다',
+  alarm: '<b>경보</b>가 울렸습니다', virus: '<b>함정</b>에 빠졌습니다',
   lost: '프로그램이 끝났는데 <b>출구</b>에 닿지 못했습니다', escaped: '요원이 <b>출구</b>로 빠져나갔습니다',
 };
 
@@ -83,7 +83,7 @@ function passPhase() {
   scene.flare(0.35, 0.9);
   H.advance(g);
   log.event('phase', { from: was, to: g.phase });
-  toast(was === 'code' ? '작성 완료! 이제 같은 타일로 바이러스에 닿게 해킹하세요' : '해킹 성공! 이제 두 타일을 연결해 해킹을 막으세요', 2800);
+  toast(was === 'code' ? '작성 완료! 이제 같은 타일로 함정에 닿게 요원을 교란하세요' : '교란 성공! 이제 두 타일을 연결해 교란을 막으세요', 2800);
   setTimeout(() => {
     scene.placeStart();
     scene.syncTiles(g);
@@ -256,7 +256,7 @@ function win() {
   sfx('win2', { vol: 0.5 });
   specialFx();
   bigSay('보안 완료!');
-  $('#h-done-text').textContent = `${g.runs}번 실행해 작성·해킹·방어를 마쳤습니다${game.hints ? ` · 힌트 ${game.hints}번` : ''}`;
+  $('#h-done-text').textContent = `${g.runs}번 실행해 작성·교란·방어를 마쳤습니다${game.hints ? ` · 힌트 ${game.hints}번` : ''}`;
   const left = UNLOCK - prog.solved[L0];
   $('#h-done-note').innerHTML = opened ? `<b>${H.LEVELS[L0].name} 단계가 열렸습니다</b>`
     : L0 === prog.unlocked && L0 < H.LEVELS.length && left > 0 ? `${left}문제 더 풀면 다음 단계가 열립니다` : '';
@@ -280,11 +280,11 @@ function render() {
   else if (g.phase === 'code') {
     const left = g.tiles.filter((t) => t.slot === null).length;
     msg = last && !last.ok ? `${WHY[last.run.result]} — 타일을 다시 배치하세요`
-      : left ? `타일 <b>${left}개</b>를 칸에 넣어 요원이 <b>문서</b>를 줍고 <b>출구</b>로 가게 하세요` : '준비됐으면 <b>실행</b>을 누르세요';
+      : left ? `타일 <b>${left}개</b>를 칸에 넣어 요원이 <b>열쇠 카드</b>를 줍고 <b>출구</b>로 가게 하세요` : '준비됐으면 <b>실행</b>을 누르세요';
   } else if (g.phase === 'hack') {
-    msg = last && !last.ok ? `${WHY[last.run.result]} — 타일을 좌우로 밀어 박자를 바꿔 보세요` : '타일을 <b>좌우로만</b> 밀어 요원이 <b>바이러스</b>에 닿게 하세요';
+    msg = last && !last.ok ? `${WHY[last.run.result]} — 타일을 좌우로 밀어 박자를 바꿔 보세요` : '타일을 <b>좌우로만</b> 밀어 요원이 <b>함정</b>에 닿게 하세요';
   } else if (g.phase === 'fix') {
-    msg = last?.fixFail ? `이 연결로는 아직 <b>${last.fixFail}가지</b> 방법으로 해킹됩니다 — 다른 연결을 고르세요` : '붙어 있는 두 타일 사이의 <b>연결 고리</b>를 집어 해킹을 막으세요';
+    msg = last?.fixFail ? `이 연결로는 아직 <b>${last.fixFail}가지</b> 방법으로 교란됩니다 — 다른 연결을 고르세요` : '붙어 있는 두 타일 사이의 <b>연결 고리</b>를 집어 교란을 막으세요';
   }
   $('#banner-text').innerHTML = msg;
   const busy = game.running || game.solved;

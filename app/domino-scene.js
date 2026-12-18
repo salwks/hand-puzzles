@@ -21,7 +21,8 @@ const yawOf = (o) => -o * Math.PI / 4; // 0 = north, clockwise in 45° steps
 const HINT = 0x2fae7f;
 
 export const NAMES = { start: '시작 도미노', domino: '도미노', target: '목표물', pivot: '회전판', block: '막이' };
-const ROMAN = ['', 'I', 'II', 'III'];
+// targets fall in traffic-light order: green, then yellow, then red; the cap shows 1–3 dots too
+const TARGET_HEX = ['', '#2fbf6a', '#f2c21b', '#e2402f'];
 
 const plastic = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.26, clearcoat: 0.7, clearcoatRoughness: 0.08, ...o });
 
@@ -44,9 +45,11 @@ const ARROW = canvasTex(128, (g, s) => {
   g.beginPath(); g.moveTo(s / 2, 10); g.lineTo(s - 22, 58); g.lineTo(s / 2 + 14, 58); g.lineTo(s / 2 + 14, s - 10); g.lineTo(s / 2 - 14, s - 10); g.lineTo(s / 2 - 14, 58); g.lineTo(22, 58); g.closePath(); g.fill();
 });
 const numeral = (k) => canvasTex(128, (g, s) => {
-  g.fillStyle = '#f7f3ea'; g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 4, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = '#2a2a2e'; g.lineWidth = 6; g.stroke();
-  g.fillStyle = '#2a2a2e'; g.font = 'bold 60px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ROMAN[k], s / 2, s / 2 + 4);
+  g.fillStyle = TARGET_HEX[k] ?? '#888'; g.beginPath(); g.arc(s / 2, s / 2, s / 2 - 4, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = '#f7f3ea'; g.lineWidth = 6; g.stroke();
+  g.fillStyle = '#f7f3ea';
+  const r = 13, xs = { 1: [0], 2: [-1, 1], 3: [-1.6, 0, 1.6] }[k] ?? [0];
+  for (const x of xs) { g.beginPath(); g.arc(s / 2 + x * 22, s / 2, r, 0, Math.PI * 2); g.fill(); }
 });
 const TURN_RING = canvasTex(128, (g, s) => {
   g.strokeStyle = '#f2d08a'; g.lineWidth = 8; g.lineCap = 'round';
@@ -59,7 +62,7 @@ const BLOT = canvasTex(128, (g, s) => {
   grd.addColorStop(0, 'rgba(0,0,0,0.8)'); grd.addColorStop(0.6, 'rgba(0,0,0,0.35)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
   g.fillStyle = grd; g.fillRect(0, 0, s, s);
 });
-const COLORS = { start: 0xd8231c, mine: 0x1f9e9a, fixed: 0x3a3d44, pivot: 0xf2c21b, block: 0x8c9096, target: [0, 0x2f63d8, 0x8a4fd8, 0xe8702a] };
+const COLORS = { start: 0xd8231c, mine: 0x1f9e9a, fixed: 0x3a3d44, pivot: 0xf2c21b, block: 0x8c9096, target: [0, 0x2fbf6a, 0xf2c21b, 0xe2402f] };
 
 /**
  * A piece: root (square) → yaw (its direction) → hinge (on the front edge at the floor) → body.

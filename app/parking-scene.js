@@ -1,7 +1,6 @@
-// 주차장 탈출: the 3D board, in the style of a plastic board game — a pale grey plastic tray with a
-// raised tile for every cell, a rounded rim with the exit cut into the right of the third row, a
-// challenge card in the drawer at the front, and glossy moulded plastic cars (hood, windscreen,
-// roof, boot) and trucks (cab and ribbed box). A picked-up car lifts and a rail lights the cells
+// 주차장 탈출: the 3D board — a toy parking lot: dark asphalt bays marked with white paint inside a
+// concrete kerb, the exit cut into the right of the third row, and glossy moulded toy cars (hood,
+// windscreen, roof, boot) and trucks (cab and ribbed box) in everyday car colours. A picked-up car lifts and a rail lights the cells
 // it can reach; the red car drives out through the exit when the puzzle is solved.
 // Cell (r, c) sits at world (c − 2.5, ·, r − 2.5): row 0 is the far side.
 import * as THREE from 'three';
@@ -13,16 +12,17 @@ import { studioLight, lightDesk } from './studio.js';
 const TOP = 0.16;        // tile surface height
 const LIFT = 0.28;       // how high a held car rides
 // bright toy colours: only the escape car is red
-const CAR_COLORS = [0x8fd46a, 0xf08a24, 0x2bc3c9, 0xf28fb8, 0x1f3f9e, 0x7b4fc2, 0xc6d12b, 0x2a2a2e, 0xe8d3a8, 0x5c7a2c, 0x7a4a2a];
-const TRUCK_COLORS = [0xf2c21b, 0x8a5ad0, 0x2f63d8, 0x22a58f];
+// everyday car colours (white, silver, graphite, sky, mint, sand, coral, slate, cream, steel)
+const CAR_COLORS = [0xf2f1ec, 0xb8bec6, 0x4a4f57, 0x7fb2e0, 0x86d3bb, 0xd8c29a, 0xef9a82, 0x5d7186, 0xf3e3b8, 0x8f9ba8];
+const TRUCK_COLORS = [0xe9ecef, 0x3f6e8f, 0xa7b3a0, 0x6b5f57];
 const RED = 0xd8231c;
 const X = (c) => c - (N - 1) / 2;
 const Z = (r) => r - (N - 1) / 2;
 
 // ---------- plastics ----------
 
-const trayPlastic = () => new THREE.MeshPhysicalMaterial({ color: 0xd4d7d6, roughness: 0.42, clearcoat: 0.25, clearcoatRoughness: 0.3 });
-const tilePlastic = () => new THREE.MeshPhysicalMaterial({ color: 0xe2e4e2, roughness: 0.38, clearcoat: 0.3, clearcoatRoughness: 0.25 });
+const trayPlastic = () => new THREE.MeshPhysicalMaterial({ color: 0xb9b3a8, roughness: 0.7, clearcoat: 0.05 }); // concrete kerb
+const tilePlastic = () => new THREE.MeshPhysicalMaterial({ color: 0x3a3d42, roughness: 0.85, clearcoat: 0 }); // asphalt
 const carPlastic = (color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.22, clearcoat: 0.7, clearcoatRoughness: 0.08, envMapIntensity: 1.1 });
 
 function rounded(w, h, d, mat, radius = 0.05) {
@@ -120,34 +120,6 @@ class Car {
   }
 }
 
-/** The challenge card in the drawer: the puzzle's layout, like a printed puzzle card. */
-function cardTexture(pos, label, best) {
-  const c = document.createElement('canvas');
-  c.width = 512; c.height = 360;
-  const g = c.getContext('2d');
-  g.fillStyle = '#f7f6f1'; g.fillRect(0, 0, 512, 360);
-  g.fillStyle = '#d8231c'; g.fillRect(0, 0, 512, 54);
-  g.fillStyle = '#fff'; g.font = 'bold 30px sans-serif'; g.fillText('주차장 탈출', 22, 38);
-  g.font = 'bold 26px sans-serif'; g.textAlign = 'right'; g.fillText(label, 490, 38); g.textAlign = 'left';
-  const S = 44, ox = 124, oy = 72;
-  g.fillStyle = '#c9ccca'; g.fillRect(ox - 8, oy - 8, S * 6 + 16, S * 6 + 16);
-  g.fillStyle = '#e6e8e6';
-  for (let r = 0; r < 6; r++) for (let q = 0; q < 6; q++) g.fillRect(ox + q * S + 2, oy + r * S + 2, S - 4, S - 4);
-  pos.cars.forEach((car, i) => {
-    const truck = car.len === 3;
-    const col = car.id === 'A' ? RED : truck ? TRUCK_COLORS[i % TRUCK_COLORS.length] : CAR_COLORS[i % CAR_COLORS.length];
-    g.fillStyle = '#' + new THREE.Color(col).getHexString();
-    const w = car.horiz ? car.len : 1, h = car.horiz ? 1 : car.len;
-    g.beginPath(); g.roundRect(ox + car.c * S + 4, oy + car.r * S + 4, w * S - 8, h * S - 8, 8); g.fill();
-  });
-  g.fillStyle = '#9a9d9b';
-  g.beginPath(); g.moveTo(ox + 6 * S + 10, oy + 2.5 * S - 10); g.lineTo(ox + 6 * S + 26, oy + 2.5 * S); g.lineTo(ox + 6 * S + 10, oy + 2.5 * S + 10); g.fill();
-  g.fillStyle = '#555'; g.font = '20px sans-serif'; g.fillText(`최소 ${best}수`, 22, 340);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
-  return t;
-}
 
 export class ParkingScene extends Stage {
   constructor(canvas) {
@@ -169,7 +141,7 @@ export class ParkingScene extends Stage {
     floor.position.y = 0.05;
     g.add(floor);
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
-      const t = rounded(0.9, 0.07, 0.9, tile, 0.025);
+      const t = rounded(1.0, 0.07, 1.0, tile, 0.01); // continuous asphalt; the paint marks the bays
       t.position.set(X(c), TOP - 0.035, Z(r));
       g.add(t);
     }
@@ -185,16 +157,14 @@ export class ParkingScene extends Stage {
     const ramp = rounded(1.1, 0.1, 1.04, tray, 0.03);
     ramp.position.set(N / 2 + 0.5, 0.05, Z(EXIT_ROW));
     g.add(ramp);
-    // the drawer at the front with this puzzle's card in it
-    const drawer = rounded(3.2, 0.14, 1.25, tray, 0.05);
-    drawer.position.set(0, 0.07, H + 0.95);
-    g.add(drawer);
-    this.card = new THREE.Mesh(new THREE.PlaneGeometry(2.9, 2.04), new THREE.MeshStandardMaterial({ roughness: 0.6 }));
-    this.card.rotation.x = -Math.PI / 2 + 0.55; // leaning back in its slot
-    this.card.position.set(0, 0.5, H + 0.9);
-    this.card.scale.setScalar(0.52);
-    this.card.castShadow = true;
-    g.add(this.card);
+    // white bay lines painted between the cells
+    const paint = new THREE.MeshBasicMaterial({ color: 0xeeeeea });
+    for (let k = 1; k < N; k++) {
+      const a = new THREE.Mesh(new THREE.PlaneGeometry(N - 0.1, 0.035), paint);
+      a.rotation.x = -Math.PI / 2; a.position.set(0, TOP + 0.002, k - N / 2); g.add(a);
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(0.035, N - 0.1), paint);
+      b.rotation.x = -Math.PI / 2; b.position.set(k - N / 2, TOP + 0.002, 0); g.add(b);
+    }
     this.scene.add(g);
     this.board = g;
     // the rail under a held car
@@ -209,12 +179,6 @@ export class ParkingScene extends Stage {
     this.bollards = [];
   }
 
-  /** Print this puzzle on the card in the drawer. */
-  setCard(pos, label, best) {
-    this.card.material.map?.dispose();
-    this.card.material.map = cardTexture(pos, label, best);
-    this.card.material.needsUpdate = true;
-  }
 
   // ---------- a position ----------
 
@@ -357,8 +321,8 @@ export class ParkingScene extends Stage {
     const tall = aspect < 0.9;
     const dist = Math.max(hw / (tanV * aspect * (tall ? 0.94 : 0.8)), (hd * Math.sin(el) + 0.8) / (tanV * 0.7), 8);
     const lift = tall ? dist * tanV * 0.28 : 0;
-    this.camera.position.set(0.5, Math.sin(el) * dist, Math.cos(el) * dist + 0.2 - lift);
-    this.camera.lookAt(0.5, 0, 0.35 - lift);
+    this.camera.position.set(0.5, Math.sin(el) * dist, Math.cos(el) * dist - 0.25 - lift);
+    this.camera.lookAt(0.5, 0, -0.1 - lift);
   }
 
   // ---------- frame ----------

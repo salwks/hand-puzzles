@@ -25,7 +25,7 @@ const TAP_HAND_MS = 1200;    // a pinch this short that ends where it started is
 const TAP_HAND_REACH = 0.9;  // …if the hand stayed within about a square
 const TAP_MOVE = 0.3;        // beyond this (squares) a press becomes a carry
 const UNLOCK = 3;
-const ROMAN = ['', 'I', 'II', 'III'];
+const ORDER = ['', '초록', '노랑', '빨강']; // targets fall green → yellow → red
 const WHY = {
   edge: '사슬이 <b>판 끝</b>에서 멈췄습니다',
   empty: '사슬이 <b>빈칸</b>에서 끊겼습니다',
@@ -328,7 +328,7 @@ function render() {
   if (!g) return;
   const st = D.status(g);
   $('#d-levels').innerHTML = D.LEVELS.map((lv, i) => `<button class="btn small tab" data-level="${i + 1}" aria-pressed="${prog.level === i + 1}" ${i + 1 > prog.unlocked ? `disabled title="앞 단계에서 ${UNLOCK}문제를 풀면 열립니다"` : ''}>${lv.name}</button>`).join('');
-  $('#d-order').textContent = ROMAN.slice(1, st.targets + 1).join(' → ');
+  $('#d-order').textContent = ORDER.slice(1, st.targets + 1).join(' → ');
   const placed = mine().filter((i) => g.tokens[i].r !== null).length;
   $('#d-placed').textContent = placed;
   $('#d-mine').textContent = ` / ${mine().length}`;
@@ -339,7 +339,7 @@ function render() {
   else if (game.push === 'playing') msg = '밀었습니다…';
   else if (game.push === 'down' && game.fail) {
     const f = game.fail;
-    msg = f.wrongOrder ? `목표물을 <b>${ROMAN.slice(1, f.targets + 1).join('→')}</b> 순서로 쓰러뜨려야 합니다`
+    msg = f.wrongOrder ? `목표물을 <b>${ORDER.slice(1, f.targets + 1).join('→')}</b> 순서로 쓰러뜨려야 합니다`
       : f.order.length < f.targets ? `${WHY[f.run.end?.why] ?? '사슬이 멈췄습니다'} — 목표물 ${f.order.length}/${f.targets}`
       : f.standing.length ? `목표물은 다 쓰러졌지만 <b>안 쓰러진 조각</b>이 ${f.standing.length}개 있습니다`
       : '사슬이 멈췄습니다';

@@ -17,7 +17,8 @@ const Z = (r) => r - (N - 1) / 2;
 const HINT = 0x2fae7f;
 
 // bright toy colours
-const COLORS = { laser: 0x2a2a2e, target: 0x8a4fd8, double: 0x2f7fe8, splitter: 0x2fbf6a, check: 0xf2c21b, block: 0x1c1c1f };
+// our own palette: warm coral targets, frosted-silver mirrors, aqua splitters, rose checkpoints
+const COLORS = { laser: 0x2e3440, target: 0xf06a4a, double: 0xc9d3de, splitter: 0x39c6d6, check: 0xe0559a, block: 0x4a5563 };
 export const NAMES = { laser: '레이저', target: '목표·거울', double: '양면 거울', splitter: '빔 분할기', check: '통과점', block: '칸 막이' };
 
 // ---------- materials ----------
@@ -26,6 +27,13 @@ const plastic = (color, o = {}) => new THREE.MeshPhysicalMaterial({ color, rough
 const acrylic = (color) => new THREE.MeshPhysicalMaterial({ color, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, opacity: 0.5, depthWrite: false, side: THREE.DoubleSide });
 const mirrorMat = () => new THREE.MeshStandardMaterial({ color: 0xe8ecf2, metalness: 1, roughness: 0.04 });
 const glassMat = () => new THREE.MeshPhysicalMaterial({ color: 0xcff5dd, metalness: 0.5, roughness: 0.05, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide });
+
+/** A round see-through puck (the tokens' body). */
+function puck(w, h, mat) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(w / 2, w / 2, h, 48), mat);
+  m.receiveShadow = true;
+  return m;
+}
 
 function rounded(w, h, d, mat, radius = 0.04) {
   const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, radius), mat);
@@ -86,7 +94,7 @@ class Token3D {
     this.mats.push(base.material);
     const add = (m, spin = true) => { m.userData.token = i; (spin ? this.spin : this.root).add(m); if (m.material && !this.mats.includes(m.material)) this.mats.push(m.material); return m; };
     const y = 0.06 + H / 2;
-    const diagonal = (mat, len = W * Math.SQRT2 - 0.06) => {
+    const diagonal = (mat, len = W - 0.04) => { // across the puck
       const m = rounded(len, H - 0.02, 0.035, mat, 0.012);
       m.rotation.y = -Math.PI / 4; // along "\": north-west to south-east
       m.position.y = y;
@@ -105,22 +113,24 @@ class Token3D {
         break;
       }
       case 'target': {
-        add(rounded(W, H, W, acrylic(col), 0.05)).position.y = y;
+        add(puck(W, H, acrylic(col))).position.y = y;
         diagonal(mirrorMat());
         // the target on the north face, the blocked east side solid
         this.face = new THREE.MeshStandardMaterial({ map: BULLSEYE, roughness: 0.5, emissive: 0xff2a1a, emissiveIntensity: 0 });
         const disc = add(new THREE.Mesh(new THREE.CircleGeometry(0.15, 32), this.face));
         disc.rotation.y = Math.PI; disc.position.set(0.05, BEAM_Y - TOP, -W / 2 - 0.004);
-        const wall = add(rounded(0.06, H, W, plastic(col), 0.02));
-        wall.position.set(W / 2 - 0.03, y, 0);
+        // the blocked east side: a solid shell around that part of the puck
+        const wall = add(new THREE.Mesh(new THREE.CylinderGeometry(W / 2 + 0.012, W / 2 + 0.012, H, 32, 1, true, Math.PI / 4, Math.PI / 2), plastic(col)));
+        wall.material.side = THREE.DoubleSide; wall.castShadow = true;
+        wall.position.y = y;
         break;
       }
       case 'double':
-        add(rounded(W, H, W, acrylic(col), 0.05)).position.y = y;
+        add(puck(W, H, acrylic(col))).position.y = y;
         diagonal(mirrorMat());
         break;
       case 'splitter':
-        add(rounded(W, H, W, acrylic(col), 0.05)).position.y = y;
+        add(puck(W, H, acrylic(col))).position.y = y;
         diagonal(glassMat());
         break;
       case 'check': {
@@ -222,13 +232,13 @@ export class LaserScene extends Stage {
 
   buildBoard() {
     const g = new THREE.Group();
-    const black = plastic(0x17181b, { roughness: 0.38, clearcoat: 0.4 });
+    const black = plastic(0x223247, { roughness: 0.4, clearcoat: 0.4 });
     const S = N + 0.5;
     // the board: a black slab whose top is a grid of raised walls around a well for each square
     const slab = rounded(S, TOP, S, black, 0.06);
     slab.position.y = TOP / 2;
     g.add(slab);
-    const wallH = 0.1, wallMat = plastic(0x222327, { roughness: 0.4 });
+    const wallH = 0.1, wallMat = plastic(0x2c4058, { roughness: 0.4 });
     for (let k = 0; k <= N; k++) {
       const along = rounded(N + 0.12, wallH, 0.1, wallMat, 0.03);
       along.position.set(0, TOP + wallH / 2, k - N / 2);
@@ -238,7 +248,7 @@ export class LaserScene extends Stage {
       g.add(across);
     }
     // a thin grey line in each well, like the printed squares
-    const floor = new THREE.MeshStandardMaterial({ color: 0x2c2d31, roughness: 0.7 });
+    const floor = new THREE.MeshStandardMaterial({ color: 0x31475f, roughness: 0.7 });
     for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
       const w = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 0.86), floor);
       w.rotation.x = -Math.PI / 2;
