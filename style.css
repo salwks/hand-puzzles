@@ -741,3 +741,12 @@ html.i18n-pending body { visibility: hidden; }
 .lang-select:hover { border-color: var(--gold); }
 .lang-select.in-hud { margin-left: 6px; }
 #hud > .hud-tools[data-lang-slot] { display: flex; gap: 6px; margin-top: 4px; }
+
+/* which inputs a game supports: camera hand tracking, mouse/touch */
+.game-card { position: relative; }
+.inputs { position: absolute; top: 14px; right: 14px; display: flex; gap: 6px; }
+.input-chip { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; color: var(--gold); background: rgba(13, 12, 10, 0.6); }
+.input-chip .icon, .input-legend .icon { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.input-legend { display: flex; gap: 18px; justify-content: center; font-size: 13px; color: var(--muted); }
+.input-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.input-legend .icon { color: var(--gold); }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="app/i18n-boot.js"></script>
-  <title>손으로 두는 퍼즐 — 웹캠 손 인식 3D 게임</title>
+  <title>Game Field — 웹캠 손 인식 3D 게임</title>
   <meta name="description" content="웹캠으로 손을 인식해 3D 말과 조각을 직접 집어 옮기는 무료 브라우저 게임 모음. 체스 퍼즐, 펜토미노, 마작, 고스톱, 슬라이딩 퍼즐, 성냥개비 퍼즐까지. 마우스로도 플레이.">
   <link rel="canonical" href="https://game.serious-lab.com/">
   <link rel="alternate" hreflang="ko" href="https://game.serious-lab.com/?lang=ko">
@@ -13,8 +13,8 @@
   <link rel="alternate" hreflang="x-default" href="https://game.serious-lab.com/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="손으로 두는 퍼즐">
-  <meta property="og:title" content="손으로 두는 퍼즐 — 웹캠 손 인식 3D 게임">
+  <meta property="og:site_name" content="Game Field">
+  <meta property="og:title" content="Game Field — 웹캠 손 인식 3D 게임">
   <meta property="og:description" content="웹캠으로 손을 인식해 3D 말과 조각을 직접 집어 옮기는 무료 브라우저 게임 모음. 체스 퍼즐, 펜토미노, 마작, 고스톱, 슬라이딩 퍼즐, 성냥개비 퍼즐까지. 마우스로도 플레이.">
   <meta property="og:url" content="https://game.serious-lab.com/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,9 +26,10 @@
   <main class="hub-main">
     <header class="hub-head">
       <div class="overline">HAND-PLAYED PUZZLES</div>
-      <h1>손으로 두는 퍼즐</h1>
+      <h1>Game Field</h1>
       <div class="ornament"><i class="gem"></i></div>
       <p class="lead">카메라 앞에서 손으로 말과 조각을 집어 옮깁니다. 마우스로도 할 수 있습니다.</p>
+      <p class="input-legend"><span><svg class="icon"><use href="#i-camera"/></svg>카메라 손 인식</span><span><svg class="icon"><use href="#i-mouse"/></svg>마우스·터치</span></p>
       <nav class="doc-nav" style="justify-content:center"><a href="guide.html">게임 방법</a><a href="about.html">소개</a></nav>
     </header>
 
@@ -49,6 +50,7 @@
             </g>
           </g>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">LAST PIECE</div>
         <h2>마지막 한 말</h2>
         <p>4×4 판에서 매 수마다 반드시 말을 잡아, 마지막 하나만 남기는 퍼즐.</p>
@@ -65,6 +67,7 @@
             <path d="M105 0h45v75h-15v-60h-30z" stroke="currentColor" opacity="0.7"/>
           </g>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">PENTA · PENTOMINO PUZZLE</div>
         <h2>다섯 칸</h2>
         <p>다섯 칸짜리 조각을 돌리고 뒤집어, 판을 빈칸 없이 채우는 퍼즐.</p>
@@ -80,6 +83,7 @@
             <path d="M118 44h10v14h-10z" stroke="var(--gold)"/>
           </g>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">MAHJONG · RIICHI</div>
         <h2>마작</h2>
         <p>AI 세 명과 치는 리치 마작 동풍전. 산에서 패를 집고, 하천에 버리고, 비틀어 리치.</p>
@@ -95,6 +99,7 @@
             <path d="M152 26l10-8M158 34l12-4" stroke="currentColor" opacity="0.6"/>
           </g>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">HWATU · GO-STOP</div>
         <h2>고스톱</h2>
         <p>AI 두 명과 치는 3인 고스톱. 화투를 집어 같은 달 위에 내려치고, 엄지 척은 고, 손바닥은 스톱.</p>
@@ -109,6 +114,7 @@
             <path d="M92 52h20" stroke="currentColor"/><path d="M101 52v-9" stroke="currentColor"/><circle cx="101" cy="40" r="2.5" stroke="currentColor"/>
           </g>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">WATER · TANK</div>
         <h2>물놀이</h2>
         <p>물이 가득 든 유리 수조. 손을 넣고 저으면 파도가 일고 거품이 생기고, 장난감 서퍼가 물결을 탑니다.</p>
@@ -126,6 +132,7 @@
             <path d="M150 53h22m-6-5l6 5-6 5" stroke="var(--gold)"/>
           </g>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">CAR ESCAPE</div>
         <h2>주차장 탈출</h2>
         <p>빽빽한 주차판에서 차들을 앞뒤로 밀어 길을 트고 빨간 차를 출구로. 최소 몇 수에 풀리는지 알고 있는 2,659문제.</p>
@@ -142,6 +149,7 @@
           <g fill="var(--ruby)"><circle cx="66" cy="38" r="3"/><circle cx="68" cy="82" r="3"/><circle cx="110" cy="61" r="3"/><circle cx="148" cy="54" r="3"/><circle cx="160" cy="40" r="3"/></g>
           <path d="M150 20c3 5 3 9 0 12-3-3-3-7 0-12z" fill="var(--gold)"/>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">MATCHSTICKS</div>
         <h2>성냥개비</h2>
         <p>성냥으로 된 틀린 식과 모자라거나 넘치는 도형. 성냥을 집어 옮겨 바로잡습니다. 문제는 끝없이 새로 만들어집니다.</p>
@@ -157,6 +165,7 @@
             <path d="M160 30l-9 6 3 3z" stroke="var(--ruby)"/><path d="M44 88l9-3-3-6z" stroke="var(--ruby)"/><path d="M52 34l8 4-1-7z" stroke="var(--sapphire)"/>
           </g>
         </svg>
+        <div class="inputs"><span class="input-chip" title="카메라 손 인식" aria-label="카메라 손 인식"><svg class="icon"><use href="#i-camera"/></svg></span><span class="input-chip" title="마우스·터치" aria-label="마우스·터치"><svg class="icon"><use href="#i-mouse"/></svg></span></div>
         <div class="overline">ORBIT DEFENSE</div>
         <h2>궤도 방어</h2>
         <p>가운데 우주선을 향해 사방에서 돌진하는 적 15종과 보스 다섯. 손목을 다이얼처럼 돌려 겨누면 레이저는 알아서 나갑니다.</p>
@@ -172,14 +181,14 @@
     </section>
   </main>
   <footer class="site-foot">
-    <span>© <span data-year>2026</span> 손으로 두는 퍼즐</span>
+    <span>© <span data-year>2026</span> Game Field</span>
     <a href="about.html">소개</a><a href="guide.html">게임 방법</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="credits.html">저작권 표기</a><a data-contact href="#">문의</a>
   </footer>
   <script src="app/site-config.js"></script>
   <script src="app/site.js"></script>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs><symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol></defs>
+    <defs><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol><symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol></defs>
   </svg>
   <script defer src="app/i18n-apply.js"></script>
 </body>

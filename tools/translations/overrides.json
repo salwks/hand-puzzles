@@ -2,10 +2,14 @@
  "en": {
   "을": "",
   "를": "",
-  "GitHub 이슈 게시판": "GitHub Issues page"
+  "GitHub 이슈 게시판": "GitHub Issues page",
+  "카메라 손 인식": "Camera hand tracking",
+  "마우스·터치": "Mouse / touch"
  },
  "ja": {
   "을": "を",
-  "를": "を"
+  "를": "を",
+  "카메라 손 인식": "カメラで手の認識",
+  "마우스·터치": "マウス・タッチ"
  }
 }
