@@ -1,4 +1,4 @@
-# Publishes the game site to GitHub Pages (game.salwks.com) on every push to main.
+# Publishes the game site to GitHub Pages (game.serious-lab.com) on every push to main.
 # Only the files the site serves are published: no tools, logs, dev servers or notes.
 name: Deploy site
 on:
