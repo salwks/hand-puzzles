@@ -1,0 +1,9 @@
+// Cloudflare Workers (static assets only): the site built by tools/build-site.sh into _site/.
+{
+  "name": "hand-puzzles",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page"
+  }
+}

@@ -2,3 +2,4 @@ logs/
 __pycache__/
 .venv-wilor/
 .DS_Store
+_site/

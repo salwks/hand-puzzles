@@ -20,7 +20,9 @@
 
 ## 공개 사이트 (game.serious-lab.com)
 
-GitHub Pages로 배포한다(`.github/workflows/pages.yml`: main에 푸시하면 사이트 파일만 모아 올린다).
+사이트 파일은 `sh tools/build-site.sh`로 `_site/`에 모은다(도구·로그·개발 서버 제외, 숨긴 게임 제외). 배포는 둘 중 하나:
+- Cloudflare Workers(Compute): 저장소 연결, 빌드 명령 `sh tools/build-site.sh`, 배포 명령 `npx wrangler deploy`(`wrangler.jsonc`), Custom domain `game.serious-lab.com`.
+- GitHub Pages: `.github/workflows/pages.yml`(같은 스크립트 사용).
 
 - 도메인: `CNAME` = `game.serious-lab.com`. DNS에 `game` → `salwks.github.io` CNAME 레코드가 필요하다.
 - 광고: Google AdSense. 승인 후 `node tools/set-site.mjs --adsense ca-pub-… --slot-hub … --slot-guide … --email …`
