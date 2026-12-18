@@ -5,15 +5,16 @@
 import fs from 'fs';
 
 const keys = JSON.parse(fs.readFileSync('app/i18n/keys.json', 'utf8')).map((x) => x.k);
-const merged = { en: {}, ja: {} };
+const LANGS = ['en', 'ja', 'zh'];
+const merged = Object.fromEntries(LANGS.map((l) => [l, {}]));
 for (const f of process.argv.slice(2)) {
   const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-  for (const l of ['en', 'ja']) Object.assign(merged[l], j[l] || {});
+  for (const l of LANGS) Object.assign(merged[l], j[l] || {});
 }
 const ph = (s) => [...s.matchAll(/\{\d+\}/g)].map((m) => m[0]).sort().join();
 const tags = (s) => [...s.matchAll(/<\/?([a-z0-9]+)\b[^>]*>/gi)].map((m) => m[0].replace(/\s+/g, ' ')).sort().join('|');
 let bad = 0;
-for (const l of ['en', 'ja']) {
+for (const l of LANGS) {
   const D = merged[l], out = {};
   for (const k of keys) {
     const v = D[k];
