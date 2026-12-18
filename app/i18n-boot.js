@@ -1,27 +1,31 @@
 // Language choice, loaded first in <head>. Korean pages live at the site root; English, Japanese
 // and Chinese copies are pre-rendered into /en/, /ja/, /zh/ (tools/i18n-prerender.mjs), so the
-// language of a page is its folder. On a Korean page, a visitor who asked for another language
-// (?lang=, a language picked in the menu, else the browser's language) is sent to that copy —
-// never a search crawler, which must see each address in its own language. Other-language pages
-// also load the dictionary for text the game code builds (app/t.js).
+// language of a page is its folder. On a Korean page, a visitor who asked for another language —
+// ?lang= in the address or a language picked in the menu — is sent to that copy. A browser in
+// another language is not redirected (search engines advise against it); i18n-apply.js offers the
+// other copy in a small banner instead. Other-language pages also load the dictionary for text
+// the game code builds (app/t.js).
 (function () {
   var LANGS = ['ko', 'en', 'ja', 'zh'];
-  var BOT = /bot|crawl|spider|slurp|bingpreview|mediapartners|facebookexternalhit|embedly|preview/i;
+  // a page written only in some languages (the notes) says so: <meta name="i18n-langs" content="ko,en">
+  var only = document.querySelector('meta[name="i18n-langs"]');
+  if (only) LANGS = only.getAttribute('content').split(',');
   var m = location.pathname.match(/^\/(en|ja|zh)(\/|$)/);
   var lang = m ? m[1] : 'ko';
   if (!m) {
     var want = null;
     try { want = new URLSearchParams(location.search).get('lang'); } catch (e) { /* old browser */ }
     if (LANGS.indexOf(want) < 0) { try { want = localStorage.getItem('lang-picked'); } catch (e) { want = null; } }
-    if (LANGS.indexOf(want) < 0 && !BOT.test(navigator.userAgent)) {
-      var nav = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
-      want = nav.filter(function (x) { return LANGS.indexOf(x) >= 0; })[0] || 'en';
-    }
     if (want && want !== 'ko' && LANGS.indexOf(want) >= 0 && !/\/404(\.html)?$/.test(location.pathname)) {
       var q = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
       document.documentElement.style.visibility = 'hidden';
       location.replace('/' + want + location.pathname + q + location.hash);
       return;
+    }
+    if (!want) {
+      var nav = (navigator.languages || [navigator.language || 'ko']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
+      var first = nav.filter(function (x) { return LANGS.indexOf(x) >= 0; })[0];
+      if (first && first !== 'ko') window.LANG_SUGGEST = first;
     }
   }
   window.LANG = lang;

@@ -15,8 +15,8 @@ import { createFx } from './fx.js';
 const $ = (sel) => document.querySelector(sel);
 const NAMES = [t('나'), t('강 사장'), t('도 박사')];
 const PAN = [0, -0.55, 0.55];
-const STAKE = 100; // 점당
-const START_MONEY = 10000;
+const STAKE = 1; // points are points: no stake per point
+const START_MONEY = 100; // everyone starts with 100 points
 const HOLD_MS = 1000; // how long a go/stop hand sign must be held
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const fmt = (n) => Math.round(n).toLocaleString('en-US');
@@ -491,7 +491,7 @@ function showResult({ r = null, title, over, text = '' }) {
     if (r.go) rows.push(t`<div style="--i:${rows.length}"><span>${r.go}고</span><b>+${r.go}</b></div>`);
     for (const m of r.mult) rows.push(`<div style="--i:${rows.length}"><span>${m.name}</span><b>×${m.x}</b></div>`);
     $('#res-yaku').innerHTML = r.reason === '총통' || r.reason === '삼뻑' ? `<div><span>${r.reason}</span><b>10</b></div>` : rows.join('');
-    $('#res-points').innerHTML = t`<span class="han">${r.points}점 × ${STAKE}</span><b>${fmt(r.delta[w] * STAKE)}</b><span class="split">${w === 0 ? t('받은 돈') : t`${NAMES[w]}가 받음`}</span>`;
+    $('#res-points').innerHTML = t`<span class="han">${r.points}점</span><b>${fmt(r.delta[w] * STAKE)}</b><span class="split">${w === 0 ? t('얻은 점수') : t`${NAMES[w]}가 얻음`}</span>`;
     $('#res-scores').innerHTML = [0, 1, 2].map((p) => `<div><dt>${NAMES[p]}${r.bak[p].length ? ` <em class="bak">${r.bak[p].join(' · ')}</em>` : ''}</dt><dd>${fmt(state.money[p])}</dd><span class="${r.delta[p] > 0 ? 'up' : r.delta[p] < 0 ? 'down' : ''}">${r.delta[p] ? (r.delta[p] > 0 ? '+' : '') + fmt(r.delta[p] * STAKE) : '±0'}</span></div>`).join('');
   } else {
     $('#res-tiles').innerHTML = '';

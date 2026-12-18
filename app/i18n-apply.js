@@ -52,6 +52,7 @@
       }
     }
     switcher();
+    suggest();
     document.documentElement.classList.remove('i18n-pending');
     if (D) watch();
   }
@@ -78,6 +79,31 @@
       }
     }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'title', 'placeholder'] });
   }
+  // On a Korean page in a browser set to another language: offer that copy, without redirecting.
+  function suggest() {
+    var to = window.LANG_SUGGEST;
+    if (!to || lang !== 'ko') return;
+    try { if (sessionStorage.getItem('lang-suggest-closed')) return; } catch (e) { /* storage blocked */ }
+    var only = document.querySelector('meta[name="i18n-langs"]');
+    if (only && only.getAttribute('content').split(',').indexOf(to) < 0) return;
+    var TEXT = {
+      en: ['This page is also available in English.', 'View in English'],
+      ja: ['このページは日本語でもご覧いただけます。', '日本語で見る'],
+      zh: ['此页面也提供简体中文版。', '查看中文版'],
+    }[to];
+    if (!TEXT) return;
+    var bar = document.createElement('div');
+    bar.className = 'lang-suggest';
+    bar.setAttribute('lang', to === 'zh' ? 'zh-Hans' : to);
+    var msg = document.createElement('span'); msg.textContent = TEXT[0];
+    var go = document.createElement('a'); go.textContent = TEXT[1];
+    go.href = '/' + to + location.pathname + location.hash;
+    go.addEventListener('click', function () { try { localStorage.setItem('lang-picked', to); } catch (e) { /* storage blocked */ } });
+    var close = document.createElement('button'); close.type = 'button'; close.textContent = '×'; close.setAttribute('aria-label', 'Close');
+    close.addEventListener('click', function () { bar.remove(); try { sessionStorage.setItem('lang-suggest-closed', '1'); } catch (e) { /* storage blocked */ } });
+    bar.append(msg, go, close);
+    document.body.appendChild(bar);
+  }
   function switcher() {
     var slot = document.querySelector('[data-lang-slot]') || document.querySelector('.hud-tools') || document.querySelector('.doc-nav') || document.querySelector('.site-foot');
     var after = !document.querySelector('.hud-tools') && document.querySelector('#hud .sound-toggle');
@@ -85,7 +111,9 @@
     var sel = document.createElement('select');
     sel.className = 'lang-select';
     sel.setAttribute('aria-label', 'Language');
-    [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文']].forEach(function (o) {
+    var only = document.querySelector('meta[name="i18n-langs"]');
+    var have = only ? only.getAttribute('content').split(',') : ['ko', 'en', 'ja', 'zh'];
+    [['ko', '한국어'], ['en', 'English'], ['ja', '日本語'], ['zh', '简体中文']].filter(function (o) { return have.indexOf(o[0]) >= 0; }).forEach(function (o) {
       var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === lang) op.selected = true; sel.appendChild(op);
     });
     sel.addEventListener('change', function () {

@@ -751,3 +751,16 @@ html.i18n-pending body { visibility: hidden; }
 .input-legend { display: flex; gap: 18px; justify-content: center; font-size: 13px; color: var(--muted); }
 .input-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .input-legend .icon { color: var(--gold); }
+
+/* a quiet offer of the visitor's own language on a Korean page */
+.lang-suggest { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px); padding: 10px 12px 10px 16px; background: var(--surface); border: 1px solid var(--gold); border-radius: 2px; color: var(--ivory); font: 13px var(--sans); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+.lang-suggest a { color: var(--gold-hi); white-space: nowrap; }
+.lang-suggest button { background: none; border: 0; color: var(--muted); font-size: 18px; cursor: pointer; padding: 0 4px; }
+
+/* notes linked from the home and guide pages */
+.notes-list { max-width: 860px; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+.hub-main .notes-list { text-align: center; }
+.notes-list ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.notes-list a { color: var(--gold-hi); text-decoration: none; font-size: 15px; }
+.notes-list a:hover { text-decoration: underline; }
+.article table th { white-space: nowrap; }

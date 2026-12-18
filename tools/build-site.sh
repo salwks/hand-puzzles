@@ -14,4 +14,6 @@ for g in laser domino hacker; do rm -f "_site/$g.html" _site/app/$g*.js; done
 rm -f _site/app/i18n/keys.json
 # English, Japanese and Chinese copies of every page in /en/, /ja/, /zh/
 node tools/i18n-prerender.mjs _site
+# notes written by hand in English
+mkdir -p _site/en && cp notes/en/*.html _site/en/
 echo "site collected in _site ($(du -sh _site | cut -f1))"

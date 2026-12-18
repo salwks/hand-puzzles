@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="app/i18n-boot.js"></script>
   <title>고스톱 · Game Field</title>
-  <meta name="description" content="AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 실제 돈과 무관한 무료 게임.">
+  <meta name="description" content="AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 점수만 겨루는 무료 게임.">
   <link rel="canonical" href="https://games.serious-lab.com/gostop">
   <link rel="alternate" hreflang="ko" href="https://games.serious-lab.com/gostop">
   <link rel="alternate" hreflang="en" href="https://games.serious-lab.com/en/gostop">
@@ -16,12 +16,17 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Game Field">
   <meta property="og:title" content="고스톱 · Game Field">
-  <meta property="og:description" content="AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 실제 돈과 무관한 무료 게임.">
+  <meta property="og:description" content="AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 점수만 겨루는 무료 게임.">
   <meta property="og:url" content="https://games.serious-lab.com/gostop">
+  <meta property="og:image" content="https://games.serious-lab.com/assets/og/gostop.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css?v=9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "고스톱", "description": "AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 점수만 겨루는 무료 게임.", "url": "https://games.serious-lab.com/gostop", "image": "https://games.serious-lab.com/assets/og/gostop.jpg", "inLanguage": "ko", "isAccessibleForFree": true, "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/"}}</script>
 </head>
 <body class="mj gs">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -55,7 +60,7 @@
       </div>
       <dl class="stats">
         <div><dt>이번 판 점수 <span id="my-go" class="gold"></span></dt><dd><span id="my-score">0</span><small> / 3점</small></dd></div>
-        <div><dt>내 돈 · 점당 100</dt><dd id="money" class="gold">10,000</dd></div>
+        <div><dt>내 점수</dt><dd id="money" class="gold">100</dd></div>
         <div><dt>판 <span id="nagari" class="gold"></span></dt><dd id="round" class="serif">01</dd></div>
         <div><dt>더미</dt><dd id="left">48</dd></div>
       </dl>
@@ -180,7 +185,7 @@
       <div class="overline">HWATU · GO-STOP</div>
       <h2>고스톱</h2>
       <div class="ornament"><i class="gem"></i></div>
-      <p class="lead">3인 고스톱. 상대는 AI 두 명, 점당 100.<br>화투는 모두 손으로 집어서 칩니다.</p>
+      <p class="lead">3인 고스톱. 상대는 AI 두 명, 모두 100점으로 시작합니다.<br>화투는 모두 손으로 집어서 칩니다.</p>
       <ol class="steps">
         <li><b>01</b><div><strong>손패를 집어 같은 달 위에 내려치기</strong><span>짝이 되는 바닥 패가 금빛으로 빛납니다. 세게 칠수록 짝!</span></div></li>
         <li><b>02</b><div><strong>가운데 더미를 집어 뒤집기</strong><span>뒤집은 패도 같은 달이 있으면 가져옵니다.</span></div></li>

@@ -16,7 +16,11 @@ const HANGUL = /[가-힣]/;
 const INLINE = new Set(['b', 'strong', 'i', 'em', 'br', 'small', 'span']);
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const RAW = new Set(['script', 'style']);
-const PAGES = fs.readdirSync(SITE).filter((f) => f.endsWith('.html') && f !== '404.html');
+const ALL = fs.readdirSync(SITE).filter((f) => f.endsWith('.html') && f !== '404.html');
+// notes written in Korean and English only (<meta name="i18n-langs">) are not generated; their
+// English versions come from notes/en/, and other languages link to those
+const NOTES = new Set(ALL.filter((f) => /<meta name="i18n-langs"/.test(fs.readFileSync(path.join(SITE, f), 'utf8'))));
+const PAGES = ALL.filter((f) => !NOTES.has(f));
 
 const decode = (s) => s.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: '\u00a0' }[e]));
 const escText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -120,18 +124,30 @@ function translatePage(src, D) {
   return { html: out, misses };
 }
 
-function localise(html, page, lang) {
+function localise(html, page, lang, D) {
   const slug = page === 'index.html' ? '' : page.replace(/\.html$/, '');
   const url = `${ORIGIN}/${lang}/${slug}`;
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${LANGS[lang]}"`);
   html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">`);
   html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
+  // structured data: the same facts in this language
+  html = html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/, (m, a, json, b) => {
+    const ld = JSON.parse(json);
+    const tr = (v) => (typeof v === 'string' && v in D ? D[v] : v);
+    ld.name = tr(ld.name);
+    if (ld.description) ld.description = tr(ld.description);
+    ld.inLanguage = LANGS[lang];
+    if (ld.url) ld.url = ld['@type'] === 'WebSite' ? `${ORIGIN}/${lang}/` : url;
+    if (ld.isPartOf) ld.isPartOf.url = `${ORIGIN}/${lang}/`;
+    return a + JSON.stringify(ld) + b;
+  });
   // shared code, styles, art and sounds: from the site root
   html = html.replace(/(src|href)="(app\/|assets\/|vendor\/|style\.css)/g, '$1="/$2');
   // page links stay in this language
   const pages = new Set(PAGES);
   html = html.replace(/href="(\.\/|[\w-]+\.html)(#[^"]*)?"/g, (m, p, hash = '') => {
     if (p === './') return `href="/${lang}/${hash}"`;
+    if (NOTES.has(p)) return `href="/en/${p}${hash}"`;
     return pages.has(p) ? `href="/${lang}/${p}${hash}"` : m;
   });
   return html;
@@ -146,7 +162,7 @@ for (const lang of Object.keys(LANGS)) {
   for (const page of PAGES) {
     const src = fs.readFileSync(path.join(SITE, page), 'utf8');
     const { html, misses } = translatePage(src, D);
-    const out = localise(html, page, lang);
+    const out = localise(html, page, lang, D);
     fs.writeFileSync(path.join(SITE, lang, page), out);
     total++;
     if (misses.size) console.log(`[${lang}] ${page}: ${misses.size} untranslated: ${[...misses].slice(0, 3).map((x) => x.slice(0, 50)).join(' | ')}`);

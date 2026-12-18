@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="i18n-langs" content="ko,en">
+  <script src="/app/i18n-boot.js"></script>
+  <title>How Game Field tracks your hand with a webcam: design notes and limits · Game Field</title>
+  <meta name="description" content="How Game Field reads your fingers through a webcam so you can pick up and place 3D pieces: on-device hand tracking, pinch detection, cursor smoothing, problems found in real play logs, and what still does not work well.">
+  <link rel="canonical" href="https://games.serious-lab.com/en/hand-tracking">
+  <link rel="alternate" hreflang="ko" href="https://games.serious-lab.com/hand-tracking">
+  <link rel="alternate" hreflang="en" href="https://games.serious-lab.com/en/hand-tracking">
+  <link rel="alternate" hreflang="x-default" href="https://games.serious-lab.com/hand-tracking">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Game Field">
+  <meta property="og:title" content="How Game Field tracks your hand with a webcam: design notes and limits · Game Field">
+  <meta property="og:description" content="How Game Field reads your fingers through a webcam so you can pick up and place 3D pieces: on-device hand tracking, pinch detection, cursor smoothing, problems found in real play logs, and what still does not work well.">
+  <meta property="og:url" content="https://games.serious-lab.com/en/hand-tracking">
+  <meta property="og:image" content="https://games.serious-lab.com/assets/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How Game Field tracks your hand with a webcam: design notes and limits", "description": "How Game Field reads your fingers through a webcam so you can pick up and place 3D pieces: on-device hand tracking, pinch detection, cursor smoothing, problems found in real play logs, and what still does not work well.", "url": "https://games.serious-lab.com/en/hand-tracking", "image": "https://games.serious-lab.com/assets/og/home.jpg", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/en/"}}</script>
+</head>
+<body class="doc">
+  <main class="doc-main article">
+    <nav class="doc-nav"><a href="/en/">Games</a><a href="/en/guide.html">How to play</a><a href="/en/about.html">About</a><a href="/en/privacy.html">Privacy Policy</a><a href="/en/terms.html">Terms of Use</a><a href="/en/credits.html">Credits</a></nav>
+    <div class="overline">NOTES</div>
+    <h1>How Game Field tracks your hand with a webcam: design notes and limits</h1>
+    <p class="meta">Serious Lab · December 19, 2026</p>
+    <p>Game Field is played with your hand instead of a mouse: pinch your thumb and index finger in front of the webcam to pick a piece up, open them to put it down. These notes explain how that actually works, and what we changed after analysing logs from real play sessions.</p>
+    <section>
+      <h2>1. The video never leaves your browser</h2>
+      <p>Hand tracking uses Google's MediaPipe HandLandmarker model. The model file is downloaded once; after that, everything runs on your own GPU inside the browser, and no video is sent anywhere. Each frame the model returns the positions of 21 points of the hand, about 50–60 times a second on an ordinary laptop. Our play logs mostly held 58–60 frames per second.</p>
+      <p>Because the 3D scene and the hand tracker share the same GPU, we cap the 3D rendering resolution at 1.5× on high-density screens. Before that cap, nicer graphics pulled tracking down to about 50 frames per second and made it drop out more often.</p>
+    </section>
+    <section>
+      <h2>2. How a pinch is detected</h2>
+      <p>We take the distance between the thumb tip and the index fingertip and divide it by the length of the palm (wrist to the base of the middle finger). Dividing by the palm makes the measure the same whether your hand is near the camera or far from it, and measuring in the model's 3D coordinates keeps it steady when the hand tilts.</p>
+      <ul>
+        <li><b>Grab:</b> two frames in a row below 0.30.</li>
+        <li><b>Release:</b> above 0.44 for at least 0.14 seconds. Using two different thresholds stops it flickering at the boundary.</li>
+        <li><b>Fast movement:</b> a fast-moving hand blurs, and blur makes fingers look apart. While the hand moves fast, it only lets go when the fingers are clearly open.</li>
+      </ul>
+      <p>Everyone opens their fingers differently, so pinch sensitivity can be adjusted under “Hand tracking settings” on each game screen.</p>
+    </section>
+    <section>
+      <h2>3. A cursor that doesn't shake</h2>
+      <p>Fingertips are the noisiest points, and they move when you pinch. So the on-screen cursor follows the centre of the palm (the wrist plus four knuckles), and the offset from the palm to the pinch point follows only slowly. That offset is held still while the fingers close, which removed a jump of about 70 pixels at the moment of grabbing.</p>
+      <p>Jitter is filtered with a One Euro filter: strong smoothing when the hand is still, light smoothing when it moves, so both the tremor at rest and the lag in motion stay small. Only the central part of the camera image maps to the whole screen, so you can reach the screen edges without moving your hand out of view.</p>
+    </section>
+    <section>
+      <h2>4. What real play logs taught us</h2>
+      <p>During development we logged the tracking numbers frame by frame (pinch value, hand speed, tracking confidence, cursor position, never images) and analysed real play sessions. Some examples:</p>
+      <ul>
+        <li><b>Pieces landing on the wrong square:</b> with a tilted camera, a lifted piece and the square below it appear at different places on screen. Players aimed both ways, at the square right below and at the one the piece covers on screen, and 6 drops out of 17 missed. Accepting any square along the line of sight and always showing where the piece will land brought the same session to 16 out of 17.</li>
+        <li><b>A cursor that froze while dragging:</b> to stop the cursor jumping on release, it froze as soon as the fingers loosened. But fingers loosen naturally during a long drag, and the cursor froze in 22 of 39 drags. Now it keeps following and only snaps back to the last firm pinch position when you let go. Drops off by a square or more fell from 15 in 50 to 2 in 50.</li>
+        <li><b>Rotations that stepped back:</b> to turn a piece 90°, players twisted their wrist 60–95° and then relaxed it a little while still holding, which read as turning back. Rotation now snaps in whole steps each time the wrist passes a set angle, ignoring the wrist's return movement, jitter near a step boundary and the movement of letting go.</li>
+        <li><b>False hand flips:</b> a fast swing blurs the hand so the palm and the back of the hand seem to swap. In one log, 8 of 9 flips were false. A flip now counts only after it holds for 0.18 seconds on a slowly moving hand.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>5. Known limits</h2>
+      <ul>
+        <li><b>Lighting:</b> very dark rooms, or a bright window behind you, make the hand hard to find.</li>
+        <li><b>Leaving the frame:</b> a hand outside the camera view cannot be tracked. Short gaps (about 1.2 seconds) keep the piece in your hand; longer ones put it down.</li>
+        <li><b>One hand:</b> only one hand is tracked at a time.</li>
+        <li><b>Fine touch:</b> gestures whose fun is a subtle feel, like slowly squeezing a card to peek at it, are hard to do with a camera, so the games are built around clear actions: grab, place, turn.</li>
+      </ul>
+      <p>Every game also works with a mouse or touch. See <a href="/en/guide.html">How to play</a> for each game's controls.</p>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <span>© <span data-year>2026</span> Game Field</span>
+    <a href="/en/privacy.html">Privacy Policy</a><a href="/en/terms.html">Terms of Use</a><a href="/en/credits.html">Credits</a><a data-contact href="#">Contact</a>
+  </footer>
+  <script src="/app/site-config.js"></script>
+  <script src="/app/site.js"></script>
+  <script defer src="/app/i18n-apply.js"></script>
+</body>
+</html>

@@ -6,7 +6,18 @@
   "카메라 손 인식": "Camera hand tracking",
   "마우스·터치": "Mouse / touch",
   " ({0})": " ({0})",
-  "{0} 승리 · {1}": "{0} wins · {1}"
+  "{0} 승리 · {1}": "{0} wins · {1}",
+  "<span class=\"han\">{0}점</span><b>{1}</b><span class=\"split\">{2}</span>": "<span class=\"han\">{0} pts</span><b>{1}</b><span class=\"split\">{2}</span>",
+  "얻은 점수": "Points won",
+  "내 점수": "My points",
+  "{0}가 얻음": "Won by {0}",
+  "3인 고스톱. 상대는 AI 두 명, 모두 100점으로 시작합니다.<br>화투는 모두 손으로 집어서 칩니다.": "3-player Go-Stop against two AI opponents. Everyone starts with 100 points.<br>Every card is picked up and played with your hand.",
+  "AI 세 명과 치는 4인 리치 마작 동풍전. 손으로 패를 집어 버리고, 비틀어 리치를 선언합니다. 점수만 겨루는 무료 게임.": "Four-player riichi mahjong, East-only game, against three AI opponents. Grab and discard tiles with your hand, and twist to declare riichi. A free game played for points only.",
+  "AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 점수만 겨루는 무료 게임.": "3-player Go-Stop against two AIs. Grab hwatu cards and slap them down — thumbs up for Go, open palm for Stop. A free game played for points only.",
+  "버릴 패를 집어 가운데 하천에 놓습니다. 버릴 패를 집은 채 손목을 비틀면 가로로 눕혀 리치를 선언합니다. 남이 버린 패를 내 쪽으로 끌어오면 퐁·치·깡·론입니다. 화면 옆 가이드가 지금 할 수 있는 일을 알려 줍니다. 점수는 게임 안에서만 쓰입니다.": "Pick up the tile to discard and place it in the discard pond in the center. Twist your wrist while holding the discard to lay it sideways and declare Riichi. Pull a tile someone else discarded toward you to call Pon, Chi, Kan or Ron. The guide beside the screen tells you what you can do right now. Scores are used only within the game.",
+  "손패를 집어 바닥의 같은 달 위에 내려칩니다. 빠르게 내려칠수록 세게 소리가 납니다. 고를 할 때는 엄지를 들어 올리고, 스톱은 손바닥을 펴 보입니다. 점수는 게임 안에서만 쓰입니다.": "Pick up a card from your hand and slap it down on a matching month on the table. The faster you slap, the louder the smack. To call Go, give a thumbs-up; to Stop, show your open palm. Points are used only within the game.",
+  "웹캠으로 손을 인식하는 방법: Game Field의 손 인식 설계와 한계": "How Game Field tracks your hand with a webcam: design notes and limits",
+  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Go-Stop scoring in Game Field: exactly how points are counted"
  },
  "ja": {
   "을": "を",
@@ -14,7 +25,18 @@
   "카메라 손 인식": "カメラ（手の認識）",
   "마우스·터치": "マウス・タッチ",
   " ({0})": "（{0}）",
-  "{0} 승리 · {1}": "{0}の勝ち・{1}"
+  "{0} 승리 · {1}": "{0}の勝ち・{1}",
+  "<span class=\"han\">{0}점</span><b>{1}</b><span class=\"split\">{2}</span>": "<span class=\"han\">{0}点</span><b>{1}</b><span class=\"split\">{2}</span>",
+  "얻은 점수": "獲得点",
+  "내 점수": "持ち点",
+  "{0}가 얻음": "{0}が獲得",
+  "3인 고스톱. 상대는 AI 두 명, 모두 100점으로 시작합니다.<br>화투는 모두 손으로 집어서 칩니다.": "3人ゴーストップ。相手はAI 2人、全員100点から始まります。<br>札はすべて手でつまんで打ちます。",
+  "AI 세 명과 치는 4인 리치 마작 동풍전. 손으로 패를 집어 버리고, 비틀어 리치를 선언합니다. 점수만 겨루는 무료 게임.": "AI3人と打つ4人リーチ麻雀の東風戦。手で牌をつまんで捨て、ひねってリーチを宣言します。点数だけを競う無料ゲームです。",
+  "AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 점수만 겨루는 무료 게임.": "AI 2人と遊ぶ3人ゴーストップ。花札（ファトゥ）をつまんで打ち、親指を立ててゴー、手のひらでストップ。点数だけを競う無料ゲームです。",
+  "버릴 패를 집어 가운데 하천에 놓습니다. 버릴 패를 집은 채 손목을 비틀면 가로로 눕혀 리치를 선언합니다. 남이 버린 패를 내 쪽으로 끌어오면 퐁·치·깡·론입니다. 화면 옆 가이드가 지금 할 수 있는 일을 알려 줍니다. 점수는 게임 안에서만 쓰입니다.": "捨てる牌をつまんで中央の河に置きます。捨てる牌をつまんだまま手首をひねると横向きにしてリーチを宣言します。他家が捨てた牌を自分の方へ引き寄せるとポン・チー・カン・ロンです。画面横のガイドが今できることを教えてくれます。点数はゲーム内でのみ使われ。",
+  "손패를 집어 바닥의 같은 달 위에 내려칩니다. 빠르게 내려칠수록 세게 소리가 납니다. 고를 할 때는 엄지를 들어 올리고, 스톱은 손바닥을 펴 보입니다. 점수는 게임 안에서만 쓰입니다.": "手札をつまんで、場の同じ月の札の上に打ち付けます。速く打ち付けるほど大きな音が鳴ります。ゴーをするときは親指を立て、ストップは手のひらを開いて見せます。点数はゲーム内でのみ使われ。",
+  "웹캠으로 손을 인식하는 방법: Game Field의 손 인식 설계와 한계": "Webカメラで手を認識するしくみ：Game Fieldの設計と限界（英語）",
+  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Fieldのゴーストップ点数ルール：実際の計算方法（英語）"
  },
  "zh": {
   "을": "",
@@ -23,6 +45,17 @@
   "카메라 손 인식": "摄像头手势识别",
   "마우스·터치": "鼠标·触摸",
   " ({0})": "（{0}）",
-  "{0} 승리 · {1}": "{0}获胜 · {1}"
+  "{0} 승리 · {1}": "{0}获胜 · {1}",
+  "<span class=\"han\">{0}점</span><b>{1}</b><span class=\"split\">{2}</span>": "<span class=\"han\">{0}分</span><b>{1}</b><span class=\"split\">{2}</span>",
+  "얻은 점수": "获得积分",
+  "내 점수": "我的积分",
+  "{0}가 얻음": "{0}获得",
+  "3인 고스톱. 상대는 AI 두 명, 모두 100점으로 시작합니다.<br>화투는 모두 손으로 집어서 칩니다.": "3人Go-Stop，对手是两名AI，大家都从100分开始。<br>所有花斗牌都用手捏起来打出。",
+  "AI 세 명과 치는 4인 리치 마작 동풍전. 손으로 패를 집어 버리고, 비틀어 리치를 선언합니다. 점수만 겨루는 무료 게임.": "与三名AI对战的四人立直麻将东风战。用手抓牌打出，扭转手腕宣告立直。只比拼分数的免费游戏。",
+  "AI 두 명과 치는 3인 고스톱. 화투를 집어 내려치고, 엄지 척은 고, 손바닥은 스톱. 점수만 겨루는 무료 게임.": "与两名AI对战的3人Go-Stop。捏起花斗牌拍下去，竖起拇指为Go，张开手掌为Stop。只比拼分数的免费游戏。",
+  "버릴 패를 집어 가운데 하천에 놓습니다. 버릴 패를 집은 채 손목을 비틀면 가로로 눕혀 리치를 선언합니다. 남이 버린 패를 내 쪽으로 끌어오면 퐁·치·깡·론입니다. 화면 옆 가이드가 지금 할 수 있는 일을 알려 줍니다. 점수는 게임 안에서만 쓰입니다.": "拿起要打出的牌，放到中央的牌河里。拿着要打出的牌时扭动手腕，牌会横放，即宣告立直。把别人打出的牌拉到自己这边，就是碰·吃·杠·荣和。画面旁的引导会告诉你现在可以做什么。分数只在游戏中使用。",
+  "손패를 집어 바닥의 같은 달 위에 내려칩니다. 빠르게 내려칠수록 세게 소리가 납니다. 고를 할 때는 엄지를 들어 올리고, 스톱은 손바닥을 펴 보입니다. 점수는 게임 안에서만 쓰입니다.": "拿起手牌，拍到场上同月份的牌上。拍得越快，声音越响。要 Go 时竖起大拇指，要 Stop 时亮出张开的手掌。分数只在游戏中使用。",
+  "웹캠으로 손을 인식하는 방법: Game Field의 손 인식 설계와 한계": "用摄像头识别手的方法：Game Field 的设计与局限（英文）",
+  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Field 的 Go-Stop 计分规则：实际的计算方式（英文）"
  }
 }

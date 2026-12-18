@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="i18n-langs" content="ko,en">
+  <script src="app/i18n-boot.js"></script>
+  <title>Game Field 고스톱 점수 규칙: 실제로 계산하는 방식 · Game Field</title>
+  <meta name="description" content="Game Field의 3인 고스톱이 실제로 쓰는 점수 계산과 특수 규칙. 광·열끗·띠·피 점수, 고와 스톱, 흔들기·폭탄, 광박·피박·고박·멍박, 뻑과 쪽, 나가리까지 코드 기준으로 정리했습니다.">
+  <link rel="canonical" href="https://games.serious-lab.com/gostop-rules">
+  <link rel="alternate" hreflang="ko" href="https://games.serious-lab.com/gostop-rules">
+  <link rel="alternate" hreflang="en" href="https://games.serious-lab.com/en/gostop-rules">
+  <link rel="alternate" hreflang="x-default" href="https://games.serious-lab.com/gostop-rules">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Game Field">
+  <meta property="og:title" content="Game Field 고스톱 점수 규칙: 실제로 계산하는 방식 · Game Field">
+  <meta property="og:description" content="Game Field의 3인 고스톱이 실제로 쓰는 점수 계산과 특수 규칙. 광·열끗·띠·피 점수, 고와 스톱, 흔들기·폭탄, 광박·피박·고박·멍박, 뻑과 쪽, 나가리까지 코드 기준으로 정리했습니다.">
+  <meta property="og:url" content="https://games.serious-lab.com/gostop-rules">
+  <meta property="og:image" content="https://games.serious-lab.com/assets/og/gostop.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식", "description": "Game Field의 3인 고스톱이 실제로 쓰는 점수 계산과 특수 규칙. 광·열끗·띠·피 점수, 고와 스톱, 흔들기·폭탄, 광박·피박·고박·멍박, 뻑과 쪽, 나가리까지 코드 기준으로 정리했습니다.", "url": "https://games.serious-lab.com/gostop-rules", "image": "https://games.serious-lab.com/assets/og/gostop.jpg", "inLanguage": "ko", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/"}}</script>
+</head>
+<body class="doc">
+  <main class="doc-main article">
+    <nav class="doc-nav"><a href="./">게임 목록</a><a href="guide.html">게임 방법</a><a href="about.html">소개</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="credits.html">저작권 표기</a></nav>
+    <div class="overline">NOTES</div>
+    <h1>Game Field 고스톱 점수 규칙: 실제로 계산하는 방식</h1>
+    <p class="meta">Serious Lab · 2026년 12월 19일</p>
+    <p>고스톱은 지역과 모임마다 규칙이 조금씩 다릅니다. 이 글은 일반적인 규칙 소개가 아니라, Game Field의 3인 고스톱이 <b>실제로 계산하는 방식</b>을 게임 코드 그대로 정리한 것입니다. 점수는 게임 안에서만 쓰이며, 모두 100점으로 시작해 누군가 0점이 되면 게임이 끝납니다.</p>
+    <section>
+      <h2>1. 판 구성</h2>
+      <ul>
+        <li>세 명(나와 AI 두 명)이 7장씩 받고, 바닥에 6장을 깝니다. 나머지는 가운데 더미입니다.</li>
+        <li>화투 48장은 달마다 4장이며 광 5장, 열끗 9장, 띠 10장, 피로 나뉩니다. 11월(오동)과 12월(비)에는 피 두 장으로 세는 쌍피가 한 장씩 있습니다.</li>
+        <li>9월 국진 열끗은 열끗으로 셀 수도, 쌍피로 셀 수도 있습니다. 게임이 두 경우를 모두 계산해 점수가 높은 쪽을 자동으로 고릅니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>2. 점수</h2>
+      <table>
+        <tr><th>광</th><td>3장 3점, 비광이 낀 3장(비삼광) 2점, 4장 4점, 5장 15점</td></tr>
+        <tr><th>열끗</th><td>5장부터 1점, 한 장마다 1점 추가 · 고도리(새 그림 열끗 3장) 5점</td></tr>
+        <tr><th>띠</th><td>5장부터 1점, 한 장마다 1점 추가 · 홍단·청단·초단 각 3점</td></tr>
+        <tr><th>피</th><td>10장부터 1점, 한 장마다 1점 추가 (쌍피는 2장으로 셈)</td></tr>
+      </table>
+      <p>3인 고스톱이므로 <b>3점</b>이 나면 고와 스톱을 정할 수 있습니다.</p>
+    </section>
+    <section>
+      <h2>3. 고와 스톱</h2>
+      <ul>
+        <li><b>스톱:</b> 그 판을 끝내고 점수를 받습니다.</li>
+        <li><b>고:</b> 판을 이어 갑니다. 1고는 +1점, 2고는 +2점이고, 3고부터는 (점수 + 고 횟수)에 3고 2배, 4고 4배처럼 두 배씩 곱합니다.</li>
+        <li>고를 한 뒤에는 그때 점수보다 더 높아져야 다시 고·스톱을 정할 수 있습니다.</li>
+        <li><b>고박:</b> 고를 불렀는데 다른 사람이 먼저 나면, 고를 부른 사람이 진 두 사람 몫을 혼자 냅니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>4. 이긴 점수에 곱해지는 것</h2>
+      <ul>
+        <li><b>흔들기·폭탄:</b> 한 번마다 2배. 같은 달 세 장을 손에 들고 바닥에 그 달이 없으면 흔들기, 바닥에 한 장 있으면 폭탄으로 세 장을 한꺼번에 냅니다. 폭탄은 상대 둘에게서 피도 한 장씩 받습니다.</li>
+        <li><b>멍박:</b> 이긴 사람이 열끗을 7장 이상 모았으면 2배.</li>
+        <li><b>나가리:</b> 아무도 나지 못하고 끝난 판이 이어지면, 다음 판 점수가 나가리 한 번마다 2배.</li>
+        <li><b>광박:</b> 이긴 사람이 광으로 점수를 냈는데 진 사람이 광이 하나도 없으면, 그 사람은 2배.</li>
+        <li><b>피박:</b> 이긴 사람이 피로 점수를 냈는데 진 사람의 피가 1~5장이면, 그 사람은 2배. 이 게임에서는 피가 한 장도 없으면 피박이 아닙니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>5. 특수 상황</h2>
+      <ul>
+        <li><b>쪽:</b> 낸 패와 뒤집은 패가 같은 달이라 둘 다 먹으면, 상대 둘에게서 피를 한 장씩 받습니다.</li>
+        <li><b>뻑:</b> 낸 패와 뒤집은 패가 바닥의 같은 달 패와 겹쳐 세 장이 붙어 버리는 것. 남은 한 장을 내는 사람이 넷을 모두 가져가고(뻑 먹기) 피를 한 장씩 받습니다. 자기가 싼 뻑을 자기가 먹으면(자뻑) 두 장씩 받습니다.</li>
+        <li><b>따닥:</b> 같은 달 네 장을 한 번에 모두 먹으면 피를 한 장씩 받습니다.</li>
+        <li><b>싹쓸이:</b> 바닥을 모두 쓸어 가면 피를 한 장씩 받습니다.</li>
+        <li><b>삼뻑:</b> 한 판에 뻑을 세 번 싸면 그 자리에서 3점으로 이깁니다.</li>
+        <li><b>총통:</b> 처음 받은 7장에 같은 달 네 장(또는 광 다섯 장)이 있으면 바로 10점으로 이깁니다.</li>
+        <li>피를 받을 때는 상대가 가진 가장 싼 피(쌍피보다 보통 피)부터 가져옵니다. 판의 마지막 차례에는 쪽·뻑 먹기·따닥·싹쓸이를 해도 피를 받지 않습니다.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>6. AI는 어떻게 두나</h2>
+      <p>AI 두 명은 각 패의 가치를 지금 모은 패에 비춰 계산합니다. 광이 두 장이면 세 번째 광의 가치가 크게 오르고, 홍단 두 장이 있으면 남은 홍단이 중요해지는 식입니다. 3점이 나면 남은 패와 상대의 점수를 보고 고를 할지 정합니다. 초보자 가이드를 켜면 같은 계산으로 내 손패 중 추천 패와 그 이유, 3점까지 남은 길을 보여 줍니다.</p>
+      <p><a href="gostop.html">고스톱 시작하기 →</a></p>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <span>© <span data-year>2026</span> Game Field</span>
+    <a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="credits.html">저작권 표기</a><a data-contact href="#">문의</a>
+  </footer>
+  <script src="app/site-config.js"></script>
+  <script src="app/site.js"></script>
+  <script defer src="app/i18n-apply.js"></script>
+</body>
+</html>

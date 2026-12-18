@@ -7,6 +7,6 @@ window.SITE = {
   url: 'https://games.serious-lab.com',
   adsenseClient: '',            // ca-pub-…
   slots: { hub: '', guide: '' }, // display ad unit ids (data-ad-slot)
-  contactEmail: '',             // shown on the policy pages; empty → GitHub issues
+  contactEmail: 'master@serious-lab.com',             // shown on the policy pages; empty → GitHub issues
   issues: 'https://github.com/salwks/hand-puzzles/issues',
 };

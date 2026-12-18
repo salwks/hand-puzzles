@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="i18n-langs" content="ko,en">
+  <script src="/app/i18n-boot.js"></script>
+  <title>Go-Stop scoring in Game Field: exactly how points are counted · Game Field</title>
+  <meta name="description" content="The scoring and special rules Game Field’s 3-player Go-Stop actually uses: Brights, Animals, Ribbons and Junk, Go and Stop, Shake and Bomb, the penalty doublings, Ppeok and Jjok, and carried-over draws, taken straight from the game code.">
+  <link rel="canonical" href="https://games.serious-lab.com/en/gostop-rules">
+  <link rel="alternate" hreflang="ko" href="https://games.serious-lab.com/gostop-rules">
+  <link rel="alternate" hreflang="en" href="https://games.serious-lab.com/en/gostop-rules">
+  <link rel="alternate" hreflang="x-default" href="https://games.serious-lab.com/gostop-rules">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Game Field">
+  <meta property="og:title" content="Go-Stop scoring in Game Field: exactly how points are counted · Game Field">
+  <meta property="og:description" content="The scoring and special rules Game Field’s 3-player Go-Stop actually uses: Brights, Animals, Ribbons and Junk, Go and Stop, Shake and Bomb, the penalty doublings, Ppeok and Jjok, and carried-over draws, taken straight from the game code.">
+  <meta property="og:url" content="https://games.serious-lab.com/en/gostop-rules">
+  <meta property="og:image" content="https://games.serious-lab.com/assets/og/gostop.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/style.css?v=9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Go-Stop scoring in Game Field: exactly how points are counted", "description": "The scoring and special rules Game Field’s 3-player Go-Stop actually uses: Brights, Animals, Ribbons and Junk, Go and Stop, Shake and Bomb, the penalty doublings, Ppeok and Jjok, and carried-over draws, taken straight from the game code.", "url": "https://games.serious-lab.com/en/gostop-rules", "image": "https://games.serious-lab.com/assets/og/gostop.jpg", "inLanguage": "en", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "author": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/en/"}}</script>
+</head>
+<body class="doc">
+  <main class="doc-main article">
+    <nav class="doc-nav"><a href="/en/">Games</a><a href="/en/guide.html">How to play</a><a href="/en/about.html">About</a><a href="/en/privacy.html">Privacy Policy</a><a href="/en/terms.html">Terms of Use</a><a href="/en/credits.html">Credits</a></nav>
+    <div class="overline">NOTES</div>
+    <h1>Go-Stop scoring in Game Field: exactly how points are counted</h1>
+    <p class="meta">Serious Lab · December 19, 2026</p>
+    <p>Go-Stop, the Korean game played with hwatu (flower cards), has many house rules. This is not a general introduction: it lists <b>exactly what Game Field's 3-player Go-Stop computes</b>, straight from the game code. Points exist only inside the game; everyone starts with 100, and the game ends when someone reaches 0.</p>
+    <section>
+      <h2>1. The setup</h2>
+      <ul>
+        <li>Three players (you and two AIs) get 7 cards each; 6 go face up on the table, the rest form the pile.</li>
+        <li>The 48 cards are four per month: 5 Brights, 9 Animals, 10 Ribbons, and Junk. November and December each have one Double Junk that counts as two.</li>
+        <li>September's chrysanthemum Animal can count as an Animal or as Double Junk. The game scores both ways and keeps the higher one automatically.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>2. Points</h2>
+      <table>
+        <tr><th>Brights</th><td>3 cards: 3 points; 3 including the Rain Bright: 2; 4 cards: 4; all 5: 15</td></tr>
+        <tr><th>Animals</th><td>1 point at 5 cards, +1 for each more · Godori (the three bird Animals): 5</td></tr>
+        <tr><th>Ribbons</th><td>1 point at 5 cards, +1 for each more · Red, Blue and Grass ribbon sets: 3 each</td></tr>
+        <tr><th>Junk</th><td>1 point at 10 cards, +1 for each more (Double Junk counts as two)</td></tr>
+      </table>
+      <p>With three players, you may call Go or Stop once you reach <b>3 points</b>.</p>
+    </section>
+    <section>
+      <h2>3. Go and Stop</h2>
+      <ul>
+        <li><b>Stop:</b> end the round and collect.</li>
+        <li><b>Go:</b> keep playing. The first Go adds 1 point, the second 2; from the third on, (points + number of Gos) is doubled per extra Go: ×2 at 3 Gos, ×4 at 4.</li>
+        <li>After a Go you can decide again only once your score is higher than it was.</li>
+        <li><b>Go penalty:</b> if you called Go and someone else wins, you pay both losers' shares alone.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>4. What multiplies a win</h2>
+      <ul>
+        <li><b>Shake / Bomb:</b> ×2 each. Holding three cards of a month with none of that month on the table is a Shake; with one on the table you play all three at once, a Bomb, which also takes one Junk from each opponent.</li>
+        <li><b>Animal penalty (meongbak):</b> ×2 if the winner holds 7 or more Animals.</li>
+        <li><b>Carried-over draws (nagari):</b> when rounds end with no winner, the next win is doubled once per draw.</li>
+        <li><b>Bright penalty (gwangbak):</b> if the winner scored with Brights and a loser has none, that loser pays double.</li>
+        <li><b>Junk penalty (pibak):</b> if the winner scored with Junk and a loser has only 1 to 5 Junk, that loser pays double. In this game, having no Junk at all is not a Junk penalty.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>5. Special plays</h2>
+      <ul>
+        <li><b>Jjok:</b> the flipped card matches the card you just played and you take both: take one Junk from each opponent.</li>
+        <li><b>Ppeok:</b> your card and the flipped card land on a table card of the same month, so three get stuck together. Whoever plays the fourth takes all four and one Junk from each opponent; taking back your own Ppeok gives two Junk from each.</li>
+        <li><b>Ttadak:</b> taking all four cards of a month at once: one Junk from each opponent.</li>
+        <li><b>Sweep:</b> clearing the table: one Junk from each opponent.</li>
+        <li><b>Three Ppeoks:</b> causing three Ppeoks in a round wins it on the spot for 3 points.</li>
+        <li><b>Chongtong:</b> four cards of a month (or all five Brights) in your starting hand wins immediately for 10 points.</li>
+        <li>Junk is taken cheapest first (plain Junk before Double Junk). On the last turn of a round, special plays do not take Junk.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>6. How the AI plays</h2>
+      <p>The two AIs value each card against what they have already captured: with two Brights the third becomes very valuable, with two red ribbons the last one matters, and so on. At 3 points they look at the cards left and their opponents' scores to decide whether to Go. Turn on the beginner guide to see the same calculation for your hand: a suggested card, the reason, and what you still need to reach 3 points.</p>
+      <p><a href="/en/gostop.html">Play Go-Stop →</a></p>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <span>© <span data-year>2026</span> Game Field</span>
+    <a href="/en/privacy.html">Privacy Policy</a><a href="/en/terms.html">Terms of Use</a><a href="/en/credits.html">Credits</a><a data-contact href="#">Contact</a>
+  </footer>
+  <script src="/app/site-config.js"></script>
+  <script src="/app/site.js"></script>
+  <script defer src="/app/i18n-apply.js"></script>
+</body>
+</html>
