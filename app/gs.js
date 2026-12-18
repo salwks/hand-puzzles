@@ -406,7 +406,7 @@ async function playerDecide() {
     ? t`${NAMES[threat.o]}가 ${threat.s}점. 고 한 뒤 남이 먼저 나면 고박으로 혼자 물어냅니다.`
     : t('상대 둘 다 아직 점수가 없습니다.');
   const preview = settle({ ...st, over: { kind: 'win', winner: 0, reason: t('스톱') } });
-  $('#dec-stop').textContent = t`지금 받으면 +${fmt(preview.delta[0] * STAKE)}${preview.bak.flat().length ? ` (${[...new Set(preview.bak.flat())].join('·')})` : ''}`;
+  $('#dec-stop').textContent = t`지금 받으면 +${fmt(preview.delta[0] * STAKE)}${preview.bak.flat().length ? t` (${[...new Set(preview.bak.flat())].map((b) => t`${b}`).join('·')})` : ''}`;
   $('#dec-left').textContent = t`남은 손패 ${st.hands[0].length}장`;
   $('#decide').hidden = false;
   sfx('bell', { vol: 0.5 });
@@ -474,7 +474,7 @@ async function endRound() {
   await sleep(1300);
   state.nagari = 0;
   state.dealer = w;
-  showResult({ r, title: w === 0 ? t`${r.reason} — 승리` : `${NAMES[w]} ${r.reason}`, over: `${r.reason.toUpperCase?.() ?? ''}${r.go ? ` · ${r.go} GO` : ''}` });
+  showResult({ r, title: w === 0 ? t`${r.reason} — 승리` : t`${NAMES[w]} 승리 · ${r.reason}`, over: `${r.reason.toUpperCase?.() ?? ''}${r.go ? ` · ${r.go} GO` : ''}` });
 }
 
 function showResult({ r = null, title, over, text = '' }) {
