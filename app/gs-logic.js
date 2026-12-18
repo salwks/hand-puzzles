@@ -2,6 +2,8 @@
 // (뻑 · 쪽 · 따닥 · 싹쓸이 · 폭탄 · 흔들기), scoring, go multipliers and settlement
 // (광박 · 피박 · 고박 · 멍박 · 나가리). Pure: no DOM, no randomness except the rng passed in.
 
+import { t } from './t.js';
+
 export const PLAYERS = 3;
 export const HAND = 7, FLOOR = 6;
 export const WIN_MIN = 3; // points needed to stop or go with three players
@@ -44,7 +46,8 @@ export const monthOf = (id) => (id >> 2) + 1;
 /** Korean object particle: 을 after a final consonant, 를 after a vowel. */
 export const eul = (word) => {
   const c = word.charCodeAt(word.length - 1) - 0xac00;
-  return word + (c >= 0 && c <= 11171 && c % 28 ? '을' : '를');
+  if (c < 0 || c > 11171) return word; // not Hangul (translated): no particle
+  return word + (c % 28 ? '을' : '를');
 };
 export const cardName = (id) => CARDS[id].name;
 
@@ -413,19 +416,19 @@ export function rankHand(st, p) {
     if (on.length === 3) {
       takes = [id, ...on];
       value = takes.reduce((s, x) => s + cardValue(st, p, x), 0) + 4;
-      reason = '뻑 난 네 장을 모두 가져오고 피도 한 장씩 받습니다';
+      reason = t('뻑 난 네 장을 모두 가져오고 피도 한 장씩 받습니다');
     } else if (on.length >= 1) {
       const pick = bestOf(on, st, p);
       takes = [id, pick];
       value = cardValue(st, p, id) + cardValue(st, p, pick);
       // leaving the month's last card out there lets the next player finish it
       if (on.length === 1 && unseenMonth[m] >= 1 && inHand === 1) value -= 0.5;
-      reason = `${eul(CARDS[pick].name)}${on.length === 2 ? ' (둘 중 좋은 쪽)' : ''} 가져옵니다`;
+      reason = t`${eul(CARDS[pick].name)}${on.length === 2 ? t(' (둘 중 좋은 쪽)') : ''} 가져옵니다`;
     } else {
       // no match: throwing it gives the others a card; prefer cheap ones nobody needs
       const risk = Math.max(...[0, 1, 2].filter((o) => o !== p).map((o) => cardValue(st, o, id)));
       value = -risk * 0.6 - (inHand >= 2 ? 1.5 : 0);
-      reason = inHand >= 2 ? '짝은 없지만 같은 달을 더 들고 있어, 다음에 이 달이 나오면 먹을 수 있습니다' : '가져올 짝이 없으니, 바닥에 놓았을 때 상대가 가져가도 덜 아픈 패를 냅니다';
+      reason = inHand >= 2 ? t('짝은 없지만 같은 달을 더 들고 있어, 다음에 이 달이 나오면 먹을 수 있습니다') : t('가져올 짝이 없으니, 바닥에 놓았을 때 상대가 가져가도 덜 아픈 패를 냅니다');
     }
     return { card: id, value, reason, takes };
   });

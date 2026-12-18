@@ -1,6 +1,7 @@
 // 고스톱 — three-player Go-Stop against two AI players, played by hand: pick a card from your
 // hand and slam it onto the same month on the floor, pinch the deck to flip, then thumbs up
 // for 고 or an open palm for 스톱.
+import { t } from './t.js';
 import {
   CARDS, monthOf, cardName, newRound as dealRound, playTurn, decide, settle, score, specials,
   rankHand, shouldGo, bestPick, matchesFor, WIN_MIN, goPoints, eul,
@@ -12,7 +13,7 @@ import { COLOR } from './stage.js';
 import { createFx } from './fx.js';
 
 const $ = (sel) => document.querySelector(sel);
-const NAMES = ['나', '강 사장', '도 박사'];
+const NAMES = [t('나'), t('강 사장'), t('도 박사')];
 const PAN = [0, -0.55, 0.55];
 const STAKE = 100; // 점당
 const START_MONEY = 10000;
@@ -167,7 +168,7 @@ async function runTurn() {
     else {
       const go = shouldGo(st, p);
       decide(st, go);
-      say(p, go ? `${st.go[p]}고!` : '스톱');
+      say(p, go ? t`${st.go[p]}고!` : t('스톱'));
       sfx(go ? 'bell' : 'hit', { pan: PAN[p], vol: 0.7 });
       log.event('decide', { p, go });
       await sleep(900);
@@ -186,7 +187,7 @@ function makeAnimator(p, drop) {
     if (ev.type === 'play' || ev.type === 'bomb') {
       const ids = ev.type === 'bomb' ? ev.cards : [ev.card];
       const strength = p === 0 ? drop?.strength ?? 0.4 : 0.35 + Math.random() * 0.3;
-      if (ev.type === 'bomb') { bigSay('폭탄!'); sfx('hit', { vol: 0.8 }); }
+      if (ev.type === 'bomb') { bigSay(t('폭탄!')); sfx('hit', { vol: 0.8 }); }
       if (ev.type === 'play' && ev.target !== null && st.floor.filter((x) => monthOf(x) === monthOf(ev.card) && x !== ev.card).length === 2) {
         state.pair = { pick: ev.target, card: ev.card };
         scene.place(ev.target, floorSpot(ev.target, 0), { dur: 0.25, arc: 0 });
@@ -199,8 +200,8 @@ function makeAnimator(p, drop) {
       }
       await sleep(p === 0 ? 150 : 250);
     } else if (ev.type === 'shake') {
-      note(`<b>흔들기</b> — ${p === 0 ? '내가' : `${NAMES[p]}가`} 이기면 점수 ×2.`);
-      bigSay('흔들기!');
+      note(t`<b>흔들기</b> — ${p === 0 ? t('내가') : t`${NAMES[p]}가`} 이기면 점수 ×2.`);
+      bigSay(t('흔들기!'));
       sfx('fan', { vol: 0.8, pan: PAN[p] });
       if (p !== 0) {
         ev.cards.forEach((id, i) => scene.place(id, { ...scene.revealPose(), p: scene.revealPose().p.clone().add({ x: (i - 1) * 0.6 + (p === 1 ? -2.5 : 2.5), y: 0, z: -2.2 }) }, { dur: 0.35 }));
@@ -229,17 +230,17 @@ function makeAnimator(p, drop) {
     } else if (ev.type === 'ppeok') {
       state.reserved.clear();
       state.pair = null;
-      bigSay('뻑!');
+      bigSay(t('뻑!'));
       sfx('lose', { vol: 0.5, jitter: 0 });
       layoutAll();
       await sleep(900);
     } else if (ev.type === 'steal') {
-      if (ev.from === 0) note(`${NAMES[ev.to]}에게 피 ${mini(ev.card)}를 뺏겼습니다.`);
+      if (ev.from === 0) note(t`${NAMES[ev.to]}에게 피 ${mini(ev.card)}를 뺏겼습니다.`);
       sfx('slide', { vol: 0.5, pan: PAN[ev.to] });
       layoutAll();
       await sleep(250);
     } else if (ev.type === 'special') {
-      const who = p === 0 ? '내가' : `${NAMES[p]}가`;
+      const who = p === 0 ? t('내가') : t`${NAMES[p]}가`;
       const notes = ev.names.map((n) => SPECIAL_NOTE[n]?.(who)).filter(Boolean);
       if (notes.length) note(notes.join('<br>'));
       const names = ev.names.filter((n) => n !== '뻑' && n !== '폭탄');
@@ -398,15 +399,15 @@ async function playerDecide() {
   state.phase = 'decide';
   $('#dec-score').textContent = goPoints(sc.total, st.go[0]);
   $('#dec-parts').innerHTML = sc.parts.map((q) => `<div><span>${q.name}</span><b>${q.pts}</b></div>`).join('')
-    + (st.go[0] ? `<div><span>${st.go[0]}고</span><b>+${st.go[0]}${st.go[0] >= 3 ? ` ×${2 ** (st.go[0] - 2)}` : ''}</b></div>` : '');
+    + (st.go[0] ? t`<div><span>${st.go[0]}고</span><b>+${st.go[0]}${st.go[0] >= 3 ? ` ×${2 ** (st.go[0] - 2)}` : ''}</b></div>` : '');
   const threat = [1, 2].map((o) => ({ o, s: score(st.caps[o]).total })).sort((a, b) => b.s - a.s)[0];
-  $('#dec-go').textContent = `${st.go[0] + 1}고 — 다음에 나면 ${goPoints(sc.total, st.go[0] + 1)}점 이상`;
+  $('#dec-go').textContent = t`${st.go[0] + 1}고 — 다음에 나면 ${goPoints(sc.total, st.go[0] + 1)}점 이상`;
   $('#dec-risk').textContent = threat.s > 0
-    ? `${NAMES[threat.o]}가 ${threat.s}점. 고 한 뒤 남이 먼저 나면 고박으로 혼자 물어냅니다.`
-    : '상대 둘 다 아직 점수가 없습니다.';
-  const preview = settle({ ...st, over: { kind: 'win', winner: 0, reason: '스톱' } });
-  $('#dec-stop').textContent = `지금 받으면 +${fmt(preview.delta[0] * STAKE)}${preview.bak.flat().length ? ` (${[...new Set(preview.bak.flat())].join('·')})` : ''}`;
-  $('#dec-left').textContent = `남은 손패 ${st.hands[0].length}장`;
+    ? t`${NAMES[threat.o]}가 ${threat.s}점. 고 한 뒤 남이 먼저 나면 고박으로 혼자 물어냅니다.`
+    : t('상대 둘 다 아직 점수가 없습니다.');
+  const preview = settle({ ...st, over: { kind: 'win', winner: 0, reason: t('스톱') } });
+  $('#dec-stop').textContent = t`지금 받으면 +${fmt(preview.delta[0] * STAKE)}${preview.bak.flat().length ? ` (${[...new Set(preview.bak.flat())].join('·')})` : ''}`;
+  $('#dec-left').textContent = t`남은 손패 ${st.hands[0].length}장`;
   $('#decide').hidden = false;
   sfx('bell', { vol: 0.5 });
   render();
@@ -414,8 +415,8 @@ async function playerDecide() {
   state.wait = null;
   $('#decide').hidden = true;
   decide(st, go);
-  say(0, go ? `${st.go[0]}고!` : '스톱');
-  bigSay(go ? `${st.go[0]}고!` : '스톱!');
+  say(0, go ? t`${st.go[0]}고!` : t('스톱'));
+  bigSay(go ? t`${st.go[0]}고!` : t('스톱!'));
   sfx(go ? 'bell' : 'hit', { vol: 0.9 });
   log.event('decide', { p: 0, go });
   await sleep(700);
@@ -444,7 +445,7 @@ function onHandPose(frame) {
   const k = kind ? Math.min(1, (now - g.since) / HOLD_MS) : 0;
   $('#dec-btn-go').style.setProperty('--hold', kind === 'go' ? k : 0);
   $('#dec-btn-stop').style.setProperty('--hold', kind === 'stop' ? k : 0);
-  $('#dec-sign').textContent = kind === 'go' ? '엄지 인식 — 그대로 유지' : kind === 'stop' ? '손바닥 인식 — 그대로 유지' : '엄지를 올리거나 손바닥을 펴 보이세요';
+  $('#dec-sign').textContent = kind === 'go' ? t('엄지 인식 — 그대로 유지') : kind === 'stop' ? t('손바닥 인식 — 그대로 유지') : t('엄지를 올리거나 손바닥을 펴 보이세요');
   if (k >= 1) { g.kind = null; state.wait.resolve(kind === 'go'); }
 }
 
@@ -460,7 +461,7 @@ async function endRound() {
     state.nagari++;
     log.event('nagari', { n: state.nagari });
     sfx('draw', { jitter: 0 });
-    showResult({ title: '나가리', over: 'NO WINNER', text: `아무도 나지 못했습니다. 다음 판은 ×${2 ** state.nagari}.` });
+    showResult({ title: t('나가리'), over: 'NO WINNER', text: t`아무도 나지 못했습니다. 다음 판은 ×${2 ** state.nagari}.` });
     return;
   }
   const w = r.winner;
@@ -473,7 +474,7 @@ async function endRound() {
   await sleep(1300);
   state.nagari = 0;
   state.dealer = w;
-  showResult({ r, title: w === 0 ? `${r.reason} — 승리` : `${NAMES[w]} ${r.reason}`, over: `${r.reason.toUpperCase?.() ?? ''}${r.go ? ` · ${r.go} GO` : ''}` });
+  showResult({ r, title: w === 0 ? t`${r.reason} — 승리` : `${NAMES[w]} ${r.reason}`, over: `${r.reason.toUpperCase?.() ?? ''}${r.go ? ` · ${r.go} GO` : ''}` });
 }
 
 function showResult({ r = null, title, over, text = '' }) {
@@ -487,10 +488,10 @@ function showResult({ r = null, title, over, text = '' }) {
     const groups = ['gwang', 'yeol', 'tti', 'pi'].map((k) => st.caps[w].filter((id) => KIND_OF(id) === k));
     $('#res-tiles').innerHTML = groups.filter((g) => g.length).map((g) => `<span class="gs-group">${g.map((id) => `<img class="gs-card" src="${cardSrc(id)}" alt="${cardName(id)}">`).join('')}</span>`).join('');
     const rows = r.score.parts.map((q, i) => `<div style="--i:${i}"><span>${q.name}</span><b>${q.pts}</b></div>`);
-    if (r.go) rows.push(`<div style="--i:${rows.length}"><span>${r.go}고</span><b>+${r.go}</b></div>`);
+    if (r.go) rows.push(t`<div style="--i:${rows.length}"><span>${r.go}고</span><b>+${r.go}</b></div>`);
     for (const m of r.mult) rows.push(`<div style="--i:${rows.length}"><span>${m.name}</span><b>×${m.x}</b></div>`);
     $('#res-yaku').innerHTML = r.reason === '총통' || r.reason === '삼뻑' ? `<div><span>${r.reason}</span><b>10</b></div>` : rows.join('');
-    $('#res-points').innerHTML = `<span class="han">${r.points}점 × ${STAKE}</span><b>${fmt(r.delta[w] * STAKE)}</b><span class="split">${w === 0 ? '받은 돈' : `${NAMES[w]}가 받음`}</span>`;
+    $('#res-points').innerHTML = t`<span class="han">${r.points}점 × ${STAKE}</span><b>${fmt(r.delta[w] * STAKE)}</b><span class="split">${w === 0 ? t('받은 돈') : t`${NAMES[w]}가 받음`}</span>`;
     $('#res-scores').innerHTML = [0, 1, 2].map((p) => `<div><dt>${NAMES[p]}${r.bak[p].length ? ` <em class="bak">${r.bak[p].join(' · ')}</em>` : ''}</dt><dd>${fmt(state.money[p])}</dd><span class="${r.delta[p] > 0 ? 'up' : r.delta[p] < 0 ? 'down' : ''}">${r.delta[p] ? (r.delta[p] > 0 ? '+' : '') + fmt(r.delta[p] * STAKE) : '±0'}</span></div>`).join('');
   } else {
     $('#res-tiles').innerHTML = '';
@@ -526,8 +527,8 @@ function nextRound() {
 function endGame() {
   state.phase = 'end';
   const rank = [0, 1, 2].sort((a, b) => state.money[b] - state.money[a]);
-  $('#end-title').textContent = `${rank.indexOf(0) + 1}위`;
-  $('#end-scores').innerHTML = rank.map((p, i) => `<div><dt>${i + 1}위 · ${NAMES[p]}</dt><dd>${fmt(state.money[p])}</dd></div>`).join('');
+  $('#end-title').textContent = t`${rank.indexOf(0) + 1}위`;
+  $('#end-scores').innerHTML = rank.map((p, i) => t`<div><dt>${i + 1}위 · ${NAMES[p]}</dt><dd>${fmt(state.money[p])}</dd></div>`).join('');
   $('#modal-end').hidden = false;
   if (rank[0] === 0) { sfx('first', { jitter: 0 }); sfx('win', { delay: 0.8, jitter: 0 }); } else sfx('over', { jitter: 0 });
   log.event('gameover', { money: state.money });
@@ -702,13 +703,13 @@ function note(text) {
 }
 
 const SPECIAL_NOTE = {
-  '뻑': (who) => `<b>뻑</b> — ${who} 같은 달 세 장이 묶였습니다. 남은 한 장을 가진 사람이 다 가져갑니다.`,
-  '쪽': (who) => `<b>쪽</b> — ${who} 두 장을 먹고 피를 한 장씩 받았습니다.`,
-  '따닥': (who) => `<b>따닥</b> — ${who} 같은 달 네 장을 모두 먹고 피를 한 장씩 받았습니다.`,
-  '싹쓸이': (who) => `<b>싹쓸이</b> — ${who} 바닥을 비우고 피를 한 장씩 받았습니다.`,
-  '뻑 먹기': (who) => `<b>뻑 먹기</b> — ${who} 묶인 네 장을 가져가고 피를 한 장씩 받았습니다.`,
-  '자뻑': (who) => `<b>자뻑</b> — ${who} 피를 두 장씩 받았습니다.`,
-  '폭탄': (who) => `<b>폭탄</b> — ${who} 네 장을 먹었습니다. 다음 두 번은 더미만 뒤집습니다.`,
+  '뻑': (who) => t`<b>뻑</b> — ${who} 같은 달 세 장이 묶였습니다. 남은 한 장을 가진 사람이 다 가져갑니다.`,
+  '쪽': (who) => t`<b>쪽</b> — ${who} 두 장을 먹고 피를 한 장씩 받았습니다.`,
+  '따닥': (who) => t`<b>따닥</b> — ${who} 같은 달 네 장을 모두 먹고 피를 한 장씩 받았습니다.`,
+  '싹쓸이': (who) => t`<b>싹쓸이</b> — ${who} 바닥을 비우고 피를 한 장씩 받았습니다.`,
+  '뻑 먹기': (who) => t`<b>뻑 먹기</b> — ${who} 묶인 네 장을 가져가고 피를 한 장씩 받았습니다.`,
+  '자뻑': (who) => t`<b>자뻑</b> — ${who} 피를 두 장씩 받았습니다.`,
+  '폭탄': (who) => t`<b>폭탄</b> — ${who} 네 장을 먹었습니다. 다음 두 번은 더미만 뒤집습니다.`,
 };
 
 function say(p, text) {
@@ -719,14 +720,14 @@ function say(p, text) {
 function bannerText() {
   const st = state.st;
   switch (state.phase) {
-    case 'idle': return '시작을 누르세요';
-    case 'deal': return '패를 섞어 나누는 중…';
-    case 'play': return state.drag ? '같은 달 위에 <b>내려치세요</b> — 세게 칠수록 짝!' : '손패 한 장을 <b>집으세요</b>';
-    case 'flip-only': case 'flip': return '가운데 <b>더미를 집어</b> 뒤집으세요';
-    case 'choose': return '둘 중 <b>가져올 패</b>를 집으세요';
-    case 'decide': return '<b>고</b>? <b>스톱</b>?';
-    case 'ai': return `${NAMES[st.turn]} 차례`;
-    case 'over': return '판이 끝났습니다';
+    case 'idle': return t('시작을 누르세요');
+    case 'deal': return t('패를 섞어 나누는 중…');
+    case 'play': return state.drag ? t('같은 달 위에 <b>내려치세요</b> — 세게 칠수록 짝!') : t('손패 한 장을 <b>집으세요</b>');
+    case 'flip-only': case 'flip': return t('가운데 <b>더미를 집어</b> 뒤집으세요');
+    case 'choose': return t('둘 중 <b>가져올 패</b>를 집으세요');
+    case 'decide': return t('<b>고</b>? <b>스톱</b>?');
+    case 'ai': return t`${NAMES[st.turn]} 차례`;
+    case 'over': return t('판이 끝났습니다');
     default: return '…';
   }
 }
@@ -743,26 +744,26 @@ function renderGuide() {
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   const ph = state.phase;
-  const grab = hand ? '집어' : '끌어';
+  const grab = hand ? t('집어') : t('끌어');
   let html = '';
   if (!st || ph === 'deal') {
-    html = P('같은 달 그림끼리 맞춰 가져오고, <b>먼저 3점</b>을 내면 이깁니다.')
-      + (state.round === 1 ? P(`<span class="why">${mini(0)}광 ${mini(4)}열끗 ${mini(1)}띠 ${mini(2)}피</span>`) : '');
+    html = P(t('같은 달 그림끼리 맞춰 가져오고, <b>먼저 3점</b>을 내면 이깁니다.'))
+      + (state.round === 1 ? P(t`<span class="why">${mini(0)}광 ${mini(4)}열끗 ${mini(1)}띠 ${mini(2)}피</span>`) : '');
   } else if (ph === 'play') {
     const best = state.recommend[0];
     const on = matchesFor(st, best.card);
-    html = P(`<b>①</b> 손패를 ${grab} 같은 달 위에 놓기`)
-      + P(`추천 ${mini(best.card)}${on.length ? ` → ${on.map(mini).join('')}` : ' (짝 없음)'}`)
+    html = P(t`<b>①</b> 손패를 ${grab} 같은 달 위에 놓기`)
+      + P(t`추천 ${mini(best.card)}${on.length ? ` → ${on.map(mini).join('')}` : t(' (짝 없음)')}`)
       + P(`<span class="why">${best.reason}</span>`);
     const sp = specials(st, 0)[0];
-    if (sp) html += P(`<span class="why">${sp.month}월 세 장 → ${sp.kind === 'bomb' ? '<b>폭탄</b>' : '<b>흔들기</b>'} (이기면 ×2)</span>`);
+    if (sp) html += P(t`<span class="why">${sp.month}월 세 장 → ${sp.kind === 'bomb' ? t('<b>폭탄</b>') : t('<b>흔들기</b>')} (이기면 ×2)</span>`);
   } else if (ph === 'flip' || ph === 'flip-only') {
-    html = P(`<b>②</b> 가운데 더미를 ${hand ? '집어' : '눌러'} 뒤집기`);
+    html = P(t`<b>②</b> 가운데 더미를 ${hand ? t('집어') : t('눌러')} 뒤집기`);
   } else if (ph === 'choose') {
-    html = P(`둘 중 가져올 패를 ${hand ? '집기' : '누르기'} — 추천 ${mini(bestPick(st, 0, state.options))}`);
+    html = P(t`둘 중 가져올 패를 ${hand ? t('집기') : t('누르기')} — 추천 ${mini(bestPick(st, 0, state.options))}`);
   } else if (ph === 'decide') {
-    html = P(`추천 <b class="rec">${shouldGo(st, 0) ? '고' : '스톱'}</b>`)
-      + P('<span class="why">고 한 뒤 남이 먼저 나면 둘 몫을 혼자 냅니다(고박).</span>');
+    html = P(t`추천 <b class="rec">${shouldGo(st, 0) ? t('고') : t('스톱')}</b>`)
+      + P(t('<span class="why">고 한 뒤 남이 먼저 나면 둘 몫을 혼자 냅니다(고박).</span>'));
   }
   if (state.note && performance.now() - state.note.at < 8000 && ph !== 'deal') html += `<div class="note">${P(state.note.text)}</div>`;
   if (st && ph !== 'deal' && ph !== 'over') {
@@ -776,21 +777,21 @@ function renderGuide() {
 function goalLine(caps) {
   const c = caps.map((id) => CARDS[id]);
   const sc = score(caps);
-  if (sc.total >= WIN_MIN) return `<b>${sc.total}점</b>`;
+  if (sc.total >= WIN_MIN) return t`<b>${sc.total}점</b>`;
   const opts = [
-    [3 - c.filter((x) => x.kind === 'gwang').length, '광'],
-    [10 - sc.pi, '피'],
-    [5 - c.filter((x) => x.kind === 'tti').length, '띠'],
-    [5 - sc.yeol, '열끗'],
+    [3 - c.filter((x) => x.kind === 'gwang').length, t('광')],
+    [10 - sc.pi, t('피')],
+    [5 - c.filter((x) => x.kind === 'tti').length, t('띠')],
+    [5 - sc.yeol, t('열끗')],
   ];
-  for (const [r, nm] of [['hong', '홍단'], ['cheong', '청단'], ['cho', '초단']]) {
+  for (const [r, nm] of [['hong', t('홍단')], ['cheong', t('청단')], ['cho', t('초단')]]) {
     const n = c.filter((x) => x.ribbon === r).length;
     if (n) opts.push([3 - n, nm]);
   }
   const birds = c.filter((x) => x.bird).length;
-  if (birds) opts.push([3 - birds, '고도리']);
+  if (birds) opts.push([3 - birds, t('고도리')]);
   const top = opts.filter(([n]) => n > 0).sort((a, b) => a[0] - b[0]).slice(0, 2);
-  return `<b>${sc.total}점</b> · 3점까지 ${top.map(([n, nm]) => `${nm} ${n}장`).join(' 또는 ')}`;
+  return t`<b>${sc.total}점</b> · 3점까지 ${top.map(([n, nm]) => t`${nm} ${n}장`).join(t(' 또는 '))}`;
 }
 
 function render() {
@@ -799,8 +800,8 @@ function render() {
   $('#money').textContent = fmt(state.money[0]);
   $('#round').textContent = String(state.round).padStart(2, '0');
   $('#my-score').textContent = st ? score(st.caps[0]).total : 0;
-  $('#my-go').textContent = st?.go[0] ? `${st.go[0]}고` : '';
-  $('#nagari').textContent = state.nagari ? `나가리 ×${2 ** state.nagari}` : '';
+  $('#my-go').textContent = st?.go[0] ? t`${st.go[0]}고` : '';
+  $('#nagari').textContent = state.nagari ? t`나가리 ×${2 ** state.nagari}` : '';
   $('#left').textContent = st ? st.deck.length : 48;
   renderGuide();
   renderSeats();
@@ -815,7 +816,7 @@ function renderSeats() {
     el.querySelector('.pts').textContent = fmt(state.money[p]);
     if (st) {
       const sc = score(st.caps[p]);
-      el.querySelector('.st').textContent = `${sc.total}점${st.go[p] ? ` · ${st.go[p]}고` : ''} · 피 ${sc.pi}`;
+      el.querySelector('.st').textContent = t`${sc.total}점${st.go[p] ? t` · ${st.go[p]}고` : ''} · 피 ${sc.pi}`;
       el.classList.toggle('danger', sc.pi < 6 && st.deck.length < 12);
     }
     const s = state.say[p];
@@ -833,10 +834,10 @@ function placeTags() {
   const box = $('#tile-tags');
   const tags = [];
   if (guideOn && state.phase === 'play' && !state.drag && !modalOpen() && state.recommend?.length) {
-    tags.push({ id: state.recommend[0].card, label: '추천', best: true });
+    tags.push({ id: state.recommend[0].card, label: t('추천'), best: true });
   }
   const flipTop = state.flipCard ?? state.st?.deck[0];
-  if ((state.phase === 'flip' || state.phase === 'flip-only') && flipTop !== undefined && flipTop !== null) tags.push({ id: flipTop, label: '뒤집기', best: true });
+  if ((state.phase === 'flip' || state.phase === 'flip-only') && flipTop !== undefined && flipTop !== null) tags.push({ id: flipTop, label: t('뒤집기'), best: true });
   while (box.children.length < tags.length) box.append(document.createElement('div'));
   [...box.children].forEach((el, i) => {
     const t = tags[i];
@@ -862,7 +863,7 @@ requestAnimationFrame(placeLabels);
 function setGuide(on) {
   guideOn = on;
   try { localStorage.setItem(GUIDE_KEY, on ? 'on' : 'off'); } catch { /* ignore */ }
-  $('#guide-toggle').textContent = on ? '가이드 끄기' : '가이드 켜기';
+  $('#guide-toggle').textContent = on ? t('가이드 끄기') : t('가이드 켜기');
   $('#guide-start').checked = on;
   document.body.classList.toggle('guide', on);
   $('#guide-body').dataset.key = '';
@@ -894,8 +895,8 @@ for (const id of ['#btn-start-mouse', '#btn-start-cam']) {
 let peekTimer;
 function renderPeek() {
   const st = state.st;
-  if (!st) { $('#peek-body').innerHTML = '<p class="fine">판이 시작되면 볼 수 있습니다.</p>'; return; }
-  const kinds = [['gwang', '광'], ['yeol', '열끗'], ['tti', '띠'], ['pi', '피']];
+  if (!st) { $('#peek-body').innerHTML = t('<p class="fine">판이 시작되면 볼 수 있습니다.</p>'); return; }
+  const kinds = [['gwang', t('광')], ['yeol', t('열끗')], ['tti', t('띠')], ['pi', t('피')]];
   $('#peek-body').innerHTML = [1, 2].map((p) => {
     const sc = score(st.caps[p]);
     const rows = kinds.map(([k, nm]) => {
@@ -904,8 +905,8 @@ function renderPeek() {
       const warn = k === 'pi' && n >= 1 && n <= 5 ? ' warn' : k === 'gwang' && n >= 2 ? ' gold' : '';
       return `<div class="peek-row"><span class="peek-kind${warn}">${nm} <b>${n}</b></span><span class="gs-group">${ids.map((id) => `<img class="gs-card" src="${cardSrc(id)}" alt="${cardName(id)}">`).join('') || '<em>—</em>'}</span></div>`;
     }).join('');
-    const tags = [st.go[p] ? `${st.go[p]}고` : '', st.shakes[p] ? '흔들기/폭탄' : ''].filter(Boolean).join(' · ');
-    return `<div class="peek-player"><h3>${NAMES[p]} <small>${sc.total}점${tags ? ` · ${tags}` : ''} · 손패 ${st.hands[p].length}장</small></h3>${rows}</div>`;
+    const tags = [st.go[p] ? t`${st.go[p]}고` : '', st.shakes[p] ? t('흔들기/폭탄') : ''].filter(Boolean).join(' · ');
+    return t`<div class="peek-player"><h3>${NAMES[p]} <small>${sc.total}점${tags ? ` · ${tags}` : ''} · 손패 ${st.hands[p].length}장</small></h3>${rows}</div>`;
   }).join('');
 }
 function showPeek(on) {
@@ -928,7 +929,7 @@ addEventListener('keyup', (e) => { if (e.key === 'Tab') showPeek(false); });
 addEventListener('blur', () => showPeek(false));
 
 const soundBtn = $('#b-sound');
-const showSound = () => { soundBtn.textContent = isMuted() ? '소리 꺼짐' : '소리 켜짐'; soundBtn.classList.toggle('off', isMuted()); };
+const showSound = () => { soundBtn.textContent = isMuted() ? t('소리 꺼짐') : t('소리 켜짐'); soundBtn.classList.toggle('off', isMuted()); };
 soundBtn.addEventListener('click', () => { unlockSound(); setMuted(!isMuted()); showSound(); });
 showSound();
 render();

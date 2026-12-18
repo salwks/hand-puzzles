@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="app/i18n-boot.js"></script>
   <title>마지막 한 말 · 손으로 두는 퍼즐</title>
   <meta name="description" content="4×4 판에서 매 수마다 말을 잡아 마지막 한 말만 남기는 체스 퍼즐. 웹캠 손 인식이나 마우스로 말을 집어 옮깁니다.">
   <link rel="canonical" href="https://game.salwks.com/chess.html">
+  <link rel="alternate" hreflang="ko" href="https://game.salwks.com/chess.html?lang=ko">
+  <link rel="alternate" hreflang="en" href="https://game.salwks.com/chess.html?lang=en">
+  <link rel="alternate" hreflang="ja" href="https://game.salwks.com/chess.html?lang=ja">
+  <link rel="alternate" hreflang="x-default" href="https://game.salwks.com/chess.html">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="손으로 두는 퍼즐">
@@ -40,6 +45,7 @@
       <a class="back" href="./"><svg class="icon"><use href="#i-back"/></svg><span>게임 선택</span></a>
       <div class="overline">LAST PIECE</div>
       <h1>마지막 한 말</h1>
+      <div class="hud-tools" data-lang-slot></div>
       <dl class="stats">
         <div><dt>레벨</dt><dd id="level">01</dd></div>
         <div><dt>남은 말</dt><dd id="left">0</dd></div>
@@ -162,6 +168,7 @@
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
     } }
   </script>
+  <script defer src="app/i18n-apply.js"></script>
   <script type="module" src="app/main.js"></script>
 </body>
 </html>

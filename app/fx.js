@@ -1,6 +1,7 @@
 // Big-moment effects shared by the games: a light flash, the scene's bloom flaring up,
 // confetti and fireworks (canvas-confetti, loaded on first use) and a glowing headline.
 // The page needs #flash, #fx-canvas and #big-say (styles in style.css).
+import { t } from './t.js';
 const $ = (sel) => document.querySelector(sel);
 const GOLD = ['#f2d08a', '#d6a23e', '#fff4d6', '#c9454b', '#ffffff'];
 
@@ -39,7 +40,7 @@ export function createFx(scene) {
   }
 
   /** Winning: white flash, the light blooms, fireworks from both sides, the title bursts in. */
-  function victoryFx(title = '승리!') {
+  function victoryFx(title = t('승리!')) {
     scene.flare(1, 3.2);
     scene.shake = 0.14;
     flash(true);

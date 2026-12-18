@@ -1,5 +1,6 @@
 // 마지막 한 말: game state and rules-facing UI. Camera, hand input and the shared
 // chrome (drawer, toasts, intro) live in shell.js.
+import { t } from './t.js';
 import { CELLS, captures, allMoves, solve, generate } from './game.js';
 import { Scene3D } from './scene.js';
 import { createShell } from './shell.js';
@@ -60,43 +61,43 @@ function render(opts) {
 
 // ---------- status banner: says what the colours on the board mean right now ----------
 
-const NAMES = { K: '킹', Q: '퀸', R: '룩', B: '비숍', N: '나이트', P: '폰' };
+const NAMES = { K: t('킹'), Q: t('퀸'), R: t('룩'), B: t('비숍'), N: t('나이트'), P: t('폰') };
 // Korean particles depend on whether the noun ends in a consonant; only 나이트 ends in a vowel.
 const particle = (type, withFinal, without) => NAMES[type] + (type === 'N' ? without : withFinal);
 
 function updateBanner() {
   const typeAt = (sq) => state.pieces.find((p) => p.sq === sq)?.type;
   const handActive = shell.handActive();
-  const grabVerb = handActive ? '핀치하면' : '누르면';
-  const dropVerb = handActive ? '손가락을 떼세요' : '버튼을 놓으세요';
+  const grabVerb = handActive ? t('핀치하면') : t('누르면');
+  const dropVerb = handActive ? t('손가락을 떼세요') : t('버튼을 놓으세요');
   let tone = '', html;
   if (state.drag) {
     const held = typeAt(state.drag.from);
     if (!state.drag.targets.length) {
-      html = `이 <b>${particle(held, '은', '는')}</b> 지금 잡을 수 있는 말이 없습니다. 내려놓으세요.`;
+      html = t`이 <b>${particle(held, t('은'), t('는'))}</b> 지금 잡을 수 있는 말이 없습니다. 내려놓으세요.`;
     } else if (marks.over !== null) {
       tone = 'target';
-      html = `<b>${particle(held, '으로', '로')}</b> <em>${particle(typeAt(marks.over), '을', '를')}</em> 잡습니다. ${dropVerb}.`;
+      html = t`<b>${particle(held, t('으로'), t('로'))}</b> <em>${particle(typeAt(marks.over), t('을'), t('를'))}</em> 잡습니다. ${dropVerb}.`;
     } else {
       tone = 'held';
-      html = `<b>${particle(held, '을', '를')}</b> 들고 있습니다. <em>붉은 칸</em> 위에서 ${dropVerb}.`;
+      html = t`<b>${particle(held, t('을'), t('를'))}</b> 들고 있습니다. <em>붉은 칸</em> 위에서 ${dropVerb}.`;
     }
   } else if (marks.hover !== null) {
     const type = typeAt(marks.hover);
     tone = marks.hoverMovable ? 'hover' : '';
     html = marks.hoverMovable
-      ? `<b>${NAMES[type]}</b> — ${grabVerb} 집습니다.`
-      : `이 <b>${particle(type, '은', '는')}</b> 지금 잡을 수 있는 말이 없습니다.`;
+      ? t`<b>${NAMES[type]}</b> — ${grabVerb} 집습니다.`
+      : t`이 <b>${particle(type, t('은'), t('는'))}</b> 지금 잡을 수 있는 말이 없습니다.`;
   } else if (marks.hintFrom !== null) {
     tone = 'hint';
-    html = `힌트: <b>${particle(typeAt(marks.hintFrom), '으로', '로')}</b> 초록 칸의 말을 잡아 보세요.`;
+    html = t`힌트: <b>${particle(typeAt(marks.hintFrom), t('으로'), t('로'))}</b> 초록 칸의 말을 잡아 보세요.`;
   } else if (state.pieces.length > 1 && allMoves(boardOf(state.pieces)).length === 0) {
     tone = 'target';
-    html = '더 잡을 수 있는 말이 없습니다. 되돌리거나 다시 시작하세요.';
+    html = t('더 잡을 수 있는 말이 없습니다. 되돌리거나 다시 시작하세요.');
   } else if (shell.cameraOn() && !handActive) {
-    html = '카메라에 손을 비춰 주세요.';
+    html = t('카메라에 손을 비춰 주세요.');
   } else {
-    html = '잡을 수 있는 말을 골라 집으세요.';
+    html = t('잡을 수 있는 말을 골라 집으세요.');
   }
   if (html === el.banner.dataset.html) return;
   el.banner.dataset.html = html;
@@ -143,7 +144,7 @@ function hint() {
   clearHint();
   const solution = solve(boardOf(state.pieces));
   if (!solution) {
-    toast('이 상태에서는 풀 수 없습니다. 되돌리기를 눌러 보세요.');
+    toast(t('이 상태에서는 풀 수 없습니다. 되돌리기를 눌러 보세요.'));
     scene.setMarks(marks);
     updateBanner();
     return;

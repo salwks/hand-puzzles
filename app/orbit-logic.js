@@ -5,6 +5,7 @@
 //
 // World: the arena floor as a plane, x to the right and y "up" the screen, the ship at (0, 0).
 // Angles are radians, counter-clockwise from +x (so straight up is π/2).
+import { t } from './t.js';
 
 export const ARENA = 12;         // radius of the play area
 export const SPAWN_R = 13.5;     // enemies appear on this ring, just outside it
@@ -34,21 +35,21 @@ const SCORE = { S: 100, M: 250, L: 600 };
 /** kind → { name, en, size, hp, family, cost (wave budget per group) }. The ones that weave,
  * circle, blink or dodge are hard to keep in the sights, so they break after fewer hits. */
 export const ENEMIES = {
-  spark:     { name: '스파크', en: 'Spark', size: 'S', hp: 1, family: 'ruby', cost: 2 },
-  drone:     { name: '드론', en: 'Drone', size: 'S', hp: 1, family: 'ruby', cost: 3 },
-  zig:       { name: '지그', en: 'Zig', size: 'S', hp: 1, family: 'sapphire', cost: 1.5 },
-  spinner:   { name: '스피너', en: 'Spinner', size: 'S', hp: 1, family: 'sapphire', cost: 1.5 },
-  dasher:    { name: '대셔', en: 'Dasher', size: 'M', hp: 3, family: 'ruby', cost: 2.5 },
-  orbiter:   { name: '오비터', en: 'Orbiter', size: 'M', hp: 2, family: 'sapphire', cost: 2.5 },
-  splitter:  { name: '스플리터', en: 'Splitter', size: 'M', hp: 4, family: 'violet', cost: 3 },
-  blinker:   { name: '블링커', en: 'Blinker', size: 'M', hp: 2, family: 'violet', cost: 2.5 },
-  hunter:    { name: '헌터', en: 'Hunter', size: 'M', hp: 2, family: 'sapphire', cost: 3 },
-  lancer:    { name: '랜서', en: 'Lancer', size: 'M', hp: 5, family: 'ruby', cost: 3.5 },
-  shielder:  { name: '실더', en: 'Shielder', size: 'M', hp: 4, family: 'emerald', cost: 3 },
-  gunner:    { name: '거너', en: 'Gunner', size: 'M', hp: 5, family: 'emerald', cost: 3.5 },
-  brute:     { name: '브루트', en: 'Brute', size: 'L', hp: 12, family: 'emerald', cost: 5 },
-  carrier:   { name: '캐리어', en: 'Carrier', size: 'L', hp: 10, family: 'emerald', cost: 6 },
-  minelayer: { name: '마인레이어', en: 'Minelayer', size: 'L', hp: 8, family: 'violet', cost: 5 },
+  spark:     { name: t('스파크'), en: 'Spark', size: 'S', hp: 1, family: 'ruby', cost: 2 },
+  drone:     { name: t('드론'), en: 'Drone', size: 'S', hp: 1, family: 'ruby', cost: 3 },
+  zig:       { name: t('지그'), en: 'Zig', size: 'S', hp: 1, family: 'sapphire', cost: 1.5 },
+  spinner:   { name: t('스피너'), en: 'Spinner', size: 'S', hp: 1, family: 'sapphire', cost: 1.5 },
+  dasher:    { name: t('대셔'), en: 'Dasher', size: 'M', hp: 3, family: 'ruby', cost: 2.5 },
+  orbiter:   { name: t('오비터'), en: 'Orbiter', size: 'M', hp: 2, family: 'sapphire', cost: 2.5 },
+  splitter:  { name: t('스플리터'), en: 'Splitter', size: 'M', hp: 4, family: 'violet', cost: 3 },
+  blinker:   { name: t('블링커'), en: 'Blinker', size: 'M', hp: 2, family: 'violet', cost: 2.5 },
+  hunter:    { name: t('헌터'), en: 'Hunter', size: 'M', hp: 2, family: 'sapphire', cost: 3 },
+  lancer:    { name: t('랜서'), en: 'Lancer', size: 'M', hp: 5, family: 'ruby', cost: 3.5 },
+  shielder:  { name: t('실더'), en: 'Shielder', size: 'M', hp: 4, family: 'emerald', cost: 3 },
+  gunner:    { name: t('거너'), en: 'Gunner', size: 'M', hp: 5, family: 'emerald', cost: 3.5 },
+  brute:     { name: t('브루트'), en: 'Brute', size: 'L', hp: 12, family: 'emerald', cost: 5 },
+  carrier:   { name: t('캐리어'), en: 'Carrier', size: 'L', hp: 10, family: 'emerald', cost: 6 },
+  minelayer: { name: t('마인레이어'), en: 'Minelayer', size: 'L', hp: 8, family: 'violet', cost: 5 },
 };
 export const KINDS = Object.keys(ENEMIES);
 
@@ -59,20 +60,20 @@ const MINOR = {
 };
 
 export const BOSSES = [
-  { key: 'hive', name: '하이브 퀸', en: 'Hive Queen' },
-  { key: 'twin', name: '트윈 블레이드', en: 'Twin Blades' },
-  { key: 'core', name: '코어 오브', en: 'Core Orb' },
-  { key: 'serpent', name: '서펀트', en: 'Serpent' },
-  { key: 'mother', name: '모선', en: 'Mothership' },
+  { key: 'hive', name: t('하이브 퀸'), en: 'Hive Queen' },
+  { key: 'twin', name: t('트윈 블레이드'), en: 'Twin Blades' },
+  { key: 'core', name: t('코어 오브'), en: 'Core Orb' },
+  { key: 'serpent', name: t('서펀트'), en: 'Serpent' },
+  { key: 'mother', name: t('모선'), en: 'Mothership' },
 ];
 
 /** Each stage brings three new kinds; its waves draw on everything seen so far. */
 export const STAGES = [
-  { name: '첫 접촉', intro: ['spark', 'drone', 'zig'] },
-  { name: '곡선', intro: ['spinner', 'dasher', 'orbiter'] },
-  { name: '속임수', intro: ['splitter', 'blinker', 'hunter'] },
-  { name: '포위', intro: ['lancer', 'shielder', 'gunner'] },
-  { name: '총력전', intro: ['brute', 'carrier', 'minelayer'] },
+  { name: t('첫 접촉'), intro: ['spark', 'drone', 'zig'] },
+  { name: t('곡선'), intro: ['spinner', 'dasher', 'orbiter'] },
+  { name: t('속임수'), intro: ['splitter', 'blinker', 'hunter'] },
+  { name: t('포위'), intro: ['lancer', 'shielder', 'gunner'] },
+  { name: t('총력전'), intro: ['brute', 'carrier', 'minelayer'] },
 ];
 
 export const POWERS = ['spread', 'pierce', 'rapid', 'shield'];

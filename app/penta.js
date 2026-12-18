@@ -5,6 +5,7 @@
 //   mouse  — wheel turns, right button flips (while dragging or hovering)
 //   keys   — Q / E or R turn, F flips
 //   dock   — the turn / flip buttons act on the held piece, else on the tapped (selected) one
+import { t } from './t.js';
 import { ROWS, NAMES, orient, cellsOf, fits, solve, generate } from './penta-logic.js';
 import { PentaScene } from './penta-scene.js';
 import { createShell } from './shell.js';
@@ -94,28 +95,28 @@ function updateBanner() {
   if (d) {
     if (d.target) {
       tone = 'hint';
-      html = `여기에 놓을 수 있습니다. ${hand ? '손가락을 떼세요' : '버튼을 놓으세요'}.`;
+      html = t`여기에 놓을 수 있습니다. ${hand ? t('손가락을 떼세요') : t('버튼을 놓으세요')}.`;
     } else if (d.overBoard) {
       tone = 'target';
-      html = `이 자리에는 맞지 않습니다. ${hand ? '<b>손목을 비틀거나 손을 뒤집어</b>' : '<b>휠로 돌리거나 우클릭으로 뒤집어</b>'} 보세요.`;
+      html = t`이 자리에는 맞지 않습니다. ${hand ? t('<b>손목을 비틀거나 손을 뒤집어</b>') : t('<b>휠로 돌리거나 우클릭으로 뒤집어</b>')} 보세요.`;
     } else {
       tone = 'held';
       html = hand
-        ? `<b>${d.name} 조각</b> — 손목을 비틀면 <b>회전</b>, 손을 뒤집으면 <b>뒤집기</b>.`
-        : `<b>${d.name} 조각</b> — 휠로 <b>회전</b>, 우클릭으로 <b>뒤집기</b>. (키보드 R · F)`;
+        ? t`<b>${d.name} 조각</b> — 손목을 비틀면 <b>회전</b>, 손을 뒤집으면 <b>뒤집기</b>.`
+        : t`<b>${d.name} 조각</b> — 휠로 <b>회전</b>, 우클릭으로 <b>뒤집기</b>. (키보드 R · F)`;
     }
   } else if (state.hover) {
     tone = 'hover';
-    html = `<b>${state.hover} 조각</b> — ${hand ? '핀치하면' : '누르면'} 집습니다. 살짝 ${hand ? '집었다 놓으면' : '클릭하면'} 선택.`;
+    html = t`<b>${state.hover} 조각</b> — ${hand ? t('핀치하면') : t('누르면')} 집습니다. 살짝 ${hand ? t('집었다 놓으면') : t('클릭하면')} 선택.`;
   } else if (state.hint) {
     tone = 'hint';
-    html = `힌트: <b>${state.hint.name} 조각</b>을 금빛 자리에 맞춰 보세요.`;
+    html = t`힌트: <b>${state.hint.name} 조각</b>을 금빛 자리에 맞춰 보세요.`;
   } else if (state.selected) {
-    html = `<b>${state.selected} 조각</b> 선택됨 — 아래 버튼으로 돌리거나 뒤집으세요.`;
+    html = t`<b>${state.selected} 조각</b> 선택됨 — 아래 버튼으로 돌리거나 뒤집으세요.`;
   } else if (shell.cameraOn() && !hand) {
-    html = '카메라에 손을 비춰 주세요.';
+    html = t('카메라에 손을 비춰 주세요.');
   } else {
-    html = `조각을 집어 <b>5×${state.cols}</b> 판을 빈칸 없이 채우세요.`;
+    html = t`조각을 집어 <b>5×${state.cols}</b> 판을 빈칸 없이 채우세요.`;
   }
   if (html === el.banner.dataset.html) return;
   el.banner.dataset.html = html;
@@ -207,7 +208,7 @@ function hint() {
   const solution = solve(state.cols, free, placed);
   if (!solution) {
     state.hint = null;
-    toast('지금 놓인 조각들로는 완성할 수 없습니다. 하나를 빼 보세요.', 3400);
+    toast(t('지금 놓인 조각들로는 완성할 수 없습니다. 하나를 빼 보세요.'), 3400);
     render();
     return;
   }
@@ -232,7 +233,7 @@ function transform({ turn = 0, flip = false }) {
   }
   const p = state.selected && pieceOf(state.selected);
   if (!p) {
-    toast('먼저 조각을 집거나, 살짝 눌러 선택하세요.', 2200);
+    toast(t('먼저 조각을 집거나, 살짝 눌러 선택하세요.'), 2200);
     return;
   }
   const next = { rot: mod4(p.rot + turn), flip: flip ? !p.flip : p.flip };

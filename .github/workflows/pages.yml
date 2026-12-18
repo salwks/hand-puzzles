@@ -28,6 +28,7 @@ jobs:
           cp -r app assets _site/
           # games held back from the public site until their patent status is checked
           for g in laser domino hacker; do rm -f _site/$g.html _site/app/$g*.js; done
+          rm -f _site/app/i18n/keys.json
           mkdir -p _site/vendor/splash && cp vendor/splash/splash-tank.js vendor/splash/LICENSE _site/vendor/splash/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

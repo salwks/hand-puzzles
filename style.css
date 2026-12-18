@@ -734,3 +734,10 @@ body.doc { overflow: auto; }
 .hub-intro p { font-size: 15px; line-height: 1.85; color: var(--muted); }
 .start .legal { margin-top: 6px; }
 .start .legal a { color: var(--gold-hi); }
+
+/* i18n: hide the page until its text is translated; the language picker */
+html.i18n-pending body { visibility: hidden; }
+.lang-select { height: 32px; padding: 0 8px; background: var(--surface); color: var(--ivory); border: 1px solid var(--line); border-radius: 2px; font: 12px var(--sans); cursor: pointer; }
+.lang-select:hover { border-color: var(--gold); }
+.lang-select.in-hud { margin-left: 6px; }
+#hud > .hud-tools[data-lang-slot] { display: flex; gap: 6px; margin-top: 4px; }

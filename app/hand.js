@@ -1,5 +1,6 @@
 // Webcam hand tracking (MediaPipe HandLandmarker) -> pointer-like events.
 // Emits a smoothed, mirrored cursor position in [0,1]² plus a debounced pinch state.
+import { t } from './t.js';
 
 const VISION_VERSION = '0.10.14';
 const VISION_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VISION_VERSION}`;
@@ -110,7 +111,7 @@ export class HandTracker {
   }
 
   async start(onStatus = () => {}) {
-    onStatus('카메라 권한 요청 중…');
+    onStatus(t('카메라 권한 요청 중…'));
     this.stream = await navigator.mediaDevices.getUserMedia({
       // A high frame rate shortens exposure, which means less motion blur on a fast hand.
       video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 60 }, facingMode: 'user' },
@@ -119,7 +120,7 @@ export class HandTracker {
     this.video.srcObject = this.stream;
     await this.video.play();
 
-    onStatus('손 인식 모델 불러오는 중…');
+    onStatus(t('손 인식 모델 불러오는 중…'));
     const { FilesetResolver, HandLandmarker } = await import(`${VISION_URL}/vision_bundle.mjs`);
     const fileset = await FilesetResolver.forVisionTasks(`${VISION_URL}/wasm`);
     const options = (delegate) => ({

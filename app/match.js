@@ -2,6 +2,7 @@
 // (match-scene.js), lets the player pick sticks up and put them down — pinch or mouse drag —
 // judges the board after every drop, and moves through the levels: three solved in a row goes
 // up a level, two skipped in a row goes down one.
+import { t } from './t.js';
 import * as M from './match-logic.js';
 import { MatchScene, L } from './match-scene.js';
 import { createShell } from './shell.js';
@@ -227,7 +228,7 @@ function put(stick, to) {
 function undo() {
   if (game.carry || game.solved) return;
   const last = game.history.pop();
-  if (!last) { shell.toast('되돌릴 이동이 없습니다', 1200); return; }
+  if (!last) { shell.toast(t('되돌릴 이동이 없습니다'), 1200); return; }
   if (last.to !== 'tray') game.at.delete(last.to);
   put(last.stick, last.from);
   sfx('slide', { vol: 0.3, rate: 1.1 });
@@ -254,9 +255,9 @@ function judge() {
     scene.shakeSticks(moved);
     matchSfx.scrape(); // a match that won't strike
     const why = p.kind === 'equation'
-      ? (M.evaluate(r.text) ? `${M.pretty(r.text)} — 아직 참이 아닙니다` : '식으로 읽히지 않습니다')
-      : r.loose ? `남는 성냥이 ${r.loose}개 있습니다` : `지금 ${r.count}개 — ${p.target}개를 만들어야 합니다`;
-    shell.toast(`${why} · 되돌리기로 다시 해보세요`, 2400);
+      ? (M.evaluate(r.text) ? t`${M.pretty(r.text)} — 아직 참이 아닙니다` : t('식으로 읽히지 않습니다'))
+      : r.loose ? t`남는 성냥이 ${r.loose}개 있습니다` : t`지금 ${r.count}개 — ${p.target}개를 만들어야 합니다`;
+    shell.toast(t`${why} · 되돌리기로 다시 해보세요`, 2400);
   }
 }
 
@@ -271,7 +272,7 @@ function win(r) {
   const onBoard = [...game.at.values()];
   scene.ignite(onBoard);
   specialFx();
-  bigSay('정답!');
+  bigSay(t('정답!'));
   matchSfx.strike();
   matchSfx.burn(2.6);
   const p = game.p;
@@ -279,12 +280,12 @@ function win(r) {
   if (p.kind === 'equation') {
     text = M.pretty(r.text);
     const rest = p.answers.filter((a) => a !== r.text);
-    if (rest.length) other = `다른 답도 있어요: ${rest.map(M.pretty).join(', ')}`;
+    if (rest.length) other = t`다른 답도 있어요: ${rest.map(M.pretty).join(', ')}`;
   } else {
-    text = `${p.target}개를 만들었습니다`;
-    if (p.answers.length > 1) other = `다른 답도 ${p.answers.length - 1}가지 있어요`;
+    text = t`${p.target}개를 만들었습니다`;
+    if (p.answers.length > 1) other = t`다른 답도 ${p.answers.length - 1}가지 있어요`;
   }
-  if (up) other = `${other ? `${other}<br>` : ''}<b>${pr.level}단계로 올라갑니다</b>`;
+  if (up) other = t`${other ? `${other}<br>` : ''}<b>${pr.level}단계로 올라갑니다</b>`;
   setTimeout(() => {
     $('#m-done-text').textContent = text;
     $('#m-done-other').innerHTML = other;
@@ -299,7 +300,7 @@ function skip() {
   if (!game.solved) {
     pr.streak = 0;
     pr.skips++;
-    if (pr.skips >= 2 && pr.level > 1) { pr.level--; pr.skips = 0; shell.toast(`${pr.level}단계로 내려갑니다`, 1600); }
+    if (pr.skips >= 2 && pr.level > 1) { pr.level--; pr.skips = 0; shell.toast(t`${pr.level}단계로 내려갑니다`, 1600); }
     save();
   }
   newPuzzle();
@@ -319,16 +320,16 @@ function showHint() {
       const stick = game.at.get(sid);
       if (stick !== undefined) scene.setGlow(stick, { color: 0x2fae7f, intensity: 0.9, pulse: true });
       scene.markAreas(M.hint(p, 1).cells.map((i) => game.cellBoxes[i]));
-      shell.toast('빛나는 성냥을 옮겨 보세요', 1800);
-    } else shell.toast('초록색 칸의 글자가 바뀝니다', 1800);
+      shell.toast(t('빛나는 성냥을 옮겨 보세요'), 1800);
+    } else shell.toast(t('초록색 칸의 글자가 바뀝니다'), 1800);
   } else {
     const around = (e) => { const s = slotById(`e${e}`); return { x: s.x, y: s.y, w: 1.2 * L, h: 1.2 * L }; };
-    if (game.hintStep === 1) { scene.markAreas(h.area.map(around)); shell.toast('초록색 근처가 바뀝니다', 1800); }
+    if (game.hintStep === 1) { scene.markAreas(h.area.map(around)); shell.toast(t('초록색 근처가 바뀝니다'), 1800); }
     else {
       const stick = game.at.get(`e${h.from}`);
       if (stick !== undefined) scene.setGlow(stick, { color: 0x2fae7f, intensity: 0.9, pulse: true });
       scene.markAreas([around(h.to)]);
-      shell.toast('빛나는 성냥을 초록색 자리로', 1800);
+      shell.toast(t('빛나는 성냥을 초록색 자리로'), 1800);
     }
   }
   render();
@@ -359,11 +360,11 @@ function render() {
   $('#m-level').textContent = `${prog().level}`;
   $('#m-stars').textContent = '★'.repeat(p.stars) + '☆'.repeat(3 - p.stars);
   $('#m-streak').textContent = prog().streak;
-  $('#m-id').textContent = `문제 #${p.id}`;
-  $('#banner-text').innerHTML = game.solved ? '<b>정답!</b>' : M.promptOf(p).replace(/(\d+개)/, '<b>$1</b>');
+  $('#m-id').textContent = t`문제 #${p.id}`;
+  $('#banner-text').innerHTML = game.solved ? t('<b>정답!</b>') : M.promptOf(p).replace(/(\d+개)/, '<b>$1</b>');
   const { removed, added } = M.changes(p, board());
   const used = Math.min(p.moves, p.mode === 'add' ? added : removed);
-  $('#m-moves').innerHTML = `<span>${{ move: '옮긴', remove: '뺀', add: '더한' }[p.mode]} 성냥</span>` + Array.from({ length: p.moves }, (_, i) => `<i class="${i < used ? 'used' : ''}"></i>`).join('');
+  $('#m-moves').innerHTML = t`<span>${{ move: t('옮긴'), remove: t('뺀'), add: t('더한') }[p.mode]} 성냥</span>` + Array.from({ length: p.moves }, (_, i) => `<i class="${i < used ? 'used' : ''}"></i>`).join('');
   $('#b-undo').disabled = !game.history.length || game.solved;
   $('#b-reset').disabled = !game.history.length || game.solved;
   $('#b-hint').disabled = game.solved;
@@ -405,7 +406,7 @@ addEventListener('keydown', (e) => {
 const unlock = () => { unlockSound(); unlockMatchSound(); };
 for (const id of ['#btn-start-cam', '#btn-start-mouse']) $(id).addEventListener('click', unlock);
 const soundBtn = $('#b-sound');
-const showSound = () => { soundBtn.textContent = isMuted() ? '소리 꺼짐' : '소리 켜짐'; soundBtn.classList.toggle('off', isMuted()); };
+const showSound = () => { soundBtn.textContent = isMuted() ? t('소리 꺼짐') : t('소리 켜짐'); soundBtn.classList.toggle('off', isMuted()); };
 soundBtn.addEventListener('click', () => { unlock(); setMuted(!isMuted()); if (isMuted()) matchSfx.stopBurn(); showSound(); });
 showSound();
 

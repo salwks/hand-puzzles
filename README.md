@@ -29,6 +29,16 @@ GitHub Pages로 배포한다(`.github/workflows/pages.yml`: main에 푸시하면
 - 정책 페이지: `about.html`, `guide.html`, `privacy.html`, `terms.html`, `credits.html`(외부 자료 라이선스), `404.html`, `sitemap.xml`, `robots.txt`.
 - 진단 로그와 WiLoR 보정은 localhost에서만 켜지고, 공개 사이트에서는 보정 패널에서도 숨겨진다.
 
+## 다국어 (한국어 · English · 日本語)
+
+페이지는 하나, 언어는 런타임에 바꾼다. 한국어 원문이 번역 키다.
+
+- `app/i18n-boot.js`(head): `?lang=` → 저장된 선택 → 브라우저 언어 순으로 정하고, 영어·일본어면 사전(`app/i18n/en.js`, `ja.js`)을 불러온다.
+- `app/i18n-apply.js`(게임 코드 직전 defer): 정적 문구를 블록(innerHTML) 단위로 번역하고 언어 선택기를 단다. 나중에 화면에 들어오는 한국어도 사전에 있으면 번역한다.
+- `app/t.js`: 코드 속 문구는 `t('…')`, 문장은 ``t`${n}수 남음` ``(키 `{0}수 남음`). 규칙용 데이터(패·화투 이름 등)는 한국어 그대로 두고 화면에 나갈 때 값으로 번역한다.
+- 문구를 바꾸거나 더하면: `node tools/i18n-wrap.mjs app/<파일>.js`(새 한국어 문자열 감싸기) → 브라우저에서 정적 문구 수집 후 `node tools/i18n-extract.mjs` → `tools/translations/*.json`에 번역 추가 → `node tools/i18n-build.mjs tools/translations/{mahjong,gostop,pages,puzzles,arcade,overrides}.json`(빠진 키·자리표시자·태그 검사).
+- 숨긴 세 게임(빛의 길·도미노 연쇄·코드 요원)은 아직 한국어만.
+
 ## 실행
 
 카메라(getUserMedia)와 ES 모듈 때문에 `file://`이 아닌 localhost로 열어야 한다.

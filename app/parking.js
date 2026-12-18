@@ -3,6 +3,7 @@
 // the hand's motion since the grab, projected onto the car's direction, is what moves it, so
 // sideways drift and the camera's slant don't matter. A slide of any length is one move.
 // Three puzzles in a row with two stars or more open the next level.
+import { t } from './t.js';
 import * as P from './parking-logic.js';
 import { ParkingScene } from './parking-scene.js';
 import { createShell } from './shell.js';
@@ -110,7 +111,7 @@ function cancelDrag() {
 
 function undo() {
   if (game.drag || game.solved || game.auto) return;
-  if (!P.undo(game.g)) { shell.toast('되돌릴 이동이 없습니다', 1200); return; }
+  if (!P.undo(game.g)) { shell.toast(t('되돌릴 이동이 없습니다'), 1200); return; }
   scene.sync(game.g.pos);
   scene.clearHint();
   sfx('slide', { vol: 0.25, rate: 1.2 });
@@ -129,7 +130,7 @@ function hint() {
   if (!h) return;
   scene.showHint(game.g.pos.cars[h.car], h.d);
   const left = P.solve(game.g.pos).length;
-  shell.toast(`초록색 차를 화살표 쪽으로 — 여기서 ${left}수면 풉니다`, 2200);
+  shell.toast(t`초록색 차를 화살표 쪽으로 — 여기서 ${left}수면 풉니다`, 2200);
 }
 
 // ---------- 풀이 보기: plays the shortest solution from where the player is ----------
@@ -141,7 +142,7 @@ function showSolution() {
   if (!path) return;
   scene.clearHint();
   game.auto = { path, i: 0, timer: 0 };
-  shell.toast(`여기서 ${path.length}수 풀이를 보여 드립니다`, 1800);
+  shell.toast(t`여기서 ${path.length}수 풀이를 보여 드립니다`, 1800);
   render();
   const step = () => {
     const a = game.auto;
@@ -174,8 +175,8 @@ function watched() {
   save();
   scene.driveOut(() => {
     $('#p-done-stars').textContent = '☆☆☆';
-    $('#p-done-text').textContent = `풀이 보기 · 최소 ${game.g.p.best}수`;
-    $('#p-done-note').textContent = '직접 풀어야 별과 연속 기록이 쌓입니다';
+    $('#p-done-text').textContent = t`풀이 보기 · 최소 ${game.g.p.best}수`;
+    $('#p-done-note').textContent = t('직접 풀어야 별과 연속 기록이 쌓입니다');
     setTimeout(() => { $('#p-done').hidden = false; }, 500);
   });
   render();
@@ -199,12 +200,12 @@ function win() {
   sfx('win2', { vol: 0.5 });
   scene.driveOut(() => {
     specialFx();
-    bigSay('탈출!');
+    bigSay(t('탈출!'));
     $('#p-done-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
-    $('#p-done-text').textContent = `${used}수 · 최소 ${p.best}수`;
-    $('#p-done-note').innerHTML = opened ? `<b>${P.LEVELS[L].name} 단계가 열렸습니다</b>`
-      : stars < 3 ? `최소 수로 풀면 별 셋${L === prog.unlocked && L < P.LEVELS.length ? ` · 연속 ${prog.streak[L]}/3` : ''}`
-      : L === prog.unlocked && L < P.LEVELS.length ? `다음 단계까지 연속 ${prog.streak[L]}/3` : '';
+    $('#p-done-text').textContent = t`${used}수 · 최소 ${p.best}수`;
+    $('#p-done-note').innerHTML = opened ? t`<b>${P.LEVELS[L].name} 단계가 열렸습니다</b>`
+      : stars < 3 ? t`최소 수로 풀면 별 셋${L === prog.unlocked && L < P.LEVELS.length ? t` · 연속 ${prog.streak[L]}/3` : ''}`
+      : L === prog.unlocked && L < P.LEVELS.length ? t`다음 단계까지 연속 ${prog.streak[L]}/3` : '';
     setTimeout(() => { $('#p-done').hidden = false; }, 700);
   });
   render();
@@ -228,13 +229,13 @@ function onHandPose(frame) {
 function render() {
   const g = game.g;
   if (!g) return;
-  $('#p-levels').innerHTML = P.LEVELS.map((L, i) => `<button class="btn small tab" data-level="${i + 1}" aria-pressed="${prog.level === i + 1}" ${i + 1 > prog.unlocked ? 'disabled title="앞 단계에서 3문제 연속 별 둘 이상"' : ''}>${L.name}</button>`).join('');
+  $('#p-levels').innerHTML = P.LEVELS.map((L, i) => `<button class="btn small tab" data-level="${i + 1}" aria-pressed="${prog.level === i + 1}" ${i + 1 > prog.unlocked ? t('disabled title="앞 단계에서 3문제 연속 별 둘 이상"') : ''}>${L.name}</button>`).join('');
   $('#p-used').textContent = g.used;
-  $('#p-best').textContent = ` / 최소 ${g.p.best}`;
+  $('#p-best').textContent = t` / 최소 ${g.p.best}`;
   const s = P.stars(Math.max(g.used, 0), g.p.best);
   $('#p-stars').textContent = g.used <= g.p.best ? '★★★' : '★'.repeat(s) + '☆'.repeat(3 - s);
-  $('#p-id').textContent = `${P.LEVELS[g.p.level - 1].name} · 문제 ${g.p.n + 1}/${P.count(g.p.level)}${prog.best[g.p.id] ? ` · 최고 ${'★'.repeat(prog.best[g.p.id])}` : ''}`;
-  $('#banner-text').innerHTML = game.auto ? `<b>풀이 보기</b> ${game.auto.i}/${game.auto.path.length}수` : game.solved ? '<b>탈출!</b>' : '차를 집어 <b>앞뒤로</b> 밀어 빨간 차의 길을 여세요';
+  $('#p-id').textContent = t`${P.LEVELS[g.p.level - 1].name} · 문제 ${g.p.n + 1}/${P.count(g.p.level)}${prog.best[g.p.id] ? t` · 최고 ${'★'.repeat(prog.best[g.p.id])}` : ''}`;
+  $('#banner-text').innerHTML = game.auto ? t`<b>풀이 보기</b> ${game.auto.i}/${game.auto.path.length}수` : game.solved ? t('<b>탈출!</b>') : t('차를 집어 <b>앞뒤로</b> 밀어 빨간 차의 길을 여세요');
   $('#b-undo').disabled = !g.history.length || game.solved;
   $('#b-reset').disabled = !g.history.length || game.solved;
   $('#b-hint').disabled = game.solved || Boolean(game.auto);
@@ -277,7 +278,7 @@ addEventListener('keydown', (e) => {
 });
 for (const id of ['#btn-start-cam', '#btn-start-mouse']) $(id).addEventListener('click', () => unlockSound());
 const soundBtn = $('#b-sound');
-const showSound = () => { soundBtn.textContent = isMuted() ? '소리 꺼짐' : '소리 켜짐'; soundBtn.classList.toggle('off', isMuted()); };
+const showSound = () => { soundBtn.textContent = isMuted() ? t('소리 꺼짐') : t('소리 켜짐'); soundBtn.classList.toggle('off', isMuted()); };
 soundBtn.addEventListener('click', () => { unlockSound(); setMuted(!isMuted()); showSound(); });
 showSound();
 

@@ -3,6 +3,7 @@
 // answer by exhaustive search (so a puzzle is only offered when it's solvable in exactly the
 // stated number of moves, with few answers), rates difficulty, checks a player's board and gives
 // hints. Pure: no DOM; the same seed always makes the same puzzle.
+import { t } from './t.js';
 
 // ---------- randomness ----------
 
@@ -134,11 +135,11 @@ export function solveEquation(cells, k, mode) {
 // ---------- equation generation ----------
 
 export const EQ_LEVELS = [
-  { name: '한 개 옮기기', moves: [1], modes: ['move'], forms: ['a+b=c', 'a-b=c'], max: 9, maxAnswers: 2, opChange: false },
-  { name: '연산자까지', moves: [1], modes: ['move'], forms: ['a+b=c', 'a-b=c', 'a*b=c'], max: 20, maxAnswers: 2, opChange: true },
-  { name: '빼기 · 더하기', moves: [1, 2], modes: ['remove', 'add'], forms: ['a+b=c', 'a-b=c', 'a*b=c'], max: 60, maxAnswers: 2, opChange: true },
-  { name: '두 개 옮기기', moves: [2], modes: ['move'], forms: ['a+b=c', 'a-b=c', 'a*b=c'], max: 99, maxAnswers: 1, opChange: true },
-  { name: '세 개 옮기기', moves: [2, 3, 3], modes: ['move'], forms: ['a+b=c', 'a-b=c', 'a+b-c=d', 'a*b=c'], max: 99, maxAnswers: 1, opChange: true },
+  { name: t('한 개 옮기기'), moves: [1], modes: ['move'], forms: ['a+b=c', 'a-b=c'], max: 9, maxAnswers: 2, opChange: false },
+  { name: t('연산자까지'), moves: [1], modes: ['move'], forms: ['a+b=c', 'a-b=c', 'a*b=c'], max: 20, maxAnswers: 2, opChange: true },
+  { name: t('빼기 · 더하기'), moves: [1, 2], modes: ['remove', 'add'], forms: ['a+b=c', 'a-b=c', 'a*b=c'], max: 60, maxAnswers: 2, opChange: true },
+  { name: t('두 개 옮기기'), moves: [2], modes: ['move'], forms: ['a+b=c', 'a-b=c', 'a*b=c'], max: 99, maxAnswers: 1, opChange: true },
+  { name: t('세 개 옮기기'), moves: [2, 3, 3], modes: ['move'], forms: ['a+b=c', 'a-b=c', 'a+b-c=d', 'a*b=c'], max: 99, maxAnswers: 1, opChange: true },
 ];
 
 /** A true equation of the given form with every number between 0 and max. */
@@ -333,11 +334,11 @@ const keyOf = (on) => on.map((x) => (x ? 1 : 0)).join('');
 // ---------- shape generation ----------
 
 export const SHAPE_LEVELS = [
-  { name: '빼서 맞추기', kind: 'square', size: [4, 3], cells: [4, 7], moves: [1, 2, 3], modes: ['remove'], maxAnswers: 2 },
-  { name: '옮겨 맞추기', kind: 'square', size: [4, 3], cells: [4, 7], moves: [1, 2], modes: ['move'], maxAnswers: 2 },
-  { name: '삼각형', kind: 'triangle', size: [4, 2], cells: [4, 8], moves: [1, 2], modes: ['remove', 'move'], maxAnswers: 2 },
-  { name: '세 개 옮기기', kind: 'square', size: [4, 3], cells: [5, 8], moves: [2, 3, 3], modes: ['move'], maxAnswers: 1 },
-  { name: '삼각형 · 세 개', kind: 'triangle', size: [4, 2], cells: [6, 9], moves: [2, 3, 3], modes: ['move'], maxAnswers: 1 },
+  { name: t('빼서 맞추기'), kind: 'square', size: [4, 3], cells: [4, 7], moves: [1, 2, 3], modes: ['remove'], maxAnswers: 2 },
+  { name: t('옮겨 맞추기'), kind: 'square', size: [4, 3], cells: [4, 7], moves: [1, 2], modes: ['move'], maxAnswers: 2 },
+  { name: t('삼각형'), kind: 'triangle', size: [4, 2], cells: [4, 8], moves: [1, 2], modes: ['remove', 'move'], maxAnswers: 2 },
+  { name: t('세 개 옮기기'), kind: 'square', size: [4, 3], cells: [5, 8], moves: [2, 3, 3], modes: ['move'], maxAnswers: 1 },
+  { name: t('삼각형 · 세 개'), kind: 'triangle', size: [4, 2], cells: [6, 9], moves: [2, 3, 3], modes: ['move'], maxAnswers: 1 },
 ];
 
 /** A connected figure of n unit cells (squares, or triangles), as its set of sticks. */
@@ -355,7 +356,7 @@ function figure(r, lat, n) {
   return on;
 }
 
-const NOUN = { square: '정사각형', triangle: '삼각형' };
+const NOUN = { square: t('정사각형'), triangle: t('삼각형') };
 
 /**
  * A shape puzzle: { kind: 'shape', lattice, on, moves, mode, target, answers: [key], … } —
@@ -386,7 +387,7 @@ export function makeShape(seed, level = 1) {
       kind: 'shape', level, seed, id: `S${level}-${seed}`,
       shape: L.kind, size: L.size, lattice: lat, on, moves: k, mode, target, now: now.count,
       answers: answers.map((a) => a.key),
-      prompt: `성냥 ${k}개를 ${mode === 'remove' ? '빼서' : '옮겨'} ${NOUN[L.kind]} ${target}개를 만드세요`,
+      prompt: t`성냥 ${k}개를 ${mode === 'remove' ? t('빼서') : t('옮겨')} ${NOUN[L.kind]} ${target}개를 만드세요`,
       stars: Math.max(1, Math.min(3, k + (L.kind === 'triangle' ? 1 : 0) - (mode === 'remove' ? 1 : 0))),
     };
   }
@@ -403,8 +404,8 @@ export function makePuzzle(seed, { type = 'equation', level = 1 } = {}) {
 /** The prompt shown above an equation puzzle. */
 export function promptOf(p) {
   if (p.kind === 'shape') return p.prompt;
-  const verb = { move: '옮겨', remove: '빼서', add: '더해' }[p.mode];
-  return `성냥 ${p.moves}개를 ${verb} 식을 참으로 만드세요`;
+  const verb = { move: t('옮겨'), remove: t('빼서'), add: t('더해') }[p.mode];
+  return t`성냥 ${p.moves}개를 ${verb} 식을 참으로 만드세요`;
 }
 
 /**

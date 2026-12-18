@@ -1,6 +1,7 @@
 // Mahjong scene: a baize table in a lacquered frame, and 136 two-layer tiles (ivory body,
 // jade back) with carved faces drawn in code. Every tile always has a pose computed from
 // its place in the game — wall, hand, river or meld — and glides there when that changes.
+import { t } from './t.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -188,10 +189,10 @@ export class MahjongScene extends Stage {
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     g.font = '600 64px "Noto Serif KR", serif';
-    g.fillText(`${wind} ${n}국`, 128, 108);
+    g.fillText(t`${wind} ${n}국`, 128, 108);
     g.font = '28px "IBM Plex Sans KR", sans-serif';
     g.fillStyle = '#9c9385';
-    g.fillText(`남은 패 ${left}`, 128, 176);
+    g.fillText(t`남은 패 ${left}`, 128, 176);
     this.windTex.needsUpdate = true;
   }
 

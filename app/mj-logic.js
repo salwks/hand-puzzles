@@ -3,6 +3,7 @@
 // Tile types 0..33: 0-8 man (1-9m), 9-17 pin (1-9p), 18-26 sou (1-9s),
 // 27-30 winds E S W N, 31-33 dragons 白 發 中. The 136 physical tiles have ids 0..135, type = id >> 2.
 // Melds: { kind: 'chi' | 'pon' | 'kan' | 'ankan', tiles: [types], from?: seat }. 'ankan' stays closed.
+import { t } from './t.js';
 
 export const EAST = 27, HAKU = 31, HATSU = 32, CHUN = 33;
 export const typeOf = (id) => id >> 2;
@@ -11,8 +12,8 @@ export const isTerminal = (t) => t < 27 && (t % 9 === 0 || t % 9 === 8);
 export const isYaochu = (t) => isHonor(t) || isTerminal(t);
 export const suitOf = (t) => (t < 27 ? Math.floor(t / 9) : 3);
 
-const SUIT_KO = ['만', '통', '삭'];
-const HONOR_KO = ['동', '남', '서', '북', '백', '발', '중'];
+const SUIT_KO = [t('만'), t('통'), t('삭')];
+const HONOR_KO = [t('동'), t('남'), t('서'), t('북'), t('백'), t('발'), t('중')];
 export const tileName = (t) => (t < 27 ? `${(t % 9) + 1}${SUIT_KO[suitOf(t)]}` : HONOR_KO[t - 27]);
 
 /** Parse '123m456p77z' style strings into types (z: 1-7 = 동남서북백발중). For tests and demos. */
@@ -145,11 +146,11 @@ function roundUp100(x) { return Math.ceil(x / 100) * 100; }
 /** Base points → what each player pays. */
 export function payments(han, fu, { dealer, tsumo }) {
   let base = fu * 2 ** (han + 2), limit = '';
-  if (han >= 13) { base = 8000; limit = '역만'; }
-  else if (han >= 11) { base = 6000; limit = '삼배만'; }
-  else if (han >= 8) { base = 4000; limit = '배만'; }
-  else if (han >= 6) { base = 3000; limit = '하네만'; }
-  else if (han >= 5 || base >= 2000) { base = 2000; limit = '만관'; }
+  if (han >= 13) { base = 8000; limit = t('역만'); }
+  else if (han >= 11) { base = 6000; limit = t('삼배만'); }
+  else if (han >= 8) { base = 4000; limit = t('배만'); }
+  else if (han >= 6) { base = 3000; limit = t('하네만'); }
+  else if (han >= 5 || base >= 2000) { base = 2000; limit = t('만관'); }
   if (!tsumo) { const total = roundUp100(base * (dealer ? 6 : 4)); return { total, ron: total, limit }; }
   if (dealer) { const each = roundUp100(base * 2); return { total: each * 3, each, limit }; }
   const fromDealer = roundUp100(base * 2), fromOthers = roundUp100(base);
@@ -173,28 +174,28 @@ export function evaluate(ctx) {
   const dora = allTypes.reduce((n, t) => n + doraTypes.filter((d) => d === t).length, 0);
 
   const common = [];
-  if (riichi) common.push({ name: '리치', han: 1 });
-  if (riichi && ippatsu) common.push({ name: '일발', han: 1 });
-  if (isClosed && tsumo) common.push({ name: '멘젠쯔모', han: 1 });
-  if (lastTile) common.push({ name: tsumo ? '해저로월' : '하저로어', han: 1 });
+  if (riichi) common.push({ name: t('리치'), han: 1 });
+  if (riichi && ippatsu) common.push({ name: t('일발'), han: 1 });
+  if (isClosed && tsumo) common.push({ name: t('멘젠쯔모'), han: 1 });
+  if (lastTile) common.push({ name: tsumo ? t('해저로월') : t('하저로어'), han: 1 });
 
   const candidates = [];
   const flush = () => {
     const suits = new Set(allTypes.filter((t) => t < 27).map(suitOf));
     const honors = allTypes.some(isHonor);
-    if (suits.size === 1 && !honors) return { name: '청일색', han: isClosed ? 6 : 5 };
-    if (suits.size === 1 && honors) return { name: '혼일색', han: isClosed ? 3 : 2 };
+    if (suits.size === 1 && !honors) return { name: t('청일색'), han: isClosed ? 6 : 5 };
+    if (suits.size === 1 && honors) return { name: t('혼일색'), han: isClosed ? 3 : 2 };
     return null;
   };
-  const tanyao = allTypes.every((t) => !isYaochu(t)) ? { name: '탕야오', han: 1 } : null;
+  const tanyao = allTypes.every((t) => !isYaochu(t)) ? { name: t('탕야오'), han: 1 } : null;
 
   // Thirteen orphans and seven pairs are shapes of their own.
-  if (melds.length === 0 && isKokushi(c)) candidates.push({ yaku: [{ name: '국사무쌍', han: 13 }], fu: 30, yakuman: true });
+  if (melds.length === 0 && isKokushi(c)) candidates.push({ yaku: [{ name: t('국사무쌍'), han: 13 }], fu: 30, yakuman: true });
   if (melds.length === 0 && isChiitoi(c)) {
-    const y = [...common, { name: '치또이츠', han: 2 }];
+    const y = [...common, { name: t('치또이츠'), han: 2 }];
     if (tanyao) y.push(tanyao);
     const f = flush(); if (f) y.push(f);
-    if (allTypes.every(isYaochu)) y.push({ name: '혼노두', han: 2 });
+    if (allTypes.every(isYaochu)) y.push({ name: t('혼노두'), han: 2 });
     candidates.push({ yaku: y, fu: 25 });
   }
 
@@ -228,35 +229,35 @@ export function evaluate(ctx) {
 
     const concealedTrips = trips.filter((s) => !s.open).length;
     const dragonTrips = trips.filter((s) => s.t >= HAKU).length;
-    if (dragonTrips === 3) return { yaku: [{ name: '대삼원', han: 13 }], fu: 30, yakuman: true };
-    if (concealedTrips === 4) return { yaku: [{ name: '스안커', han: 13 }], fu: 30, yakuman: true };
+    if (dragonTrips === 3) return { yaku: [{ name: t('대삼원'), han: 13 }], fu: 30, yakuman: true };
+    if (concealedTrips === 4) return { yaku: [{ name: t('스안커'), han: 13 }], fu: 30, yakuman: true };
 
     if (tanyao) y.push(tanyao);
     const pinfu = isClosed && seqs.length === 4 && !yakuhai(d.pair) && r.wait === 'ryanmen';
-    if (pinfu) y.push({ name: '핑후', han: 1 });
+    if (pinfu) y.push({ name: t('핑후'), han: 1 });
     for (const s of trips) {
-      if (s.t >= HAKU) y.push({ name: `역패 ${HONOR_KO[s.t - 27]}`, han: 1 });
-      if (s.t === seatWind) y.push({ name: '자풍패', han: 1 });
-      if (s.t === roundWind) y.push({ name: '장풍패', han: 1 });
+      if (s.t >= HAKU) y.push({ name: t`역패 ${HONOR_KO[s.t - 27]}`, han: 1 });
+      if (s.t === seatWind) y.push({ name: t('자풍패'), han: 1 });
+      if (s.t === roundWind) y.push({ name: t('장풍패'), han: 1 });
     }
     if (isClosed) {
       const keys = seqs.map((s) => s.t).sort((a, b) => a - b);
       let dup = 0;
       for (let i = 0; i < keys.length - 1; i++) if (keys[i] === keys[i + 1]) { dup++; i++; }
-      if (dup === 2) y.push({ name: '량페코', han: 3 });
-      else if (dup === 1) y.push({ name: '이페코', han: 1 });
+      if (dup === 2) y.push({ name: t('량페코'), han: 3 });
+      else if (dup === 1) y.push({ name: t('이페코'), han: 1 });
     }
-    for (let n = 0; n < 7; n++) if ([0, 9, 18].every((b) => seqs.some((s) => s.t === b + n))) { y.push({ name: '삼색동순', han: isClosed ? 2 : 1 }); break; }
-    for (const b of [0, 9, 18]) if ([0, 3, 6].every((k) => seqs.some((s) => s.t === b + k))) { y.push({ name: '일기통관', han: isClosed ? 2 : 1 }); break; }
-    if (trips.length === 4) y.push({ name: '또이또이', han: 2 });
-    if (concealedTrips === 3) y.push({ name: '삼암각', han: 2 });
-    if (dragonTrips === 2 && d.pair >= HAKU) y.push({ name: '소삼원', han: 2 });
+    for (let n = 0; n < 7; n++) if ([0, 9, 18].every((b) => seqs.some((s) => s.t === b + n))) { y.push({ name: t('삼색동순'), han: isClosed ? 2 : 1 }); break; }
+    for (const b of [0, 9, 18]) if ([0, 3, 6].every((k) => seqs.some((s) => s.t === b + k))) { y.push({ name: t('일기통관'), han: isClosed ? 2 : 1 }); break; }
+    if (trips.length === 4) y.push({ name: t('또이또이'), han: 2 });
+    if (concealedTrips === 3) y.push({ name: t('삼암각'), han: 2 });
+    if (dragonTrips === 2 && d.pair >= HAKU) y.push({ name: t('소삼원'), han: 2 });
     const f = flush(); if (f) y.push(f);
     const hasYaochu = (s) => (s.kind === 'seq' ? s.t % 9 === 0 || s.t % 9 === 6 : isYaochu(s.t));
     if (sets.every(hasYaochu) && isYaochu(d.pair)) {
-      if (seqs.length === 0) y.push({ name: '혼노두', han: 2 });
-      else if (!allTypes.some(isHonor)) y.push({ name: '준찬타', han: isClosed ? 3 : 2 });
-      else y.push({ name: '찬타', han: isClosed ? 2 : 1 });
+      if (seqs.length === 0) y.push({ name: t('혼노두'), han: 2 });
+      else if (!allTypes.some(isHonor)) y.push({ name: t('준찬타'), han: isClosed ? 3 : 2 });
+      else y.push({ name: t('찬타'), han: isClosed ? 2 : 1 });
     }
 
     // fu

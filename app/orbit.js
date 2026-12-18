@@ -2,6 +2,7 @@
 // loop, turns the tracked hand into a dial (open hand = aim by wrist roll, fist = EMP), or the
 // mouse into an aim (cursor direction, right click / Space = EMP), and keeps the HUD, the
 // sounds and the effects in step with the engine's events.
+import { t } from './t.js';
 import * as O from './orbit-logic.js';
 import { OrbitScene } from './orbit-scene.js';
 import { createShell } from './shell.js';
@@ -58,7 +59,7 @@ function onHandPose(frame) {
   if (pose === 'open') {
     if (dial.ref === null) {
       dial.ref = dial.roll;
-      if (game.playing) shell.toast('다이얼 영점을 맞췄습니다 — 지금 손 각도가 위쪽', 2200);
+      if (game.playing) shell.toast(t('다이얼 영점을 맞췄습니다 — 지금 손 각도가 위쪽'), 2200);
     }
     game.target = O.dialAim(dial.roll, dial.ref);
     if (game.paused && game.pauseWhy === 'hand') setPaused(false);
@@ -68,9 +69,9 @@ function onHandPose(frame) {
 }
 
 function zeroDial() {
-  if (performance.now() - game.dial.seen > 300) { shell.toast('손을 펴서 보여준 상태에서 영점을 맞추세요'); return; }
+  if (performance.now() - game.dial.seen > 300) { shell.toast(t('손을 펴서 보여준 상태에서 영점을 맞추세요')); return; }
   game.dial.ref = game.dial.roll;
-  shell.toast('다이얼 영점을 맞췄습니다', 1600);
+  shell.toast(t('다이얼 영점을 맞췄습니다'), 1600);
 }
 
 function drawDial() {
@@ -89,12 +90,12 @@ function drawDial() {
   const ax = 100 + Math.sin(c) * 80, ay = 100 - Math.cos(c) * 80;
   $('#o-dial-arc').setAttribute('d', present && pose === 'open' ? `M 100 20 A 80 80 0 0 ${c >= 0 ? 1 : 0} ${ax.toFixed(1)} ${ay.toFixed(1)}` : '');
   const aimDeg = Math.round(((Math.PI / 2 - game.aim) * 180) / Math.PI);
-  $('#o-dial-roll').textContent = present ? `손목 ${deg > 0 ? '+' : ''}${deg}°` : '손목 —';
-  $('#o-dial-aim').textContent = `조준 ${((aimDeg % 360) + 360) % 360}°`;
-  $('#o-dial-state').textContent = !present ? '손을 펴서 카메라에 보이세요'
-    : pose === 'fist' ? '주먹 — EMP'
-    : pose === 'open' ? (ref === null ? '영점 맞추는 중' : '다이얼 잡음 · 손목을 돌려 조준')
-    : '손을 펴면 조준합니다';
+  $('#o-dial-roll').textContent = present ? t`손목 ${deg > 0 ? '+' : ''}${deg}°` : t('손목 —');
+  $('#o-dial-aim').textContent = t`조준 ${((aimDeg % 360) + 360) % 360}°`;
+  $('#o-dial-state').textContent = !present ? t('손을 펴서 카메라에 보이세요')
+    : pose === 'fist' ? t('주먹 — EMP')
+    : pose === 'open' ? (ref === null ? t('영점 맞추는 중') : t('다이얼 잡음 · 손목을 돌려 조준'))
+    : t('손을 펴면 조준합니다');
   box.classList.toggle('grab', present && pose === 'open');
   box.classList.toggle('fist', present && pose === 'fist');
 }
@@ -154,10 +155,10 @@ function setPaused(on, why = '') {
   $('#o-pause').hidden = !on;
   const first = game.st && game.st.t < 1;
   $('#o-pause .overline').textContent = first ? 'READY' : 'PAUSED';
-  $('#o-pause h2').textContent = first ? '다이얼 잡기' : '일시정지';
-  $('#o-pause-why').textContent = why !== 'hand' ? 'P를 누르거나 계속하기를 누르세요'
-    : first ? '손을 펴서 똑바로 세우면 시작합니다 — 그 각도가 위쪽(영점)이 됩니다'
-    : '손이 보이지 않습니다 — 손을 펴 보이면 계속합니다';
+  $('#o-pause h2').textContent = first ? t('다이얼 잡기') : t('일시정지');
+  $('#o-pause-why').textContent = why !== 'hand' ? t('P를 누르거나 계속하기를 누르세요')
+    : first ? t('손을 펴서 똑바로 세우면 시작합니다 — 그 각도가 위쪽(영점)이 됩니다')
+    : t('손이 보이지 않습니다 — 손을 펴 보이면 계속합니다');
 }
 $('#o-resume').addEventListener('click', () => setPaused(false));
 $('#b-pause').addEventListener('click', () => setPaused(!game.paused, 'key'));
@@ -171,7 +172,7 @@ for (const id of ['#btn-start-cam', '#btn-start-mouse']) {
     game.mode = id === '#btn-start-cam' ? 'hand' : 'mouse';
     if (game.mode === 'mouse') { setTimeout(newGame, 300); return; }
     // the hand model takes a few seconds to load: start once the camera is on (or fall back to the mouse)
-    banner('<b>카메라 준비 중</b> — 손 인식 모델을 불러옵니다');
+    banner(t('<b>카메라 준비 중</b> — 손 인식 모델을 불러옵니다'));
     const t0 = performance.now();
     const wait = setInterval(() => {
       if (shell.cameraOn()) { clearInterval(wait); game.dial.ref = null; newGame(); }
@@ -218,27 +219,27 @@ function handle(evs) {
       }
       case 'crash': scene.explode(ev.id, ev.x, ev.y, ev.kind); break;
       case 'hurt': flash(true); scene.shake = 0.4; orbitSfx.hurt(); break;
-      case 'shieldBreak': orbitSfx.shieldBreak(); shell.toast('방어막이 막아냈습니다', 1400); break;
+      case 'shieldBreak': orbitSfx.shieldBreak(); shell.toast(t('방어막이 막아냈습니다'), 1400); break;
       case 'emp': scene.shock(); orbitSfx.emp(); flash(false); break;
-      case 'empEmpty': orbitSfx.empty(); shell.toast('EMP를 다 썼습니다 — 다음 스테이지에 채워집니다', 1600); break;
-      case 'pickup': orbitSfx.pickup(); shell.toast({ spread: '산탄 — 3갈래 레이저', pierce: '관통 — 적을 뚫고 지나감', rapid: '속사 — 초당 10발', shield: '방어막 — 한 번 막아줌' }[ev.kind], 1600); break;
+      case 'empEmpty': orbitSfx.empty(); shell.toast(t('EMP를 다 썼습니다 — 다음 스테이지에 채워집니다'), 1600); break;
+      case 'pickup': orbitSfx.pickup(); shell.toast({ spread: t('산탄 — 3갈래 레이저'), pierce: t('관통 — 적을 뚫고 지나감'), rapid: t('속사 — 초당 10발'), shield: t('방어막 — 한 번 막아줌') }[ev.kind], 1600); break;
       case 'dashCharge': { const e = st.enemies.find((x) => x.id === ev.id); orbitSfx.charge(e?.x ?? 0); break; }
       case 'lanceLock': orbitSfx.lock(ev.x); break;
       case 'blinkWarn': orbitSfx.blink(ev.x); break;
       case 'bullet': orbitSfx.bullet(ev.x); break;
-      case 'stagger': orbitSfx.deflect(0); bigSay('막았다!'); break;
+      case 'stagger': orbitSfx.deflect(0); bigSay(t('막았다!')); break;
       case 'wave': {
         orbitSfx.wave();
         const intro = ev.intro ? O.ENEMIES[ev.intro] : null;
-        banner(`<b>STAGE ${ev.stage} · WAVE ${ev.wave}</b>${intro ? ` — 새 적 <em>${intro.name}</em>` : ''}`);
+        banner(`<b>STAGE ${ev.stage} · WAVE ${ev.wave}</b>${intro ? t` — 새 적 <em>${intro.name}</em>` : ''}`);
         break;
       }
-      case 'waveClear': banner(`<b>WAVE ${ev.wave} 방어 성공</b>`); break;
-      case 'boss': orbitSfx.alarm(); bigSay(ev.name); banner(`<b>경고 — 보스 접근</b> ${ev.name}`); break;
-      case 'bossPhase': orbitSfx.phase(); banner(`<b>보스 페이즈 ${ev.phase}</b>`); break;
-      case 'bossDown': orbitSfx.bossBoom(); specialFx(); bigSay('격파!'); break;
-      case 'stageClear': banner(`<b>STAGE ${ev.stage} 클리어</b> — 선체 1칸 회복`); break;
-      case 'victory': victoryFx('승리!'); orbitSfx.win(); end(true); break;
+      case 'waveClear': banner(t`<b>WAVE ${ev.wave} 방어 성공</b>`); break;
+      case 'boss': orbitSfx.alarm(); bigSay(ev.name); banner(t`<b>경고 — 보스 접근</b> ${ev.name}`); break;
+      case 'bossPhase': orbitSfx.phase(); banner(t`<b>보스 페이즈 ${ev.phase}</b>`); break;
+      case 'bossDown': orbitSfx.bossBoom(); specialFx(); bigSay(t('격파!')); break;
+      case 'stageClear': banner(t`<b>STAGE ${ev.stage} 클리어</b> — 선체 1칸 회복`); break;
+      case 'victory': victoryFx(t('승리!')); orbitSfx.win(); end(true); break;
       case 'over': orbitSfx.over(); scene.explode(0, 0, 0, 'spark', true); end(false); break;
       default: break;
     }
@@ -256,11 +257,11 @@ function end(won) {
   if (record) try { localStorage.setItem(BEST_KEY, String(st.score)); } catch { /* storage blocked */ }
   setTimeout(() => {
     $('#o-end-over').textContent = won ? 'VICTORY' : 'GAME OVER';
-    $('#o-end-title').textContent = won ? '궤도를 지켰습니다' : '선체 파괴';
+    $('#o-end-title').textContent = won ? t('궤도를 지켰습니다') : t('선체 파괴');
     $('#o-end-score').textContent = st.score.toLocaleString();
     $('#o-end-stage').textContent = `${st.stage}-${st.wave}`;
     $('#o-end-kills').textContent = st.kills;
-    $('#o-end-best').textContent = record ? '최고 기록!' : `최고 기록 ${best.toLocaleString()}`;
+    $('#o-end-best').textContent = record ? t('최고 기록!') : t`최고 기록 ${best.toLocaleString()}`;
     $('#o-end').hidden = false;
   }, won ? 2600 : 1400);
 }
@@ -283,9 +284,9 @@ function hud(force = false) {
   set('#o-combo', st.combo >= 2 ? `×${st.combo}` : '—');
   set('#o-hull', pips(st.ship.hp, O.HULL) + (st.ship.shield ? '<i class="on shield"></i>' : ''));
   set('#o-emp', pips(st.emp, O.EMP_CHARGES));
-  set('#o-emp-key', shell.cameraOn() ? '주먹 쥐기' : '우클릭 · Space');
+  set('#o-emp-key', shell.cameraOn() ? t('주먹 쥐기') : t('우클릭 · Space'));
   const p = st.power;
-  set('#o-powers', [['spread', '산탄'], ['pierce', '관통'], ['rapid', '속사']].filter(([k]) => p[k] > 0).map(([k, n]) => `<span class="chip ${k}">${n} ${Math.ceil(p[k])}s</span>`).join(''));
+  set('#o-powers', [['spread', t('산탄')], ['pierce', t('관통')], ['rapid', t('속사')]].filter(([k]) => p[k] > 0).map(([k, n]) => `<span class="chip ${k}">${n} ${Math.ceil(p[k])}s</span>`).join(''));
   const b = O.bossBar(st);
   $('#o-boss').hidden = !b;
   if (b) {
@@ -297,10 +298,10 @@ function hud(force = false) {
 }
 
 const soundBtn = $('#b-sound');
-const showSound = () => { soundBtn.textContent = isMuted() ? '소리 꺼짐' : '소리 켜짐'; soundBtn.classList.toggle('off', isMuted()); };
+const showSound = () => { soundBtn.textContent = isMuted() ? t('소리 꺼짐') : t('소리 켜짐'); soundBtn.classList.toggle('off', isMuted()); };
 soundBtn.addEventListener('click', () => { unlock(); setMuted(!isMuted()); orbitSfx.mute(isMuted()); showSound(); });
 showSound();
-banner('<b>궤도 방어</b> — 시작을 누르세요');
+banner(t('<b>궤도 방어</b> — 시작을 누르세요'));
 
 // Debug / test handle
 window.__orbit = { game, scene, O, hand: shell.injectHandFrame, newGame, handle };

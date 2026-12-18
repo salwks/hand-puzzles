@@ -4,6 +4,7 @@
 //   modalOpen(), dragging(), startDrag(x,y) -> bool, moveDrag(x,y), endDrag(x,y),
 //   cancelDrag(), updateHover(x,y | null), refresh()  (redraw banner etc.)
 // and optionally onHandPose(frame) (every tracked frame) and onWheel/onContext for mouse extras.
+import { t } from './t.js';
 import { HandTracker, HAND_CONNECTIONS, ACTIVE_REGION } from './hand.js';
 import { SessionLog } from './log.js';
 import { WilorClient } from './wilor-client.js';
@@ -28,7 +29,7 @@ export function createShell({ scene, gameId }) {
   const log = new SessionLog();
   log.event('game', { id: gameId });
   log.onStatus = (ok) => {
-    $('#log-status').textContent = ok ? `진단 로그 기록 중 · ${log.sent}` : '진단 로그 저장 실패';
+    $('#log-status').textContent = ok ? t`진단 로그 기록 중 · ${log.sent}` : t('진단 로그 저장 실패');
   };
 
   let toastTimer;
@@ -67,11 +68,11 @@ export function createShell({ scene, gameId }) {
     document.body.classList.toggle('tracking-lost', Boolean(tracker) && !present);
     document.body.classList.toggle('pinching', present && frame.pinching);
     const wilorOn = tracker?.external?.connected && tracker.external.enabled;
-    const label = !tracker ? '카메라 꺼짐' : present ? `추적 안정 · ${Math.round(fps)} FPS${wilorOn ? ` · 3D ${tracker.external.stats.fps.toFixed(1)}/s` : ''}` : '손을 찾는 중';
-    $('#engine-state').textContent = !tracker ? '' : wilorOn ? `WiLoR 3D 보정 켜짐 (${tracker.external.stats.ms} ms)` : tracker.external?.enabled ? 'WiLoR 서버 없음 — MediaPipe만' : 'MediaPipe만';
+    const label = !tracker ? t('카메라 꺼짐') : present ? t`추적 안정 · ${Math.round(fps)} FPS${wilorOn ? ` · 3D ${tracker.external.stats.fps.toFixed(1)}/s` : ''}` : t('손을 찾는 중');
+    $('#engine-state').textContent = !tracker ? '' : wilorOn ? t`WiLoR 3D 보정 켜짐 (${tracker.external.stats.ms} ms)` : tracker.external?.enabled ? t('WiLoR 서버 없음 — MediaPipe만') : t('MediaPipe만');
     for (const node of document.querySelectorAll('.track-label')) node.textContent = label;
-    $('#pinch-state').textContent = !present ? '' : frame.pinching ? '집은 상태' : '편 상태';
-    $('#hand-side').textContent = present ? { left: '왼손', right: '오른손' }[scene.handSide()] ?? '' : '';
+    $('#pinch-state').textContent = !present ? '' : frame.pinching ? t('집은 상태') : t('편 상태');
+    $('#hand-side').textContent = present ? { left: t('왼손'), right: t('오른손') }[scene.handSide()] ?? '' : '';
     if (!present || frame.pinchRatio === undefined) return;
     const pct = (v) => `${Math.min(1, v / 1.2) * 100}%`;
     for (const gauge of document.querySelectorAll('.gauge')) {
@@ -199,7 +200,7 @@ export function createShell({ scene, gameId }) {
   // ---------- camera ----------
 
   function setCameraButtons(on, busy = false) {
-    $('#btn-cam').textContent = on ? '카메라 끄기' : '카메라 켜기';
+    $('#btn-cam').textContent = on ? t('카메라 끄기') : t('카메라 켜기');
     for (const id of ['#btn-cam', '#btn-cam-on']) $(id).disabled = busy;
     el.cam.classList.toggle('off', !on && !busy);
   }
@@ -238,7 +239,7 @@ export function createShell({ scene, gameId }) {
       el.camStatus.textContent = '';
       setCameraButtons(false);
       const denied = err?.name === 'NotAllowedError' || err?.name === 'NotFoundError';
-      toast(denied ? '카메라를 사용할 수 없습니다. 마우스로 플레이하세요.' : '손 인식 모델을 불러오지 못했습니다. 마우스로 플레이하세요.', 4000);
+      toast(denied ? t('카메라를 사용할 수 없습니다. 마우스로 플레이하세요.') : t('손 인식 모델을 불러오지 못했습니다. 마우스로 플레이하세요.'), 4000);
     }
   }
 
