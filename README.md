@@ -18,11 +18,11 @@
 - **코드 요원** (`hacker.html`) — 3단계 코딩 퍼즐: 5×5 판에서 요원이 프로그램 칸의 이동 타일을 한 박자씩 실행하고, 2×2 회전 발판은 정해진 박자에 저절로 돕니다. 작성(열쇠 카드를 줍고 출구로) → 교란(타일 순서는 그대로, 좌우로만 밀어 함정으로) → 방어(붙은 두 타일을 연결해 모든 교란 차단)의 세 단계. 타일은 핀치로 옮기고 밉니다. 문제는 즉석 생성하며, 어떤 정답 프로그램으로 풀어도 교란과 방어가 가능한 것만 냅니다. 규칙 엔진 `app/hacker-logic.js`, 테스트 `tools/test-hacker-logic.mjs`(무차별 대입과 대조).
 - `index.html` — 게임 선택 화면.
 
-## 공개 사이트 (game.serious-lab.com)
+## 공개 사이트 (games.serious-lab.com)
 
-사이트 파일은 `sh tools/build-site.sh`로 `_site/`에 모은다(도구·로그·개발 서버 제외, 숨긴 게임 제외). 배포는 Cloudflare Workers(Compute): main에 푸시하면 Cloudflare가 빌드 명령 `sh tools/build-site.sh`, 배포 명령 `npx wrangler deploy`(`wrangler.jsonc`)로 올린다. Custom domain `game.serious-lab.com`. 보안 헤더는 `_headers`(HSTS, nosniff, 카메라는 이 사이트만, 다른 사이트의 iframe 삽입 금지).
+사이트 파일은 `sh tools/build-site.sh`로 `_site/`에 모은다(도구·로그·개발 서버 제외, 숨긴 게임 제외). 배포는 Cloudflare Workers(Compute): main에 푸시하면 Cloudflare가 빌드 명령 `sh tools/build-site.sh`, 배포 명령 `npx wrangler deploy`(`wrangler.jsonc`)로 올린다. Custom domain `games.serious-lab.com`. 보안 헤더는 `_headers`(HSTS, nosniff, 카메라는 이 사이트만, 다른 사이트의 iframe 삽입 금지).
 
-- 도메인: Cloudflare Worker의 Custom domain `game.serious-lab.com` (serious-lab.com DNS도 Cloudflare).
+- 도메인: Cloudflare Worker의 Custom domain `games.serious-lab.com` (serious-lab.com DNS도 Cloudflare).
 - 광고: Google AdSense. 승인 후 `node tools/set-site.mjs --adsense ca-pub-… --slot-hub … --slot-guide … --email …`
   → `app/site-config.js`, `ads.txt`, 각 페이지의 확인용 메타 태그가 채워진다. 설정 전에는 광고 코드가 아예 실리지 않는다.
 - 광고는 게임 목록(`index.html`)과 게임 방법(`guide.html`)에만 둔다. 게임 화면에는 손 커서·핀치 클릭이 광고에 닿지 않도록 광고를 두지 않는다(자동 광고를 켤 때도 게임 페이지는 제외할 것).

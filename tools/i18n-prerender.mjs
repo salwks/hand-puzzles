@@ -10,7 +10,7 @@ import path from 'path';
 import vm from 'vm';
 
 const SITE = process.argv[2] || '_site';
-const ORIGIN = 'https://game.serious-lab.com';
+const ORIGIN = 'https://games.serious-lab.com';
 const LANGS = { en: 'en', ja: 'ja', zh: 'zh-Hans' };
 const HANGUL = /[가-힣]/;
 const INLINE = new Set(['b', 'strong', 'i', 'em', 'br', 'small', 'span']);
