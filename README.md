@@ -20,11 +20,9 @@
 
 ## 공개 사이트 (game.serious-lab.com)
 
-사이트 파일은 `sh tools/build-site.sh`로 `_site/`에 모은다(도구·로그·개발 서버 제외, 숨긴 게임 제외). 배포는 둘 중 하나:
-- Cloudflare Workers(Compute): 저장소 연결, 빌드 명령 `sh tools/build-site.sh`, 배포 명령 `npx wrangler deploy`(`wrangler.jsonc`), Custom domain `game.serious-lab.com`.
-- GitHub Pages: `.github/workflows/pages.yml`(같은 스크립트 사용).
+사이트 파일은 `sh tools/build-site.sh`로 `_site/`에 모은다(도구·로그·개발 서버 제외, 숨긴 게임 제외). 배포는 Cloudflare Workers(Compute): main에 푸시하면 Cloudflare가 빌드 명령 `sh tools/build-site.sh`, 배포 명령 `npx wrangler deploy`(`wrangler.jsonc`)로 올린다. Custom domain `game.serious-lab.com`. 보안 헤더는 `_headers`(HSTS, nosniff, 카메라는 이 사이트만, 다른 사이트의 iframe 삽입 금지).
 
-- 도메인: `CNAME` = `game.serious-lab.com`. DNS에 `game` → `salwks.github.io` CNAME 레코드가 필요하다.
+- 도메인: Cloudflare Worker의 Custom domain `game.serious-lab.com` (serious-lab.com DNS도 Cloudflare).
 - 광고: Google AdSense. 승인 후 `node tools/set-site.mjs --adsense ca-pub-… --slot-hub … --slot-guide … --email …`
   → `app/site-config.js`, `ads.txt`, 각 페이지의 확인용 메타 태그가 채워진다. 설정 전에는 광고 코드가 아예 실리지 않는다.
 - 광고는 게임 목록(`index.html`)과 게임 방법(`guide.html`)에만 둔다. 게임 화면에는 손 커서·핀치 클릭이 광고에 닿지 않도록 광고를 두지 않는다(자동 광고를 켤 때도 게임 페이지는 제외할 것).

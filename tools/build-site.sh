@@ -1,11 +1,11 @@
 #!/bin/sh
 # Collects the files the public site serves into _site/ (no tools, logs, dev servers or notes).
-# Used by Cloudflare (build command: sh tools/build-site.sh, output: _site) and the GitHub Pages workflow.
+# Used by Cloudflare (build command: sh tools/build-site.sh, deploy: npx wrangler deploy).
 set -e
 cd "$(dirname "$0")/.."
 rm -rf _site
 mkdir _site
-cp *.html style.css CNAME robots.txt sitemap.xml .nojekyll _site/
+cp *.html style.css _headers robots.txt sitemap.xml _site/
 [ -f ads.txt ] && cp ads.txt _site/ || true
 cp -r app assets _site/
 mkdir -p _site/vendor/splash && cp vendor/splash/splash-tank.js vendor/splash/LICENSE _site/vendor/splash/
