@@ -1,17 +1,19 @@
-// Language choice, loaded first in <head>: ?lang= in the address, else the saved choice, else the
-// browser's language (Korean, Japanese, otherwise English). For English and Japanese it loads the
+// Language choice, loaded first in <head>: ?lang= in the address, else a language the visitor picked
+// in the menu, else the browser's language (Korean, Japanese, otherwise English). For English and Japanese it loads the
 // dictionary right away (so the page and the game code both have it) and hides the page until the
 // static text is translated by i18n-apply.js.
 (function () {
   var LANGS = ['ko', 'en', 'ja'];
   var lang = null;
+  // 1. a language in the address (?lang=en — shared links, search engines); not remembered
   try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) { /* old browser */ }
-  if (LANGS.indexOf(lang) < 0) { try { lang = localStorage.getItem('lang'); } catch (e) { lang = null; } }
+  // 2. a language the visitor picked in the language menu
+  if (LANGS.indexOf(lang) < 0) { try { lang = localStorage.getItem('lang-picked'); } catch (e) { lang = null; } }
+  // 3. the browser's language (the default): Korean, Japanese, otherwise English
   if (LANGS.indexOf(lang) < 0) {
     var nav = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
     lang = nav.filter(function (x) { return LANGS.indexOf(x) >= 0; })[0] || 'en';
   }
-  try { localStorage.setItem('lang', lang); } catch (e) { /* storage blocked */ }
   window.LANG = lang;
   document.documentElement.lang = lang;
   // A Korean value on its way to the screen (a card, a hand, a level, "피 12장"): the whole string,

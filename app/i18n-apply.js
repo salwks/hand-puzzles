@@ -89,8 +89,10 @@
       var op = document.createElement('option'); op.value = o[0]; op.textContent = o[1]; if (o[0] === lang) op.selected = true; sel.appendChild(op);
     });
     sel.addEventListener('change', function () {
-      try { localStorage.setItem('lang', sel.value); } catch (e) { /* storage blocked */ }
-      var u = new URL(location.href); u.searchParams.set('lang', sel.value); location.href = u.toString();
+      // remember only an explicit pick; picking the browser's own language goes back to following it
+      var browser = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); }).filter(function (x) { return ['ko', 'en', 'ja'].indexOf(x) >= 0; })[0] || 'en';
+      try { if (sel.value === browser) localStorage.removeItem('lang-picked'); else localStorage.setItem('lang-picked', sel.value); } catch (e) { /* storage blocked */ }
+      var u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.toString();
     });
     if (after) { sel.classList.add('in-hud'); after.insertAdjacentElement('afterend', sel); } else slot.appendChild(sel);
   }
