@@ -26,7 +26,7 @@ export function unlockOrbitSound() {
   for (const [bank, n] of Object.entries(BANKS)) {
     for (let i = 0; i < n; i++) {
       const name = n > 1 ? `${bank}${i}` : bank;
-      fetch(`assets/sfx/orbit/${name}.m4a`)
+      fetch(`/assets/sfx/orbit/${name}.m4a`)
         .then((r) => r.arrayBuffer())
         .then((b) => ctx.decodeAudioData(b))
         .then((buf) => { (buffers[bank] ??= []).push(buf); if (bank === 'hum' && humWanted) hum(true); })

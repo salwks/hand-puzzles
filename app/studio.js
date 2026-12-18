@@ -21,7 +21,7 @@ export function studioLight(stage, { lampScale = 4.6, envIntensity = 0.75 } = {}
   stage.renderer.toneMappingExposure = 1.0;
   stage.scene.fog = null;
   stage.scene.environmentIntensity = envIntensity;
-  new RGBELoader().load('assets/hdri/studio_small_09_1k.hdr', (hdr) => {
+  new RGBELoader().load('/assets/hdri/studio_small_09_1k.hdr', (hdr) => {
     const pmrem = new THREE.PMREMGenerator(stage.renderer);
     stage.scene.environment = pmrem.fromEquirectangular(hdr).texture;
     stage.scene.environmentRotation = new THREE.Euler(0, 0.9, 0); // softboxes up and to the left, like the lamp

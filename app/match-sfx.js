@@ -17,7 +17,7 @@ export function unlockMatchSound() {
   out.connect(ctx.destination);
   for (const [bank, names] of Object.entries(FILES)) {
     for (const name of names) {
-      fetch(`assets/sfx/match/${name}.m4a`)
+      fetch(`/assets/sfx/match/${name}.m4a`)
         .then((r) => r.arrayBuffer())
         .then((b) => ctx.decodeAudioData(b))
         .then((buf) => { (buffers[bank] ??= []).push(buf); })

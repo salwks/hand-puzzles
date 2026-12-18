@@ -47,7 +47,7 @@ export function unlockSound() {
   master.connect(ctx.destination);
   room = makeRoom();
   for (const [bank, name] of files()) {
-    fetch(`assets/sfx/${name}.m4a`)
+    fetch(`/assets/sfx/${name}.m4a`)
       .then((r) => r.arrayBuffer())
       .then((b) => ctx.decodeAudioData(b))
       .then((buf) => { (buffers[bank] ??= []).push(buf); })

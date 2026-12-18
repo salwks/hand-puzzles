@@ -25,7 +25,7 @@ const FILES = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `Sou${n}`), 'Ton', 'Nan', 'Shaa', 'Pei', 'Haku', 'Hatsu', 'Chun',
 ];
 /** URL of a tile face image (also used by the HTML overlays). */
-export const tileSrc = (t) => `assets/tiles/${FILES[t]}.svg`;
+export const tileSrc = (t) => `/assets/tiles/${FILES[t]}.svg`;
 
 const FACE_W = 300, FACE_H = 400;
 const faceTex = new Map();

@@ -92,7 +92,9 @@
       // remember only an explicit pick; picking the browser's own language goes back to following it
       var browser = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); }).filter(function (x) { return ['ko', 'en', 'ja', 'zh'].indexOf(x) >= 0; })[0] || 'en';
       try { if (sel.value === browser) localStorage.removeItem('lang-picked'); else localStorage.setItem('lang-picked', sel.value); } catch (e) { /* storage blocked */ }
-      var u = new URL(location.href); u.searchParams.delete('lang'); location.href = u.toString();
+      // the same page in the other language: Korean at the root, the others in /en/, /ja/, /zh/
+      var rest = location.pathname.replace(/^\/(en|ja|zh)(?=\/|$)/, '') || '/';
+      location.href = (sel.value === 'ko' ? '' : '/' + sel.value) + rest + location.hash;
     });
     if (after) { sel.classList.add('in-hud'); after.insertAdjacentElement('afterend', sel); } else slot.appendChild(sel);
   }

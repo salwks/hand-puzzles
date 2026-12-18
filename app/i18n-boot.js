@@ -1,18 +1,28 @@
-// Language choice, loaded first in <head>: ?lang= in the address, else a language the visitor picked
-// in the menu, else the browser's language (Korean, Japanese, otherwise English). For English and Japanese it loads the
-// dictionary right away (so the page and the game code both have it) and hides the page until the
-// static text is translated by i18n-apply.js.
+// Language choice, loaded first in <head>. Korean pages live at the site root; English, Japanese
+// and Chinese copies are pre-rendered into /en/, /ja/, /zh/ (tools/i18n-prerender.mjs), so the
+// language of a page is its folder. On a Korean page, a visitor who asked for another language
+// (?lang=, a language picked in the menu, else the browser's language) is sent to that copy —
+// never a search crawler, which must see each address in its own language. Other-language pages
+// also load the dictionary for text the game code builds (app/t.js).
 (function () {
   var LANGS = ['ko', 'en', 'ja', 'zh'];
-  var lang = null;
-  // 1. a language in the address (?lang=en — shared links, search engines); not remembered
-  try { lang = new URLSearchParams(location.search).get('lang'); } catch (e) { /* old browser */ }
-  // 2. a language the visitor picked in the language menu
-  if (LANGS.indexOf(lang) < 0) { try { lang = localStorage.getItem('lang-picked'); } catch (e) { lang = null; } }
-  // 3. the browser's language (the default): Korean, Japanese, Chinese (Simplified), otherwise English
-  if (LANGS.indexOf(lang) < 0) {
-    var nav = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
-    lang = nav.filter(function (x) { return LANGS.indexOf(x) >= 0; })[0] || 'en';
+  var BOT = /bot|crawl|spider|slurp|bingpreview|mediapartners|facebookexternalhit|embedly|preview/i;
+  var m = location.pathname.match(/^\/(en|ja|zh)(\/|$)/);
+  var lang = m ? m[1] : 'ko';
+  if (!m) {
+    var want = null;
+    try { want = new URLSearchParams(location.search).get('lang'); } catch (e) { /* old browser */ }
+    if (LANGS.indexOf(want) < 0) { try { want = localStorage.getItem('lang-picked'); } catch (e) { want = null; } }
+    if (LANGS.indexOf(want) < 0 && !BOT.test(navigator.userAgent)) {
+      var nav = (navigator.languages || [navigator.language || 'en']).map(function (x) { return String(x).slice(0, 2).toLowerCase(); });
+      want = nav.filter(function (x) { return LANGS.indexOf(x) >= 0; })[0] || 'en';
+    }
+    if (want && want !== 'ko' && LANGS.indexOf(want) >= 0 && !/\/404(\.html)?$/.test(location.pathname)) {
+      var q = location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '');
+      document.documentElement.style.visibility = 'hidden';
+      location.replace('/' + want + location.pathname + q + location.hash);
+      return;
+    }
   }
   window.LANG = lang;
   document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;

@@ -123,7 +123,7 @@ export class RiggedHand {
     this.points = Array.from({ length: 21 }, v);
     const loader = new GLTFLoader();
     for (const side of ['left', 'right']) {
-      loader.load(`assets/hand-${side}.glb`, (gltf) => {
+      loader.load(`/assets/hand-${side}.glb`, (gltf) => {
         const rig = new Rig(gltf, this.material);
         rig.root.visible = false;
         this.group.add(rig.root);

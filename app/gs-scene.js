@@ -13,7 +13,7 @@ const CARRY_Y = 0.9;
 const HOVER = 1.1;
 
 /** URL of a card face (also used by the HTML overlays). */
-export const cardSrc = (id) => `assets/hwatu/${CARDS[id].file}.svg`;
+export const cardSrc = (id) => `/assets/hwatu/${CARDS[id].file}.svg`;
 
 // ---------- card art ----------
 
