@@ -26,6 +26,8 @@ jobs:
           cp *.html style.css CNAME robots.txt sitemap.xml .nojekyll _site/
           [ -f ads.txt ] && cp ads.txt _site/ || true
           cp -r app assets _site/
+          # games held back from the public site until their patent status is checked
+          for g in laser domino hacker; do rm -f _site/$g.html _site/app/$g*.js; done
           mkdir -p _site/vendor/splash && cp vendor/splash/splash-tank.js vendor/splash/LICENSE _site/vendor/splash/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
