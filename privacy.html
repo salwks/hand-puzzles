@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="app/i18n-boot.js"></script>
+  <script async src="app/analytics.js"></script>
   <title>개인정보처리방침 · Game Field</title>
   <meta name="description" content="Game Field의 개인정보처리방침: 카메라 영상은 전송·저장하지 않으며, 광고(Google AdSense)와 쿠키 사용에 대해 안내합니다.">
   <link rel="canonical" href="https://games.serious-lab.com/privacy">
@@ -42,6 +43,7 @@
       <ul>
         <li><b>카메라 영상</b>: 손 인식을 위해 이용자가 허락한 경우에만 카메라를 켭니다. 영상은 이용자의 브라우저 안에서만 처리되며 서버로 전송되거나 저장되지 않습니다. 카메라는 게임 화면의 버튼으로 언제든 끌 수 있습니다.</li>
         <li><b>기기 저장소(localStorage)</b>: 게임 진행 상황(푼 문제, 열린 단계), 손 인식 보정값, 소리 켜기/끄기를 이용자의 브라우저에만 저장합니다. 사이트 운영자는 이 정보를 볼 수 없으며, 브라우저의 사이트 데이터 삭제로 지울 수 있습니다.</li>
+        <li><b>방문 통계</b>: Google 애널리틱스로 어떤 페이지를 얼마나 보는지(페이지 조회, 스크롤, 머문 시간, 대략적인 지역, 기기·브라우저 종류)를 집계합니다. 카메라 영상과 게임 진행 내용은 보내지 않습니다.</li>
         <li><b>광고 관련 정보</b>: 아래 3항의 광고 서비스가 쿠키 등을 통해 정보를 수집할 수 있습니다.</li>
       </ul>
     </section>
@@ -51,6 +53,7 @@
       <ul>
         <li>jsDelivr (3D 엔진 three.js, 손 인식 라이브러리 MediaPipe 등)</li>
         <li>Google Cloud Storage (손 인식 모델 파일), Google Fonts (글꼴)</li>
+        <li>Google 애널리틱스 (방문 통계, 쿠키 사용). 수집을 거부하려면: <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google 애널리틱스 차단 브라우저 부가기능</a></li>
       </ul>
     </section>
     <section>

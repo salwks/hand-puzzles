@@ -17,7 +17,10 @@
   "버릴 패를 집어 가운데 하천에 놓습니다. 버릴 패를 집은 채 손목을 비틀면 가로로 눕혀 리치를 선언합니다. 남이 버린 패를 내 쪽으로 끌어오면 퐁·치·깡·론입니다. 화면 옆 가이드가 지금 할 수 있는 일을 알려 줍니다. 점수는 게임 안에서만 쓰입니다.": "Pick up the tile to discard and place it in the discard pond in the center. Twist your wrist while holding the discard to lay it sideways and declare Riichi. Pull a tile someone else discarded toward you to call Pon, Chi, Kan or Ron. The guide beside the screen tells you what you can do right now. Scores are used only within the game.",
   "손패를 집어 바닥의 같은 달 위에 내려칩니다. 빠르게 내려칠수록 세게 소리가 납니다. 고를 할 때는 엄지를 들어 올리고, 스톱은 손바닥을 펴 보입니다. 점수는 게임 안에서만 쓰입니다.": "Pick up a card from your hand and slap it down on a matching month on the table. The faster you slap, the louder the smack. To call Go, give a thumbs-up; to Stop, show your open palm. Points are used only within the game.",
   "웹캠으로 손을 인식하는 방법: Game Field의 손 인식 설계와 한계": "How Game Field tracks your hand with a webcam: design notes and limits",
-  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Go-Stop scoring in Game Field: exactly how points are counted"
+  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Go-Stop scoring in Game Field: exactly how points are counted",
+  "<b>방문 통계</b>: Google 애널리틱스로 어떤 페이지를 얼마나 보는지(페이지 조회, 스크롤, 머문 시간, 대략적인 지역, 기기·브라우저 종류)를 집계합니다. 카메라 영상과 게임 진행 내용은 보내지 않습니다.": "<b>Visit statistics</b>: Google Analytics counts which pages are viewed and how (page views, scrolling, time on page, approximate region, device and browser type). Camera video and game progress are never sent.",
+  "Google 애널리틱스 (방문 통계, 쿠키 사용). 수집을 거부하려면:": "Google Analytics (visit statistics, uses cookies). To opt out:",
+  "Google 애널리틱스 차단 브라우저 부가기능": "Google Analytics Opt-out Browser Add-on"
  },
  "ja": {
   "을": "を",
@@ -36,7 +39,10 @@
   "버릴 패를 집어 가운데 하천에 놓습니다. 버릴 패를 집은 채 손목을 비틀면 가로로 눕혀 리치를 선언합니다. 남이 버린 패를 내 쪽으로 끌어오면 퐁·치·깡·론입니다. 화면 옆 가이드가 지금 할 수 있는 일을 알려 줍니다. 점수는 게임 안에서만 쓰입니다.": "捨てる牌をつまんで中央の河に置きます。捨てる牌をつまんだまま手首をひねると横向きにしてリーチを宣言します。他家が捨てた牌を自分の方へ引き寄せるとポン・チー・カン・ロンです。画面横のガイドが今できることを教えてくれます。点数はゲーム内でのみ使われ。",
   "손패를 집어 바닥의 같은 달 위에 내려칩니다. 빠르게 내려칠수록 세게 소리가 납니다. 고를 할 때는 엄지를 들어 올리고, 스톱은 손바닥을 펴 보입니다. 점수는 게임 안에서만 쓰입니다.": "手札をつまんで、場の同じ月の札の上に打ち付けます。速く打ち付けるほど大きな音が鳴ります。ゴーをするときは親指を立て、ストップは手のひらを開いて見せます。点数はゲーム内でのみ使われ。",
   "웹캠으로 손을 인식하는 방법: Game Field의 손 인식 설계와 한계": "Webカメラで手を認識するしくみ：Game Fieldの設計と限界（英語）",
-  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Fieldのゴーストップ点数ルール：実際の計算方法（英語）"
+  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Fieldのゴーストップ点数ルール：実際の計算方法（英語）",
+  "<b>방문 통계</b>: Google 애널리틱스로 어떤 페이지를 얼마나 보는지(페이지 조회, 스크롤, 머문 시간, 대략적인 지역, 기기·브라우저 종류)를 집계합니다. 카메라 영상과 게임 진행 내용은 보내지 않습니다.": "<b>アクセス統計</b>：Google アナリティクスで、どのページがどれだけ見られているか（ページビュー、スクロール、滞在時間、おおよその地域、端末・ブラウザの種類）を集計します。カメラ映像とゲームの進行内容は送信しません。",
+  "Google 애널리틱스 (방문 통계, 쿠키 사용). 수집을 거부하려면:": "Google アナリティクス（アクセス統計、Cookie を使用）。収集を拒否するには：",
+  "Google 애널리틱스 차단 브라우저 부가기능": "Google アナリティクス オプトアウト アドオン"
  },
  "zh": {
   "을": "",
@@ -56,6 +62,9 @@
   "버릴 패를 집어 가운데 하천에 놓습니다. 버릴 패를 집은 채 손목을 비틀면 가로로 눕혀 리치를 선언합니다. 남이 버린 패를 내 쪽으로 끌어오면 퐁·치·깡·론입니다. 화면 옆 가이드가 지금 할 수 있는 일을 알려 줍니다. 점수는 게임 안에서만 쓰입니다.": "拿起要打出的牌，放到中央的牌河里。拿着要打出的牌时扭动手腕，牌会横放，即宣告立直。把别人打出的牌拉到自己这边，就是碰·吃·杠·荣和。画面旁的引导会告诉你现在可以做什么。分数只在游戏中使用。",
   "손패를 집어 바닥의 같은 달 위에 내려칩니다. 빠르게 내려칠수록 세게 소리가 납니다. 고를 할 때는 엄지를 들어 올리고, 스톱은 손바닥을 펴 보입니다. 점수는 게임 안에서만 쓰입니다.": "拿起手牌，拍到场上同月份的牌上。拍得越快，声音越响。要 Go 时竖起大拇指，要 Stop 时亮出张开的手掌。分数只在游戏中使用。",
   "웹캠으로 손을 인식하는 방법: Game Field의 손 인식 설계와 한계": "用摄像头识别手的方法：Game Field 的设计与局限（英文）",
-  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Field 的 Go-Stop 计分规则：实际的计算方式（英文）"
+  "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Field 的 Go-Stop 计分规则：实际的计算方式（英文）",
+  "<b>방문 통계</b>: Google 애널리틱스로 어떤 페이지를 얼마나 보는지(페이지 조회, 스크롤, 머문 시간, 대략적인 지역, 기기·브라우저 종류)를 집계합니다. 카메라 영상과 게임 진행 내용은 보내지 않습니다.": "<b>访问统计</b>：通过 Google Analytics 统计各页面的浏览情况（页面浏览、滚动、停留时间、大致地区、设备和浏览器类型）。摄像头画面和游戏进度不会被发送。",
+  "Google 애널리틱스 (방문 통계, 쿠키 사용). 수집을 거부하려면:": "Google Analytics（访问统计，使用 Cookie）。如需拒绝收集：",
+  "Google 애널리틱스 차단 브라우저 부가기능": "Google Analytics 停用浏览器插件"
  }
 }
