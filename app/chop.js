@@ -165,7 +165,9 @@ function chopped(n) {
   game.count += n;
   game.chops++;
   game.done++;
-  game.feedTo += st.mm / 10; // the hand pushes the next piece's worth in as the knife lifts
+  // the hand pushes the next piece's worth in as the knife lifts; after the last one it comes
+  // all the way up to the blade (a thin style's step is shorter than the safety gap)
+  game.feedTo = game.done >= st.count ? Infinity : game.feedTo + st.mm / 10;
   thunk(true);
   vegLine();
   if (game.done === st.count) tone(880, 0.12);
