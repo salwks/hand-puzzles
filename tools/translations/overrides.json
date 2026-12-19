@@ -41,7 +41,16 @@
   "우주 방어 슈팅 게임 - 무료 3D 궤도 방어 · Game Field": "Space Defense Shooter - Free 3D Orbit Defense · Game Field",
   "손목을 다이얼처럼 돌려 겨누는 무료 3D 우주 방어 슈팅. 적 15종과 보스 다섯, 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.": "A free 3D space defense shooter: turn your wrist like a dial to aim. 15 enemy types and five bosses. No install or login; webcam hand tracking or mouse.",
   "물 시뮬레이션 - 무료 3D 물놀이 · Game Field": "3D Water Simulation - Free Interactive Water Toy · Game Field",
-  "유리 수조의 물을 손으로 휘저어 파도와 거품을 만드는 무료 3D 물 시뮬레이션. 설치·로그인 없이 웹캠 손 인식이나 마우스로 체험.": "Stir the water in a glass tank to make waves and foam in this free 3D water simulation toy. No install or login; webcam hand tracking or mouse."
+  "유리 수조의 물을 손으로 휘저어 파도와 거품을 만드는 무료 3D 물 시뮬레이션. 설치·로그인 없이 웹캠 손 인식이나 마우스로 체험.": "Stir the water in a glass tank to make waves and foam in this free 3D water simulation toy. No install or login; webcam hand tracking or mouse.",
+  "카메라 손동작 인식 게임 - 무료 3D 웹캠 게임 · Game Field": "Hand Gesture Webcam Games - Free 3D Browser Games · Game Field",
+  "체스 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "Chess Puzzle - Free Webcam Hand Gesture 3D Game · Game Field",
+  "펜토미노 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "Pentomino Puzzle - Free Webcam Hand Gesture 3D · Game Field",
+  "리치 마작 무료 - 카메라 손동작 인식 AI 대전 · Game Field": "Riichi Mahjong Free - Webcam Hand Gesture vs AI · Game Field",
+  "무료 고스톱 - 카메라 손동작 인식 3인 AI 대전 · Game Field": "Go-Stop Free - Webcam Hand Gesture Hwatu vs AI · Game Field",
+  "주차장 탈출 게임 - 카메라 손동작 인식 3D 퍼즐 · Game Field": "Car Escape Puzzle - Free Webcam Hand Gesture 3D · Game Field",
+  "성냥개비 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "Matchstick Puzzle - Free Webcam Hand Gesture 3D · Game Field",
+  "우주 방어 슈팅 게임 - 카메라 손동작 인식 3D · Game Field": "Space Defense Shooter - Webcam Hand Gesture 3D · Game Field",
+  "물 시뮬레이션 - 카메라 손동작 인식 3D 물놀이 · Game Field": "3D Water Simulation - Webcam Hand Gesture Toy · Game Field"
  },
  "ja": {
   "을": "を",
@@ -84,7 +93,16 @@
   "우주 방어 슈팅 게임 - 무료 3D 궤도 방어 · Game Field": "宇宙防衛シューティング無料 - 3D軌道防衛 · Game Field",
   "손목을 다이얼처럼 돌려 겨누는 무료 3D 우주 방어 슈팅. 적 15종과 보스 다섯, 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.": "手首をダイヤルのように回して狙う無料3D宇宙防衛シューティング。敵15種とボス5体、登録・インストール不要で遊べます。",
   "물 시뮬레이션 - 무료 3D 물놀이 · Game Field": "水シミュレーション無料 - 3D水遊び · Game Field",
-  "유리 수조의 물을 손으로 휘저어 파도와 거품을 만드는 무료 3D 물 시뮬레이션. 설치·로그인 없이 웹캠 손 인식이나 마우스로 체험.": "ガラス水槽の水を手でかき混ぜて波や泡を作る無料3D水シミュレーション。登録・インストール不要、Webカメラの手操作やマウスで遊べます。"
+  "유리 수조의 물을 손으로 휘저어 파도와 거품을 만드는 무료 3D 물 시뮬레이션. 설치·로그인 없이 웹캠 손 인식이나 마우스로 체험.": "ガラス水槽の水を手でかき混ぜて波や泡を作る無料3D水シミュレーション。登録・インストール不要、Webカメラの手操作やマウスで遊べます。",
+  "카메라 손동작 인식 게임 - 무료 3D 웹캠 게임 · Game Field": "カメラ ジェスチャー操作ゲーム - 無料3Dブラウザゲーム · Game Field",
+  "체스 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "チェスパズル無料 - カメラ ジェスチャー操作3D · Game Field",
+  "펜토미노 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "ペントミノパズル無料 - カメラ ジェスチャー操作3D · Game Field",
+  "리치 마작 무료 - 카메라 손동작 인식 AI 대전 · Game Field": "リーチ麻雀無料 - カメラ ジェスチャー操作AI対戦 · Game Field",
+  "무료 고스톱 - 카메라 손동작 인식 3인 AI 대전 · Game Field": "ゴストップ無料 - カメラ ジェスチャー操作 韓国花札 · Game Field",
+  "주차장 탈출 게임 - 카메라 손동작 인식 3D 퍼즐 · Game Field": "駐車場脱出パズル - カメラ ジェスチャー操作3D · Game Field",
+  "성냥개비 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "マッチ棒パズル無料 - カメラ ジェスチャー操作3D · Game Field",
+  "우주 방어 슈팅 게임 - 카메라 손동작 인식 3D · Game Field": "宇宙防衛シューティング - カメラ ジェスチャー操作3D · Game Field",
+  "물 시뮬레이션 - 카메라 손동작 인식 3D 물놀이 · Game Field": "水シミュレーション - カメラ ジェスチャー操作3D · Game Field"
  },
  "zh": {
   "을": "",
@@ -128,6 +146,15 @@
   "우주 방어 슈팅 게임 - 무료 3D 궤도 방어 · Game Field": "太空防御射击游戏 - 免费3D轨道防御 · Game Field",
   "손목을 다이얼처럼 돌려 겨누는 무료 3D 우주 방어 슈팅. 적 15종과 보스 다섯, 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.": "像转动旋钮一样转动手腕瞄准的免费3D太空防御射击。15种敌人和5个首领，无需安装登录。",
   "물 시뮬레이션 - 무료 3D 물놀이 · Game Field": "3D水流模拟 - 免费互动玩水 · Game Field",
-  "유리 수조의 물을 손으로 휘저어 파도와 거품을 만드는 무료 3D 물 시뮬레이션. 설치·로그인 없이 웹캠 손 인식이나 마우스로 체험.": "用手搅动玻璃水槽里的水，制造波浪和泡沫的免费3D水模拟玩具。无需安装登录，支持摄像头手势或鼠标操作。"
+  "유리 수조의 물을 손으로 휘저어 파도와 거품을 만드는 무료 3D 물 시뮬레이션. 설치·로그인 없이 웹캠 손 인식이나 마우스로 체험.": "用手搅动玻璃水槽里的水，制造波浪和泡沫的免费3D水模拟玩具。无需安装登录，支持摄像头手势或鼠标操作。",
+  "카메라 손동작 인식 게임 - 무료 3D 웹캠 게임 · Game Field": "摄像头手势控制游戏 - 免费3D网页游戏 · Game Field",
+  "체스 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "国际象棋解谜 - 免费摄像头手势控制3D · Game Field",
+  "펜토미노 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "五格骨牌在线玩 - 免费摄像头手势控制3D · Game Field",
+  "리치 마작 무료 - 카메라 손동작 인식 AI 대전 · Game Field": "立直麻将免费 - 摄像头手势控制AI对战 · Game Field",
+  "무료 고스톱 - 카메라 손동작 인식 3인 AI 대전 · Game Field": "韩国花牌免费玩 - 摄像头手势控制AI对战 · Game Field",
+  "주차장 탈출 게임 - 카메라 손동작 인식 3D 퍼즐 · Game Field": "挪车解谜游戏 - 免费摄像头手势控制3D · Game Field",
+  "성냥개비 퍼즐 무료 - 카메라 손동작 인식 3D · Game Field": "火柴棍谜题免费玩 - 摄像头手势控制3D · Game Field",
+  "우주 방어 슈팅 게임 - 카메라 손동작 인식 3D · Game Field": "太空防御射击 - 免费摄像头手势控制3D · Game Field",
+  "물 시뮬레이션 - 카메라 손동작 인식 3D 물놀이 · Game Field": "3D水流模拟 - 摄像头手势控制互动 · Game Field"
  }
 }
