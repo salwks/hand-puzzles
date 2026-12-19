@@ -51,7 +51,8 @@ const MISSIONS = [
 });
 
 const scene = new ChopScene($('#stage'));
-const shell = createShell({ scene, gameId: 'chop' });
+// a chopping hand is fast and often blurred or edge-on: find it again more readily than the puzzles do
+const shell = createShell({ scene, gameId: 'chop', tracking: { detect: 0.4, presence: 0.3, tracking: 0.3 } });
 const { bigSay, flash } = createFx(scene);
 
 const game = {

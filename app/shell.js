@@ -12,7 +12,7 @@ import { WilorClient } from './wilor-client.js';
 const $ = (sel) => document.querySelector(sel);
 const TUNE_KEY = 'solitaire-chess-tune';
 
-export function createShell({ scene, gameId }) {
+export function createShell({ scene, gameId, tracking }) {
   const el = {
     stage: $('#stage'), toast: $('#toast'), cursor: $('#cursor'),
     cam: $('#cam'), video: $('#video'), camCanvas: $('#cam-canvas'), camStatus: $('#cam-status'),
@@ -216,7 +216,7 @@ export function createShell({ scene, gameId }) {
       return;
     }
     setCameraButtons(false, true);
-    const next = new HandTracker(el.video, onHandFrame);
+    const next = new HandTracker(el.video, onHandFrame, tracking);
     try {
       await next.start((status) => { el.camStatus.textContent = status; });
       tracker = next;

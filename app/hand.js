@@ -78,8 +78,9 @@ export class HandTracker {
    * @param {(frame: {present: boolean, x?: number, y?: number, pinching?: boolean,
    *   pinchRatio?: number, landmarks?: Array}) => void} onFrame
    */
-  constructor(video, onFrame) {
+  constructor(video, onFrame, tuning = {}) {
     this.video = video;
+    this.tuning = tuning; // per-game detection thresholds (a game whose hand moves fast and edge-on picks it up again sooner)
     this.onFrame = onFrame;
     this.onDebug = null; // optional per-video-frame diagnostics sink
     this.external = null; // optional WilorClient: accurate 3D palm facing / roll at a few fps
@@ -128,9 +129,9 @@ export class HandTracker {
       runningMode: 'VIDEO',
       numHands: 1,
       // Lenient tracking keeps the hand through motion blur; detection stays strict.
-      minHandDetectionConfidence: 0.6,
-      minHandPresenceConfidence: 0.4,
-      minTrackingConfidence: 0.4,
+      minHandDetectionConfidence: this.tuning.detect ?? 0.6,
+      minHandPresenceConfidence: this.tuning.presence ?? 0.4,
+      minTrackingConfidence: this.tuning.tracking ?? 0.4,
     });
     try {
       this.landmarker = await HandLandmarker.createFromOptions(fileset, options('GPU'));
