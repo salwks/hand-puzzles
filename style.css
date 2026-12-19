@@ -765,3 +765,7 @@ html.i18n-pending body { visibility: hidden; }
 .notes-list a:hover { text-decoration: underline; }
 .article table th { white-space: nowrap; }
 .consent-open .lang-suggest { bottom: 150px; }
+.lang-select.corner { position: absolute; top: 14px; right: 16px; z-index: 50; }
+.hub-head .doc-nav { gap: 10px; margin-top: 6px; }
+.hub-head .doc-nav a { padding: 8px 18px; border: 1px solid var(--gold); border-radius: 2px; background: var(--surface); color: var(--gold-hi); font-size: 14px; }
+.hub-head .doc-nav a:hover { background: var(--gold); color: var(--bg, #14110c); text-decoration: none; }

@@ -105,6 +105,7 @@
     document.body.appendChild(bar);
   }
   function switcher() {
+    if (document.querySelector('.lang-select')) return;
     var slot = document.querySelector('[data-lang-slot]') || document.querySelector('.hud-tools') || document.querySelector('.doc-nav') || document.querySelector('.site-foot');
     var after = !document.querySelector('.hud-tools') && document.querySelector('#hud .sound-toggle');
     if (!slot && !after) return;
@@ -124,7 +125,9 @@
       var rest = location.pathname.replace(/^\/(en|ja|zh)(?=\/|$)/, '') || '/';
       location.href = (sel.value === 'ko' ? '' : '/' + sel.value) + rest + location.hash;
     });
-    if (after) { sel.classList.add('in-hud'); after.insertAdjacentElement('afterend', sel); } else slot.appendChild(sel);
+    if (after) { sel.classList.add('in-hud'); after.insertAdjacentElement('afterend', sel); }
+    else if (slot.matches('.doc-nav, .site-foot')) { sel.classList.add('corner'); document.body.appendChild(sel); } // pages without a HUD: top-right corner
+    else slot.appendChild(sel);
   }
   apply();
 })();
