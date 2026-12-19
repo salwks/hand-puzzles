@@ -189,9 +189,9 @@ function drawTrail() {
 
 // ---------- spawning ----------
 
-// Difficulty rises slowly over five minutes, eased so the first minute stays gentle:
+// Difficulty rises over two and a half minutes, eased so the first minute stays gentle:
 // one item at a time, long gaps, no rocks; then more per toss, shorter gaps, salvos and rocks.
-const RAMP_S = 300;
+const RAMP_S = 150;
 function level() { return Math.min(1, game.time / RAMP_S) ** 1.4; } // 0 → 1
 
 function toss() {
@@ -199,7 +199,7 @@ function toss() {
   const salvo = L > 0.2 && Math.random() < (L - 0.2) * 0.3;
   const most = 1 + Math.floor(L * 4); // 1 at the start, up to 5
   const count = salvo ? 3 + Math.floor(Math.random() * (1 + L * 3)) : 1 + Math.floor(Math.random() * most);
-  const rocks = game.time > 40 && Math.random() < 0.06 + L * 0.2 ? 1 : 0;
+  const rocks = game.time > 25 && Math.random() < 0.06 + L * 0.2 ? 1 : 0;
   const hw = scene.halfW, hh = scene.halfH;
   for (let i = 0; i < count + rocks; i++) {
     const kind = i < count ? ALL[Math.floor(Math.random() * ALL.length)] : 'rock';
@@ -213,7 +213,7 @@ function toss() {
     setTimeout(() => { if (game.playing) scene.spawn({ kind, r, x, y, vx, vy }); }, salvo ? i * 140 : i * 90);
   }
   game.nextSpawn = (salvo ? 3 : 2.4) - L * 1.5 + Math.random() * 0.4; // 2.4 s → 0.9 s between tosses
-  const stage = Math.floor(game.time / 60) + 1;
+  const stage = Math.floor(game.time / 30) + 1;
   if (stage > (game.stage || 1)) { game.stage = stage; shell.toast(t`${stage}단계 — 조금 더 빨라집니다`, 1600); }
 }
 
