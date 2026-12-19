@@ -189,13 +189,17 @@ function drawTrail() {
 
 // ---------- spawning ----------
 
-function level() { return Math.min(1, game.time / 120); } // 0 → 1 over two minutes
+// Difficulty rises slowly over five minutes, eased so the first minute stays gentle:
+// one item at a time, long gaps, no rocks; then more per toss, shorter gaps, salvos and rocks.
+const RAMP_S = 300;
+function level() { return Math.min(1, game.time / RAMP_S) ** 1.4; } // 0 → 1
 
 function toss() {
   const L = level();
-  const salvo = Math.random() < 0.12 + L * 0.2;
-  const count = salvo ? 3 + Math.floor(Math.random() * (2 + L * 3)) : 1 + Math.floor(Math.random() * (1.5 + L * 2.5));
-  const rocks = game.time > 15 && Math.random() < 0.15 + L * 0.2 ? 1 : 0;
+  const salvo = L > 0.2 && Math.random() < (L - 0.2) * 0.3;
+  const most = 1 + Math.floor(L * 4); // 1 at the start, up to 5
+  const count = salvo ? 3 + Math.floor(Math.random() * (1 + L * 3)) : 1 + Math.floor(Math.random() * most);
+  const rocks = game.time > 40 && Math.random() < 0.06 + L * 0.2 ? 1 : 0;
   const hw = scene.halfW, hh = scene.halfH;
   for (let i = 0; i < count + rocks; i++) {
     const kind = i < count ? ALL[Math.floor(Math.random() * ALL.length)] : 'rock';
@@ -206,9 +210,11 @@ function toss() {
     const vy = Math.sqrt(2 * GRAVITY * (apex - y));
     const tUp = vy / GRAVITY;
     const vx = ((Math.random() * 1.2 - 0.6) * hw * 0.7 - x * 0.6) / tUp;
-    setTimeout(() => { if (game.playing) scene.spawn({ kind, r, x, y, vx, vy }); }, salvo ? i * 140 : i * 60);
+    setTimeout(() => { if (game.playing) scene.spawn({ kind, r, x, y, vx, vy }); }, salvo ? i * 140 : i * 90);
   }
-  game.nextSpawn = (salvo ? 2.6 : 1.7) - L * 0.9 + Math.random() * 0.4;
+  game.nextSpawn = (salvo ? 3 : 2.4) - L * 1.5 + Math.random() * 0.4; // 2.4 s → 0.9 s between tosses
+  const stage = Math.floor(game.time / 60) + 1;
+  if (stage > (game.stage || 1)) { game.stage = stage; shell.toast(t`${stage}단계 — 조금 더 빨라집니다`, 1600); }
 }
 
 scene.onFrame = (dt) => {
@@ -231,7 +237,7 @@ scene.onFrame = (dt) => {
 function newGame() {
   scene.reset();
   scene.frozen = false;
-  Object.assign(game, { playing: true, paused: false, score: 0, lives: LIVES, cuts: 0, bestCombo: 0, time: 0, nextSpawn: 0.6, trail: [] });
+  Object.assign(game, { stage: 1, playing: true, paused: false, score: 0, lives: LIVES, cuts: 0, bestCombo: 0, time: 0, nextSpawn: 0.6, trail: [] });
   $('#s-end').hidden = true;
   $('#s-pause').hidden = true;
   hud();
