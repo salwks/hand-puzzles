@@ -252,30 +252,64 @@ function setPaused(on, why = '') {
   $('#s-pause-why').textContent = why === 'hand' ? t('손이 보이지 않습니다 — 손을 보이면 계속합니다') : t('P를 누르거나 계속하기를 누르세요');
 }
 
+// ---------- top 10, kept on this device ----------
+
+const TOP_KEY = 'slice-top10', NAME_KEY = 'slice-name';
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } },
+};
+const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+function drawTop(mark = -1) {
+  const top = store.get(TOP_KEY, []);
+  $('#s-top').innerHTML = top.length
+    ? top.map((r, i) => `<li class="${i === mark ? 'me' : ''}"><b>${i + 1}</b><span>${esc(r.name)}</span><em>${r.score}</em><small>${r.date}</small></li>`).join('')
+    : `<li class="empty">${t('아직 기록이 없습니다')}</li>`;
+}
+
 function end() {
   game.playing = false;
-  let best = 0;
-  try { best = Number(localStorage.getItem(BEST_KEY) || 0); } catch { /* storage blocked */ }
-  const record = game.score > best;
-  if (record) try { localStorage.setItem(BEST_KEY, String(game.score)); } catch { /* storage blocked */ }
+  const top = store.get(TOP_KEY, []);
+  const best = top[0]?.score ?? 0;
+  const ranks = game.score > 0 && (top.length < 10 || game.score > top[top.length - 1].score);
   setTimeout(() => {
     $('#s-end-score').textContent = game.score;
     $('#s-end-cuts').textContent = game.cuts;
     $('#s-end-combo').textContent = game.bestCombo || '—';
-    $('#s-end-best').textContent = record ? t('최고 기록!') : t`최고 기록 ${best}`;
+    $('#s-end-best').textContent = game.score > best ? t('최고 기록!') : t`최고 기록 ${best}`;
+    $('#s-entry').hidden = !ranks;
+    if (ranks) { const n = $('#s-name'); n.value = store.get(NAME_KEY, ''); setTimeout(() => n.focus(), 50); }
+    drawTop();
     $('#s-end').hidden = false;
   }, 900);
 }
 
+$('#s-entry').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = $('#s-name').value.trim().slice(0, 12) || t('이름 없음');
+  store.set(NAME_KEY, name);
+  const d = new Date();
+  const row = { name, score: game.score, date: `${d.getMonth() + 1}/${d.getDate()}` };
+  const top = store.get(TOP_KEY, []);
+  top.push(row);
+  top.sort((a, b) => b.score - a.score);
+  const mine = top.indexOf(row);
+  store.set(TOP_KEY, top.slice(0, 10));
+  $('#s-entry').hidden = true;
+  drawTop(mine);
+  hud();
+});
+
 function hud() {
   $('#s-score').textContent = game.score;
   $('#s-lives').innerHTML = Array.from({ length: LIVES }, (_, i) => `<i class="${i < game.lives ? 'on' : ''}"></i>`).join('');
-  let best = 0;
-  try { best = Number(localStorage.getItem(BEST_KEY) || 0); } catch { /* storage blocked */ }
+  const best = store.get(TOP_KEY, [])[0]?.score ?? Number(store.get(BEST_KEY, 0));
   $('#s-best').textContent = Math.max(best, game.score);
 }
 
 addEventListener('keydown', (e) => {
+  if (e.target.closest?.('input')) return;
   if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') { if (game.playing) setPaused(!game.paused, 'key'); }
 });
 $('#s-resume').addEventListener('click', () => setPaused(false));

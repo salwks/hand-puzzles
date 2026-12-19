@@ -779,3 +779,18 @@ body.slice .stats dd { font-size: 26px; }
 body.slice .o-row { margin-top: 10px; }
 body.slice .pips.hull i.on { background: var(--ruby); box-shadow: 0 0 8px rgba(201, 69, 75, 0.6); }
 #s-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3; }
+body.slice #s-end .card { max-height: 92vh; overflow-y: auto; }
+.top-entry { margin: 10px 0 4px; }
+.top-entry label { display: block; font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+.top-entry .row { display: flex; gap: 6px; }
+.top-entry input { flex: 1; min-width: 0; height: 40px; padding: 0 10px; background: rgba(0,0,0,0.35); border: 1px solid var(--line); color: inherit; font: inherit; }
+.top-entry .btn { margin: 0; height: 40px; }
+.top-title { font-size: 13px; letter-spacing: 0.08em; color: var(--muted); margin: 14px 0 6px; font-weight: 500; }
+.top10 { width: 100%; max-width: 360px; margin-left: auto !important; margin-right: auto !important; list-style: none; margin: 0 0 12px; padding: 0; font-size: 14px; }
+.top10 li { display: grid; grid-template-columns: 26px 1fr auto 44px; gap: 8px; align-items: baseline; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.top10 li b { color: var(--muted); font-weight: 500; }
+.top10 li span { text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top10 li em { font-style: normal; color: var(--gold); }
+.top10 li small { color: var(--muted); font-size: 11px; text-align: right; }
+.top10 li.me { background: rgba(212, 175, 90, 0.14); }
+.top10 li.empty { display: block; color: var(--muted); text-align: center; }

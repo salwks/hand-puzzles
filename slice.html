@@ -135,6 +135,12 @@
         <div><dt>최고 콤보</dt><dd id="s-end-combo">—</dd></div>
       </dl>
       <p id="s-end-best"></p>
+      <form id="s-entry" class="top-entry" hidden>
+        <label for="s-name">10위 안에 들었습니다 — 이름을 남기세요</label>
+        <div class="row"><input id="s-name" maxlength="12" autocomplete="nickname" placeholder="이름"><button class="btn primary" type="submit">기록하기</button></div>
+      </form>
+      <h3 class="top-title">이 기기의 기록 10위</h3>
+      <ol id="s-top" class="top10"></ol>
       <div class="stack"><button id="s-again" class="btn primary tall">다시 하기</button><a class="btn" href="./">게임 선택으로</a></div>
     </div>
   </section>
