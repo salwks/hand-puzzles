@@ -180,29 +180,52 @@ export class ChopScene extends Stage {
     }));
   }
 
-  /** Lays a fresh vegetable with its end at the knife; the knuckles sit `reach` cm behind the end. */
-  setup(kind, reach, target, showGuide) {
+  /**
+   * Lays a fresh vegetable with its end at the knife; the knuckles sit `reach` cm behind the end.
+   * The cut style splits it lengthwise first (already done, as a cook would before chopping
+   * across): `rows` pieces side by side and `layers` stacked, so one chop makes rows × layers
+   * pieces — cubes for 깍둑썰기, matchsticks for 채썰기, half-moons for 반달썰기.
+   */
+  setup(kind, reach, target, rows = 1, layers = 1) {
     this.clear();
     const p = this.protos.get(kind);
     this.kind = kind;
-    this.veg = new THREE.Mesh(p.geo.clone(), [p.mat, p.flesh]);
-    this.veg.castShadow = true;
-    this.feed.add(this.veg);
+    const geo = p.geo.clone();
+    geo.computeBoundingBox();
+    const bb = geo.boundingBox.clone();
+    let parts = [geo];
+    const split = (normal, at) => {
+      const plane = new THREE.Plane().setFromNormalAndCoplanarPoint(normal, at);
+      parts = parts.flatMap((g) => sliceGeometry(g, plane).filter(Boolean));
+    };
+    for (let i = 1; i < rows; i++) split(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, 0, bb.min.z + ((bb.max.z - bb.min.z) * i) / rows));
+    for (let i = 1; i < layers; i++) split(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, bb.min.y + ((bb.max.y - bb.min.y) * i) / layers, 0));
+    this.sticks = parts.map((g) => {
+      g.computeBoundingBox();
+      const c = g.boundingBox.getCenter(new THREE.Vector3());
+      const m = new THREE.Mesh(g, [p.mat, p.flesh]);
+      m.castShadow = true;
+      m.position.set(0, c.y > (bb.min.y + bb.max.y) / 2 && layers > 1 ? 0.04 : 0, c.z * 0.05); // hairline gaps show the cuts
+      this.feed.add(m);
+      return m;
+    });
     this.feed.position.set(KNIFE_X - 0.3, BOARD_TOP, 0);
-    this.veg.geometry.computeBoundingBox();
-    const bb = this.veg.geometry.boundingBox;
     this.vegTop = bb.max.y;
     this.knifeTop = bb.max.y + 4;
     this.grip.position.set(-reach, bb.max.y, 0);
     this.grip.scale.setScalar(0.9);
     this.tip = 0; // the cut end, in feed space
     this.guide.position.x = KNIFE_X + target;
-    this.guide.visible = showGuide;
-    this.pile = 0;
+    this.guide.visible = true;
+    this.vegLen = bb.max.x - bb.min.x;
   }
 
   clear() {
-    if (this.veg) { this.feed.remove(this.veg); this.veg.geometry.dispose(); this.veg = null; }
+    for (const m of this.sticks || []) { this.feed.remove(m); m.geometry.dispose(); }
+    this.sticks = [];
+  }
+
+  clearPile() {
     for (const s of this.slices) { this.scene.remove(s.mesh); s.mesh.geometry.dispose(); }
     this.slices = [];
   }
@@ -211,28 +234,37 @@ export class ChopScene extends Stage {
   tipX() { return this.feed.position.x + this.tip; }
   knuckleX() { return this.feed.position.x + this.grip.position.x; }
 
-  /** Cuts at the blade; returns the slice's thickness in cm (0 if nothing stuck out). */
+  /** Cuts at the blade; returns { cm, pieces } (cm 0 if nothing stuck out). */
   cut() {
     const out = this.tipX() - KNIFE_X;
-    if (out < 0.04 || !this.veg) return 0;
-    this.veg.updateMatrixWorld(true);
+    if (out < 0.04 || !this.sticks.length) return { cm: 0, pieces: [] };
     const world = new THREE.Plane(new THREE.Vector3(1, 0, 0), -KNIFE_X);
-    const inv = new THREE.Matrix4().copy(this.veg.matrixWorld).invert();
-    const [front, back] = sliceGeometry(this.veg.geometry, world.clone().applyMatrix4(inv));
-    if (!back) return 0;
-    this.veg.geometry.dispose();
-    this.veg.geometry = back;
-    this.tip = KNIFE_X - this.feed.position.x;
-    if (front) {
-      const mesh = new THREE.Mesh(front, this.veg.material);
+    const pieces = [];
+    for (const stick of this.sticks) {
+      stick.updateMatrixWorld(true);
+      const inv = new THREE.Matrix4().copy(stick.matrixWorld).invert();
+      const [front, back] = sliceGeometry(stick.geometry, world.clone().applyMatrix4(inv));
+      if (!back) continue;
+      stick.geometry.dispose();
+      stick.geometry = back;
+      if (!front) continue;
+      const mesh = new THREE.Mesh(front, stick.material);
       mesh.castShadow = true;
-      this.veg.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale);
+      stick.matrixWorld.decompose(mesh.position, mesh.quaternion, mesh.scale);
       this.scene.add(mesh);
-      // earlier slices shuffle along, the new one tips over a little
-      for (const s of this.slices) s.goal += out + 0.25;
-      this.slices.push({ mesh, x0: mesh.position.x, goal: 0.35, t: 0, tilt: -0.18 - Math.random() * 0.15 });
+      pieces.push(mesh);
     }
-    return out;
+    this.tip = KNIFE_X - this.feed.position.x;
+    // earlier pieces shuffle along, the new ones tip over a little and spread
+    for (const s of this.slices) s.goal += out + 0.2;
+    for (const mesh of pieces) this.slices.push({ mesh, x0: mesh.position.x, z0: mesh.position.z, spread: (Math.random() - 0.5) * 0.6, goal: 0.35, t: 0, tilt: -0.18 - Math.random() * 0.2 });
+    // the pile keeps to the board
+    while (this.slices.length > 90 || (this.slices[0] && this.slices[0].goal > 15)) {
+      const old = this.slices.shift();
+      this.scene.remove(old.mesh);
+      old.mesh.geometry.dispose();
+    }
+    return { cm: out, pieces };
   }
 
   /** The knife cuts the hand: a red flash where the knuckles are. */
@@ -250,7 +282,7 @@ export class ChopScene extends Stage {
       s.t = Math.min(1, s.t + dt * 5);
       const e = 1 - (1 - s.t) ** 3;
       s.mesh.position.x += (s.x0 + s.goal - s.mesh.position.x) * Math.min(1, dt * 12);
-      if (s.t < 1) s.mesh.rotation.z = s.tilt * e;
+      if (s.t < 1) { s.mesh.rotation.z = s.tilt * e; s.mesh.position.z = s.z0 + s.spread * e; }
     }
   }
 }

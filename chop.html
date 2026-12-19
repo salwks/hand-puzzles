@@ -6,7 +6,7 @@
   <script src="app/i18n-boot.js"></script>
   <script async src="app/analytics.js"></script>
   <title>야채 썰기 게임 - 카메라 손동작 인식 3D · Game Field</title>
-  <meta name="description" content="도마 위 야채를 미션 두께대로 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서 멈추면 통과. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.">
+  <meta name="description" content="제한 시간 안에 깍둑썰기·채썰기로 야채를 최대한 많이 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서는 멈추기. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.">
   <link rel="canonical" href="https://games.serious-lab.com/chop">
   <link rel="alternate" hreflang="ko" href="https://games.serious-lab.com/chop">
   <link rel="alternate" hreflang="en" href="https://games.serious-lab.com/en/chop">
@@ -17,7 +17,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Game Field">
   <meta property="og:title" content="야채 썰기 게임 - 카메라 손동작 인식 3D · Game Field">
-  <meta property="og:description" content="도마 위 야채를 미션 두께대로 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서 멈추면 통과. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.">
+  <meta property="og:description" content="제한 시간 안에 깍둑썰기·채썰기로 야채를 최대한 많이 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서는 멈추기. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.">
   <meta property="og:url" content="https://games.serious-lab.com/chop">
   <meta property="og:image" content="https://games.serious-lab.com/assets/og/home.jpg">
   <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
   <link rel="stylesheet" href="style.css?v=9">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "송송 썰기", "description": "도마 위 야채를 미션 두께대로 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서 멈추면 통과. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.", "url": "https://games.serious-lab.com/chop", "image": "https://games.serious-lab.com/assets/og/home.jpg", "inLanguage": "ko", "isAccessibleForFree": true, "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "송송 썰기", "description": "제한 시간 안에 깍둑썰기·채썰기로 야채를 최대한 많이 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서는 멈추기. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.", "url": "https://games.serious-lab.com/chop", "image": "https://games.serious-lab.com/assets/og/home.jpg", "inLanguage": "ko", "isAccessibleForFree": true, "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/"}}</script>
 </head>
 <body class="slice chop">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -56,12 +56,11 @@
       <p class="c-tol" id="c-tol"></p>
       <dl class="stats">
         <div><dt>남은 시간</dt><dd id="c-time" class="gold">0</dd></div>
-        <div><dt>조각</dt><dd id="c-count">0 / 0</dd></div>
+        <div><dt>썬 개수</dt><dd id="c-count">0 / 0</dd></div>
       </dl>
-      <div id="c-cuts" class="c-cuts" aria-label="썬 두께(mm)"></div>
     </header>
   </div>
-  <div id="c-hold" class="c-hold" hidden><span>칼을 든 채 멈추세요</span><b><i></i></b></div>
+  <div id="c-hold" class="c-hold" hidden><span>칼을 든 채 멈추세요 — 다음 야채</span><b><i></i></b></div>
 
   <div id="big-say" hidden></div>
   <div id="flash" aria-hidden="true"></div>
@@ -146,18 +145,18 @@
       <div class="overline">CHOP</div>
       <h2>송송 썰기</h2>
       <div class="ornament"><i class="gem"></i></div>
-      <p class="lead">도마 위 야채를 미션 두께대로 썹니다.<br>손을 들면 칼이 들리고 야채가 밀려 들어오며, 손을 내리면 썰립니다.</p>
+      <p class="lead">제한 시간 안에 깍둑썰기·채썰기·송송썰기·반달썰기로 최대한 많이 썹니다.<br>손을 들었다 내릴 때마다 한 번씩 썰립니다.</p>
       <ol class="steps">
-        <li><b>01</b><div><strong>손을 들었다 내리기</strong><span>칼을 들고 있는 동안 야채가 칼 밑으로 나옵니다. 초록 선에 닿을 때 내리면 목표 두께입니다.</span></div></li>
-        <li><b>02</b><div><strong>정해진 조각 수를 시간 안에</strong><span>조각 대부분이 허용 범위 안이어야 통과합니다.</span></div></li>
-        <li><b>03</b><div><strong>다 썰면 멈추기</strong><span>칼을 든 채 2초 멈추면 통과. 손가락 마디까지 썰면 실패입니다.</span></div></li>
+        <li><b>01</b><div><strong>손을 들었다 내리기</strong><span>한 번 내릴 때마다 한 조각씩 썰리고, 왼손이 다음 조각만큼 야채를 밀어 줍니다.</span></div></li>
+        <li><b>02</b><div><strong>방식마다 썰 횟수</strong><span>깍둑썰기 5번, 채썰기 20번, 송송썰기 15번, 반달썰기 10번. 시간이 끝날 때 목표 개수를 넘기면 통과, 많이 썰수록 별이 늘어납니다.</span></div></li>
+        <li><b>03</b><div><strong>손가락 앞에서 멈추기</strong><span>손가락 마디가 칼에 닿으면 칼을 든 채 2초 멈추세요. 다음 야채가 나옵니다. 마디까지 썰면 실패입니다.</span></div></li>
       </ol>
       <div class="row">
         <button id="btn-start-cam" class="btn primary"><svg class="icon"><use href="#i-camera"/></svg><span>카메라로 시작</span></button>
         <button id="btn-start-mouse" class="btn"><svg class="icon"><use href="#i-mouse"/></svg><span>마우스로 시작</span></button>
       </div>
       <div id="c-missions" class="c-missions"></div>
-      <p class="fine">마우스: 커서를 위로 올리면 칼이 들리고 아래로 내리면 썰립니다. P로 일시정지. 영상은 기기 밖으로 전송되지 않습니다.</p>
+      <p class="fine">마우스: 커서를 위로 올렸다 아래로 내리면 썰립니다. P로 일시정지. 영상은 기기 밖으로 전송되지 않습니다.</p>
       <p class="fine legal"><a href="./">게임 목록</a> · <a href="guide.html">게임 방법</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="credits.html">저작권 표기</a></p>
     </div>
   </section>

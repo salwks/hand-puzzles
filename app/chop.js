@@ -1,7 +1,9 @@
-// 송송 썰기: the game page. Each mission names a vegetable, a thickness, a number of slices and a
-// time limit. The knife follows the hand's height (or the pointer's): lift it and the left hand
-// feeds the vegetable under the blade, bring it down and what sticks out is cut off. After the
-// last slice, stop: two seconds with the knife up clears the mission. Cutting at the knuckles fails.
+// 송송 썰기: the game page. A mission is a time limit and a list of vegetables, each with a cut
+// style (깍둑·채·송송·반달) that fixes how many chops each vegetable takes and how many pieces one
+// chop makes. The knife follows the hand's height (or the pointer's); every chop cuts one piece
+// and the left hand pushes the next piece's worth under the blade. After the last chop the
+// knuckles come up to the blade: two seconds with the knife up brings the next vegetable, one
+// more chop cuts the finger. The goal: as many pieces as possible in the time.
 import { t } from './t.js';
 import { ChopScene, VEG, KNIFE_X, KNIFE_TOP } from './chop-scene.js';
 import { createShell } from './shell.js';
@@ -15,22 +17,37 @@ const HOLD_S = 2;
 const HAND_LOST_MS = 1000;
 const NAMES = { carrot: '당근', celery: '셀러리', eggplant: '가지', banana: '바나나', sausage: '소시지', baguette: '바게트', leek: '대파' };
 
-// thickness in mm, slices, tolerance (± fraction), share of slices that must be within it,
-// whether the green guide line shows. Feed speed and time limit follow from these.
+// Cut styles: thickness of each chop, and how the vegetable is split lengthwise beforehand.
+// count: chops per vegetable before the knuckles reach the blade.
+const STYLES = {
+  dice: { name: '깍둑썰기', mm: 15, count: 5, rows: 2, layers: 2 },
+  julienne: { name: '채썰기', mm: 3, count: 20, rows: 4, layers: 1 },
+  round: { name: '송송썰기', mm: 4, count: 15, rows: 1, layers: 1 },
+  halfmoon: { name: '반달썰기', mm: 6, count: 10, rows: 2, layers: 1 },
+};
+const STEP_S = 0.12; // how long the hand takes to push the next piece's worth under the blade
+const SAFE_CM = 0.6; // the knuckles' distance from the blade while the last real chop comes down
+
+// Each mission: a time limit and the vegetables in turn (repeating). Later ones mix styles.
 const MISSIONS = [
-  { veg: 'carrot', mm: 10, n: 5, tol: 0.3, need: 0.7, guide: true },
-  { veg: 'sausage', mm: 8, n: 6, tol: 0.3, need: 0.7, guide: true },
-  { veg: 'eggplant', mm: 8, n: 7, tol: 0.28, need: 0.75, guide: true },
-  { veg: 'banana', mm: 6, n: 8, tol: 0.26, need: 0.75, guide: true },
-  { veg: 'baguette', mm: 15, n: 6, tol: 0.24, need: 0.8, guide: false },
-  { veg: 'celery', mm: 5, n: 10, tol: 0.22, need: 0.8, guide: true },
-  { veg: 'leek', mm: 4, n: 12, tol: 0.2, need: 0.85, guide: true },
-  { veg: 'carrot', mm: 4, n: 12, tol: 0.2, need: 0.85, guide: false },
-  { veg: 'celery', mm: 3, n: 14, tol: 0.17, need: 0.9, guide: false },
-  { veg: 'leek', mm: 2, n: 16, tol: 0.15, need: 0.9, guide: false },
+  { time: 40, seq: [['carrot', 'dice']] },
+  { time: 40, seq: [['leek', 'round']] },
+  { time: 40, seq: [['carrot', 'julienne']] },
+  { time: 45, seq: [['eggplant', 'halfmoon']] },
+  { time: 50, seq: [['carrot', 'dice'], ['celery', 'julienne']] },
+  { time: 50, seq: [['leek', 'round'], ['eggplant', 'halfmoon']] },
+  { time: 55, seq: [['baguette', 'dice'], ['carrot', 'julienne'], ['banana', 'round']] },
+  { time: 60, seq: [['eggplant', 'dice'], ['leek', 'julienne'], ['carrot', 'halfmoon'], ['sausage', 'round']] },
 ].map((m) => {
-  const feed = (m.mm / 10) * 1.6; // cm per second: the target is reached 0.6 s after lifting the knife
-  return { ...m, feed, time: Math.ceil(m.n * (m.mm / 10 / feed + 1.1) + 6) };
+  // what a steady cook would manage: a chop every 0.6 s, two seconds to stop, one to swap
+  let t = 0, pieces = 0, i = 0;
+  while (t < m.time) {
+    const st = STYLES[m.seq[i++ % m.seq.length][1]];
+    for (let c = 0; c < st.count && t < m.time; c++) { t += 0.6; pieces += st.rows * st.layers; }
+    t += 3;
+  }
+  const goal = Math.round(pieces * 0.6);
+  return { ...m, goal, stars: [goal, Math.round(goal * 1.35), Math.round(goal * 1.7)] };
 });
 
 const scene = new ChopScene($('#stage'));
@@ -40,7 +57,7 @@ const { bigSay, flash } = createFx(scene);
 const game = {
   state: 'idle', // idle | play | done
   paused: false, mode: 'mouse', mi: 0, m: null,
-  left: 0, slices: [], armed: true, hold: 0, handSeen: 0, aim: KNIFE_TOP,
+  left: 0, count: 0, chops: 0, good: 0, vi: 0, style: null, armed: true, hold: 0, handSeen: 0, aim: KNIFE_TOP,
 };
 
 // ---------- sound ----------
@@ -112,47 +129,73 @@ scene.onFrame = (dt) => {
   scene.knifeH += (game.aim - scene.knifeH) * Math.min(1, dt * 18);
   if (game.state !== 'play' || game.paused) return;
   if (game.mode === 'hand' && shell.cameraOn() && performance.now() - game.handSeen > HAND_LOST_MS) { setPaused(true, 'hand'); return; }
-  const m = game.m;
+  const st = game.style;
   const edge = scene.knifeH, top = scene.vegTop;
 
-  // blade clear of the vegetable: the hand feeds it in, until the knuckles touch the blade
+  // blade clear of the vegetable: the hand pushes one piece's worth under it, then waits
   if (edge > top + 0.15) {
-    const room = KNIFE_X - 0.08 - scene.knuckleX();
-    scene.feed.position.x += Math.min(m.feed * dt, Math.max(0, room));
-    if (room <= 0.001 && game.slices.length < m.n) return fail(t('조각 수를 채우기 전에 야채가 다 됐습니다 — 조금 더 얇게'));
+    const limit = KNIFE_X - 0.08 - scene.knuckleX(); // never past the knuckles touching the blade
+    const want = game.feedTo - scene.feed.position.x;
+    scene.feed.position.x += Math.max(0, Math.min(want, limit, (st.mm / 10 / STEP_S) * dt));
     if (edge > top + 0.6) game.armed = true;
   }
-  // blade down through it: a cut
+  // blade down through it: a chop
   if (game.armed && edge < top * 0.5) {
     game.armed = false;
     if (scene.knuckleX() > KNIFE_X - 0.35) return fail(t('손가락을 베었습니다!'), true);
-    const cm = scene.cut();
-    if (cm > 0) sliced(cm * 10);
+    const { cm, pieces } = scene.cut();
+    if (cm > 0) chopped(pieces.length);
   }
-  // after the last slice, holding the knife up clears the mission
-  if (game.slices.length >= m.n && edge > top + 0.6) {
+  // the knuckles at the blade: this vegetable is done; hold the knife up to take the next
+  const atEnd = scene.knuckleX() >= KNIFE_X - 0.09;
+  if (atEnd && edge > top + 0.6) {
     game.hold += dt;
     $('#c-hold').hidden = false;
     $('#c-hold i').style.width = `${Math.min(100, (game.hold / HOLD_S) * 100)}%`;
-    if (game.hold >= HOLD_S) return finish();
-  } else if (game.hold) { game.hold = 0; $('#c-hold').hidden = true; }
+    if (game.hold >= HOLD_S) nextVeg();
+  } else if (game.hold || !$('#c-hold').hidden) { game.hold = 0; $('#c-hold').hidden = true; }
 
   game.left -= dt;
   hud();
-  if (game.left <= 0) fail(t('시간이 다 됐습니다'));
+  if (game.left <= 0) finish();
 };
 
-function sliced(mm) {
+function chopped(n) {
+  const st = game.style;
+  game.count += n;
+  game.chops++;
+  game.done++;
+  game.feedTo += st.mm / 10; // the hand pushes the next piece's worth in as the knife lifts
+  thunk(true);
+  vegLine();
+  if (game.done === st.count) tone(880, 0.12);
+  if (game.count >= game.m.goal && game.count - n < game.m.goal) { tone(990, 0.15); shell.toast(t('목표 달성! 남은 시간 동안 더 썰면 별이 늘어납니다'), 1800); }
+}
+
+function vegLine() {
+  const st = game.style;
+  $('#c-goal').textContent = t`${t(NAMES[game.veg])} ${t(st.name)} · ${game.done} / ${st.count}`;
+}
+
+/** The next vegetable of the mission's list (it repeats). */
+function nextVeg() {
   const m = game.m;
-  const err = Math.abs(mm - m.mm) / m.mm;
-  const ok = err <= m.tol;
-  game.slices.push({ mm, ok });
-  thunk(ok);
-  const chip = document.createElement('span');
-  chip.className = ok ? 'ok' : 'bad';
-  chip.textContent = mm.toFixed(1);
-  $('#c-cuts').append(chip);
-  if (game.slices.length === m.n) { tone(880, 0.15); shell.toast(t('다 썰었습니다 — 칼을 들고 2초 멈추세요'), 1800); }
+  const [veg, style] = m.seq[game.vi % m.seq.length];
+  game.vi++;
+  game.style = STYLES[style];
+  game.hold = 0;
+  game.armed = false;
+  $('#c-hold').hidden = true;
+  scene.clearPile();
+  const st = game.style, step = st.mm / 10;
+  // the knuckles sit so that after `count` pieces they are SAFE_CM from the blade; one more push and they touch it
+  scene.setup(veg, st.count * step + SAFE_CM, step, st.rows, st.layers);
+  scene.guide.visible = false;
+  game.veg = veg;
+  game.done = 0;
+  game.feedTo = scene.feed.position.x + 0.3 + step; // the end starts 0.3 short of the blade; then the first piece's worth
+  vegLine();
+  bigSay(t`${t(NAMES[veg])} ${t(game.style.name)}`);
 }
 
 // ---------- missions ----------
@@ -165,13 +208,14 @@ function saveStar(i, s) {
   try { localStorage.setItem(STARS_KEY, JSON.stringify(all)); } catch { /* storage blocked */ }
 }
 const unlocked = (i) => i === 0 || (stars()[i - 1] || 0) > 0;
+const label = (m) => m.seq.map(([veg, style]) => `${t(NAMES[veg])} ${t(STYLES[style].name)}`).join(' → ');
 
 function drawMissions() {
   const all = stars();
   $('#c-missions').innerHTML = MISSIONS.map((m, i) => {
     const s = all[i] || 0, open = unlocked(i);
     return `<button class="mission${open ? '' : ' locked'}" data-i="${i}" ${open ? '' : 'disabled'}>
-      <b>${i + 1}</b><span>${t(NAMES[m.veg])} ${m.mm}mm × ${m.n}</span><em>${'★'.repeat(s)}${'☆'.repeat(3 - s)}</em></button>`;
+      <b>${i + 1}</b><span>${label(m)}</span><em>${'★'.repeat(s)}${'☆'.repeat(3 - s)}</em></button>`;
   }).join('');
 }
 $('#c-missions').addEventListener('click', (e) => {
@@ -185,31 +229,27 @@ function begin(i) {
   const m = MISSIONS[i];
   game.mi = i; game.m = m;
   scene.resetHand();
-  // the knuckles sit just behind the last slice's worth of vegetable, plus a margin to stop in
-  scene.setup(m.veg, (m.n * m.mm) / 10 + 0.9 + 0.3, m.mm / 10, m.guide);
-  Object.assign(game, { state: 'play', paused: false, left: m.time, slices: [], armed: false, hold: 0 });
-  $('#c-cuts').innerHTML = '';
-  $('#c-hold').hidden = true;
+  Object.assign(game, { state: 'play', paused: false, left: m.time, vi: 0, count: 0, chops: 0, good: 0 });
   $('#modal-start').hidden = true;
   $('#c-end').hidden = true;
   $('#c-mission').textContent = t`미션 ${i + 1}`;
-  $('#c-goal').textContent = t`${t(NAMES[m.veg])} ${m.mm}mm × ${m.n}조각`;
-  $('#c-tol').textContent = t`허용 ±${Math.round(m.tol * 100)}% · ${Math.round(m.need * 100)}% 이상`;
-  bigSay(t`${t(NAMES[m.veg])} ${m.mm}mm`);
+  $('#c-tol').textContent = t`목표 ${m.goal}개 · 별 ${m.stars[1]} / ${m.stars[2]}`;
+  nextVeg();
   hud();
 }
 
 function finish() {
-  const m = game.m, cut = game.slices;
-  const good = cut.filter((s) => s.ok).length / cut.length;
-  if (good < m.need) return fail(t`정확한 조각이 ${Math.round(good * 100)}% — ${Math.round(m.need * 100)}%가 필요합니다`);
-  const avg = cut.reduce((a, s) => a + Math.abs(s.mm - m.mm) / m.mm, 0) / cut.length;
-  const s = avg <= m.tol / 3 ? 3 : avg <= m.tol * 0.6 ? 2 : 1;
+  if (game.state !== 'play') return;
+  const m = game.m;
+  game.left = 0;
+  hud();
+  if (game.count < m.goal) return fail(t`시간 종료 — ${game.count}개, 목표 ${m.goal}개`);
+  const s = game.count >= m.stars[2] ? 3 : game.count >= m.stars[1] ? 2 : 1;
   saveStar(game.mi, s);
   game.state = 'done';
   [0, 1, 2].forEach((k) => tone(660 * 1.26 ** k, 0.2, 0.12, 'triangle', k * 0.09));
   scene.flare(0.4);
-  result(true, t`평균 오차 ${(avg * m.mm).toFixed(1)}mm`, s);
+  result(true, t`${game.count}개 썰었습니다 (목표 ${m.goal}개)`, s);
 }
 
 function fail(why, finger = false) {
@@ -227,8 +267,7 @@ function result(ok, line, s) {
     $('#c-end-title').textContent = ok ? t('통과') : t('실패');
     $('#c-end-stars').textContent = ok ? '★'.repeat(s) + '☆'.repeat(3 - s) : '';
     $('#c-end-line').textContent = line;
-    const cut = game.slices;
-    $('#c-end-cuts').textContent = cut.length ? t`${cut.length}조각 중 ${cut.filter((x) => x.ok).length}개가 허용 범위` : '';
+    $('#c-end-cuts').textContent = game.chops ? t`칼질 ${game.chops}번` : '';
     const next = game.mi + 1 < MISSIONS.length && unlocked(game.mi + 1);
     $('#c-next').style.display = ok && next ? '' : 'none';
     $('#c-end').hidden = false;
@@ -239,7 +278,7 @@ function result(ok, line, s) {
 function hud() {
   $('#c-time').textContent = Math.max(0, Math.ceil(game.left));
   $('#c-time').classList.toggle('warn', game.left < 6);
-  $('#c-count').textContent = `${game.slices.length} / ${game.m?.n ?? 0}`;
+  $('#c-count').textContent = `${game.count ?? 0} / ${game.m?.goal ?? 0}`;
 }
 
 function setPaused(on, why = '') {
@@ -265,7 +304,7 @@ soundBtn.addEventListener('click', () => { setMuted(!isMuted()); showSound(); })
 showSound();
 
 const loading = scene.load(Object.keys(VEG)).then(() => {
-  scene.setup('carrot', 6, 1, false);
+  scene.setup('carrot', 10, 1.5, 2, 2);
   $('#c-missions').classList.remove('loading');
 });
 drawMissions();
