@@ -764,3 +764,4 @@ html.i18n-pending body { visibility: hidden; }
 .notes-list a { color: var(--gold-hi); text-decoration: none; font-size: 15px; }
 .notes-list a:hover { text-decoration: underline; }
 .article table th { white-space: nowrap; }
+.consent-open .lang-suggest { bottom: 150px; }
