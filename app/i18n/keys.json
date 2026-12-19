@@ -5130,5 +5130,11 @@
   "from": [
    "privacy.html"
   ]
+ },
+ {
+  "k": "Cloudflare Web Analytics (쿠키 없이 페이지 조회 수 집계)",
+  "from": [
+   "privacy.html"
+  ]
  }
 ]

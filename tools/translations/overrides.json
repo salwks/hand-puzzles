@@ -20,7 +20,8 @@
   "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Go-Stop scoring in Game Field: exactly how points are counted",
   "<b>방문 통계</b>: Google 애널리틱스로 어떤 페이지를 얼마나 보는지(페이지 조회, 스크롤, 머문 시간, 대략적인 지역, 기기·브라우저 종류)를 집계합니다. 카메라 영상과 게임 진행 내용은 보내지 않습니다.": "<b>Visit statistics</b>: Google Analytics counts which pages are viewed and how (page views, scrolling, time on page, approximate region, device and browser type). Camera video and game progress are never sent.",
   "Google 애널리틱스 (방문 통계, 쿠키 사용). 수집을 거부하려면:": "Google Analytics (visit statistics, uses cookies). To opt out:",
-  "Google 애널리틱스 차단 브라우저 부가기능": "Google Analytics Opt-out Browser Add-on"
+  "Google 애널리틱스 차단 브라우저 부가기능": "Google Analytics Opt-out Browser Add-on",
+  "Cloudflare Web Analytics (쿠키 없이 페이지 조회 수 집계)": "Cloudflare Web Analytics (cookie-free page view counts)"
  },
  "ja": {
   "을": "を",
@@ -42,7 +43,8 @@
   "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Fieldのゴーストップ点数ルール：実際の計算方法（英語）",
   "<b>방문 통계</b>: Google 애널리틱스로 어떤 페이지를 얼마나 보는지(페이지 조회, 스크롤, 머문 시간, 대략적인 지역, 기기·브라우저 종류)를 집계합니다. 카메라 영상과 게임 진행 내용은 보내지 않습니다.": "<b>アクセス統計</b>：Google アナリティクスで、どのページがどれだけ見られているか（ページビュー、スクロール、滞在時間、おおよその地域、端末・ブラウザの種類）を集計します。カメラ映像とゲームの進行内容は送信しません。",
   "Google 애널리틱스 (방문 통계, 쿠키 사용). 수집을 거부하려면:": "Google アナリティクス（アクセス統計、Cookie を使用）。収集を拒否するには：",
-  "Google 애널리틱스 차단 브라우저 부가기능": "Google アナリティクス オプトアウト アドオン"
+  "Google 애널리틱스 차단 브라우저 부가기능": "Google アナリティクス オプトアウト アドオン",
+  "Cloudflare Web Analytics (쿠키 없이 페이지 조회 수 집계)": "Cloudflare Web Analytics（Cookie を使わないページビュー集計）"
  },
  "zh": {
   "을": "",
@@ -65,6 +67,7 @@
   "Game Field 고스톱 점수 규칙: 실제로 계산하는 방식": "Game Field 的 Go-Stop 计分规则：实际的计算方式（英文）",
   "<b>방문 통계</b>: Google 애널리틱스로 어떤 페이지를 얼마나 보는지(페이지 조회, 스크롤, 머문 시간, 대략적인 지역, 기기·브라우저 종류)를 집계합니다. 카메라 영상과 게임 진행 내용은 보내지 않습니다.": "<b>访问统计</b>：通过 Google Analytics 统计各页面的浏览情况（页面浏览、滚动、停留时间、大致地区、设备和浏览器类型）。摄像头画面和游戏进度不会被发送。",
   "Google 애널리틱스 (방문 통계, 쿠키 사용). 수집을 거부하려면:": "Google Analytics（访问统计，使用 Cookie）。如需拒绝收集：",
-  "Google 애널리틱스 차단 브라우저 부가기능": "Google Analytics 停用浏览器插件"
+  "Google 애널리틱스 차단 브라우저 부가기능": "Google Analytics 停用浏览器插件",
+  "Cloudflare Web Analytics (쿠키 없이 페이지 조회 수 집계)": "Cloudflare Web Analytics（不使用 Cookie 的页面浏览统计）"
  }
 }
