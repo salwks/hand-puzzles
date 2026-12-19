@@ -2,7 +2,7 @@
 // style (깍둑·채·송송·반달) that fixes how many chops each vegetable takes and how many pieces one
 // chop makes. The knife follows the hand's height (or the pointer's); every chop cuts one piece
 // and the left hand pushes the next piece's worth under the blade. After the last chop the
-// knuckles come up to the blade: two seconds with the knife up brings the next vegetable, one
+// knuckles come up to the blade: one second with the knife up brings the next vegetable, one
 // more chop cuts the finger. The goal: as many pieces as possible in the time.
 import { t } from './t.js';
 import { ChopScene, VEG, KNIFE_X, KNIFE_TOP } from './chop-scene.js';
@@ -13,7 +13,7 @@ import { createFx } from './fx.js';
 
 const $ = (sel) => document.querySelector(sel);
 const STARS_KEY = 'chop-stars';
-const HOLD_S = 2;
+const HOLD_S = 1;
 const HAND_LOST_MS = 1000;
 const NAMES = { carrot: '당근', celery: '셀러리', eggplant: '가지', banana: '바나나', sausage: '소시지', baguette: '바게트', leek: '대파' };
 
@@ -39,7 +39,7 @@ const MISSIONS = [
   { time: 55, seq: [['baguette', 'dice'], ['carrot', 'julienne'], ['banana', 'round']] },
   { time: 60, seq: [['eggplant', 'dice'], ['leek', 'julienne'], ['carrot', 'halfmoon'], ['sausage', 'round']] },
 ].map((m) => {
-  // what a steady cook would manage: a chop every 0.6 s, two seconds to stop, one to swap
+  // what a steady cook would manage: a chop every 0.6 s, one second to stop, one to swap
   let t = 0, pieces = 0, i = 0;
   while (t < m.time) {
     const st = STYLES[m.seq[i++ % m.seq.length][1]];
