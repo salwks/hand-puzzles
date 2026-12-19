@@ -91,8 +91,9 @@ export class ChopScene extends Stage {
   frameCamera(aspect) {
     // wide screens: the view shifts left so the board sits right of the HUD
     const dist = Math.max(46, 44 / aspect), cx = aspect > 1.2 ? -7 : -1;
-    this.camera.position.set(cx - 2, dist * 0.7, dist * 0.72);
-    this.camera.lookAt(cx, 2, 0);
+    // steep, from above the player's side: the handle points at the viewer without hiding the cut
+    this.camera.position.set(cx - 2, dist * 0.93, dist * 0.42);
+    this.camera.lookAt(cx, 0, -1);
   }
 
   buildKnife() {
@@ -100,13 +101,13 @@ export class ChopScene extends Stage {
     const steel = new THREE.MeshStandardMaterial({ color: 0xd9dde2, metalness: 0.9, roughness: 0.25 });
     // the blade stands in the plane x = KNIFE_X, its edge at the group's origin
     const blade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 5, 15), steel);
-    blade.position.set(0, 2.5, -1);
+    blade.position.set(0, 2.5, -1.5);
     blade.castShadow = true;
     const edge = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.25, 15), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.1 }));
     edge.position.set(0, 0.12, -1);
     const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.8, 9, 16), new THREE.MeshStandardMaterial({ color: 0x2b1d14, roughness: 0.6 }));
     handle.rotation.x = Math.PI / 2;
-    handle.position.set(0, 4.2, -13); // the handle away from the viewer, so it never hides the cut
+    handle.position.set(0, 4.2, 11); // towards the player, as a cook holds it
     handle.castShadow = true;
     g.add(blade, edge, handle);
     g.position.x = KNIFE_X;
