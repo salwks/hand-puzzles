@@ -42,7 +42,7 @@ function curl(points, basis) {
   return sum / KNUCKLE_TO_TIP.length + thumb * 0.5;
 }
 
-class Rig {
+export class Rig {
   constructor(gltf, material) {
     this.root = gltf.scene;
     this.bones = new Map();

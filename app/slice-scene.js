@@ -34,7 +34,10 @@ const EPS = 1e-6;
  */
 export function sliceGeometry(geo, plane) {
   const P = geo.attributes.position.array, N = geo.attributes.normal.array, U = geo.attributes.uv?.array;
-  const out = [{ p: [], n: [], u: [] }, { p: [], n: [], u: [] }];
+  // which material each triangle uses (a piece cut again keeps its earlier cut faces as caps)
+  const capFrom = geo.groups.find((g) => g.materialIndex === 1)?.start ?? Infinity;
+  const mk = () => ({ p: [], n: [], u: [] });
+  const out = [[mk(), mk()], [mk(), mk()]]; // [side][material]
   const segs = [];
   const vert = (i) => ({ p: [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]], n: [N[i * 3], N[i * 3 + 1], N[i * 3 + 2]], u: U ? [U[i * 2], U[i * 2 + 1]] : [0, 0] });
   const lerp = (a, b, k) => ({ p: a.p.map((v, j) => v + (b.p[j] - v) * k), n: a.n.map((v, j) => v + (b.n[j] - v) * k), u: a.u.map((v, j) => v + (b.u[j] - v) * k) });
@@ -43,10 +46,11 @@ export function sliceGeometry(geo, plane) {
     for (let i = 1; i + 1 < poly.length; i++) for (const v of [poly[0], poly[i], poly[i + 1]]) { o.p.push(...v.p); o.n.push(...v.n); o.u.push(...v.u); }
   };
   for (let t = 0; t < P.length / 9; t++) {
+    const m = t * 3 >= capFrom ? 1 : 0;
     const tri = [vert(t * 3), vert(t * 3 + 1), vert(t * 3 + 2)];
     const d = tri.map(dist);
-    if (d.every((x) => x >= -EPS)) { push(out[0], tri); continue; }
-    if (d.every((x) => x <= EPS)) { push(out[1], tri); continue; }
+    if (d.every((x) => x >= -EPS)) { push(out[0][m], tri); continue; }
+    if (d.every((x) => x <= EPS)) { push(out[1][m], tri); continue; }
     // Sutherland–Hodgman against each half-space; the crossing points make one cap segment
     const front = [], back = [], cut = [];
     for (let i = 0; i < 3; i++) {
@@ -57,27 +61,26 @@ export function sliceGeometry(geo, plane) {
         front.push(x); back.push(x); cut.push(x.p);
       }
     }
-    push(out[0], front);
-    push(out[1], back);
+    push(out[0][m], front);
+    push(out[1][m], back);
     if (cut.length === 2) segs.push(cut);
   }
   const caps = capTriangles(segs, plane);
-  return out.map((o, side) => {
-    if (!o.p.length) return null;
-    const g = new THREE.BufferGeometry();
+  return out.map(([skin, cap], side) => {
+    if (!skin.p.length && !cap.p.length) return null;
     const n = plane.normal.clone().multiplyScalar(side === 0 ? -1 : 1); // the cap faces the other piece
-    const cp = [], cn = [], cu = [];
     for (const [a, b, c] of caps) {
       const ab = new THREE.Vector3().subVectors(b, a), ac = new THREE.Vector3().subVectors(c, a);
       const flip = ab.cross(ac).dot(n) < 0;
-      for (const v of flip ? [a, c, b] : [a, b, c]) { cp.push(v.x, v.y, v.z); cn.push(n.x, n.y, n.z); cu.push(0, 0); }
+      for (const v of flip ? [a, c, b] : [a, b, c]) { cap.p.push(v.x, v.y, v.z); cap.n.push(n.x, n.y, n.z); cap.u.push(0, 0); }
     }
-    const skin = o.p.length / 3;
-    g.setAttribute('position', new THREE.Float32BufferAttribute([...o.p, ...cp], 3));
-    g.setAttribute('normal', new THREE.Float32BufferAttribute([...o.n, ...cn], 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute([...o.u, ...cu], 2));
-    g.addGroup(0, skin, 0);
-    if (cp.length) g.addGroup(skin, cp.length / 3, 1);
+    const g = new THREE.BufferGeometry();
+    const count = skin.p.length / 3;
+    g.setAttribute('position', new THREE.Float32BufferAttribute([...skin.p, ...cap.p], 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute([...skin.n, ...cap.n], 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute([...skin.u, ...cap.u], 2));
+    g.addGroup(0, count, 0);
+    if (cap.p.length) g.addGroup(count, cap.p.length / 3, 1);
     return g;
   });
 }

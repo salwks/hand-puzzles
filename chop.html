@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="app/i18n-boot.js"></script>
+  <script async src="app/analytics.js"></script>
+  <title>야채 썰기 게임 - 카메라 손동작 인식 3D · Game Field</title>
+  <meta name="description" content="도마 위 야채를 미션 두께대로 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서 멈추면 통과. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.">
+  <link rel="canonical" href="https://games.serious-lab.com/chop">
+  <link rel="alternate" hreflang="ko" href="https://games.serious-lab.com/chop">
+  <link rel="alternate" hreflang="en" href="https://games.serious-lab.com/en/chop">
+  <link rel="alternate" hreflang="ja" href="https://games.serious-lab.com/ja/chop">
+  <link rel="alternate" hreflang="zh-Hans" href="https://games.serious-lab.com/zh/chop">
+  <link rel="alternate" hreflang="x-default" href="https://games.serious-lab.com/chop">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Game Field">
+  <meta property="og:title" content="야채 썰기 게임 - 카메라 손동작 인식 3D · Game Field">
+  <meta property="og:description" content="도마 위 야채를 미션 두께대로 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서 멈추면 통과. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.">
+  <meta property="og:url" content="https://games.serious-lab.com/chop">
+  <meta property="og:image" content="https://games.serious-lab.com/assets/og/home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "송송 썰기", "description": "도마 위 야채를 미션 두께대로 써는 무료 3D 게임. 손을 들었다 내리면 칼질, 손가락 앞에서 멈추면 통과. 설치·로그인 없이 웹캠 손 인식이나 마우스로 플레이.", "url": "https://games.serious-lab.com/chop", "image": "https://games.serious-lab.com/assets/og/home.jpg", "inLanguage": "ko", "isAccessibleForFree": true, "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/"}}</script>
+</head>
+<body class="slice chop">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M4.9 19.1L7 17"/><path d="M17 7l2.1-2.1"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14"/><path d="M16 5v14"/></symbol>
+    </defs>
+  </svg>
+
+  <canvas id="stage" aria-label="송송 썰기 도마"></canvas>
+
+  <div id="app">
+    <header id="hud">
+      <a class="back" href="./"><svg class="icon"><use href="#i-back"/></svg><span>게임 선택</span></a>
+      <div class="overline" id="c-mission">CHOP</div>
+      <h1>송송 썰기</h1>
+      <div class="hud-tools">
+        <button id="b-sound" class="btn small sound-toggle" aria-label="소리 켜기/끄기"></button>
+        <button id="b-pause" class="btn small" aria-label="일시정지 (P)"><svg class="icon"><use href="#i-pause"/></svg><span>일시정지</span> <kbd>P</kbd></button>
+      </div>
+      <p class="c-goal" id="c-goal"></p>
+      <p class="c-tol" id="c-tol"></p>
+      <dl class="stats">
+        <div><dt>남은 시간</dt><dd id="c-time" class="gold">0</dd></div>
+        <div><dt>조각</dt><dd id="c-count">0 / 0</dd></div>
+      </dl>
+      <div id="c-cuts" class="c-cuts" aria-label="썬 두께(mm)"></div>
+    </header>
+  </div>
+  <div id="c-hold" class="c-hold" hidden><span>칼을 든 채 멈추세요</span><b><i></i></b></div>
+
+  <div id="big-say" hidden></div>
+  <div id="flash" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <aside id="cam" class="off">
+    <video id="video" playsinline muted></video>
+    <div class="preview" id="cam-slot">
+      <canvas id="cam-canvas" width="320" height="240"></canvas>
+      <div class="track-status"><i></i><span class="track-label">카메라 꺼짐</span></div>
+      <div id="cam-status"></div>
+    </div>
+    <div class="gauge" aria-hidden="true"><b></b><i class="tick down"></i><i class="tick up"></i></div>
+    <button id="btn-tune" class="btn small"><svg class="icon"><use href="#i-gear"/></svg><span>손 인식 보정</span></button>
+    <button id="btn-cam-on" class="btn small"><svg class="icon"><use href="#i-camera"/></svg><span>카메라 켜기</span></button>
+  </aside>
+
+  <aside id="drawer" hidden aria-label="손 인식 보정">
+    <div class="drawer-head">
+      <div>
+        <div class="overline">CALIBRATION</div>
+        <h2>손 인식 보정</h2>
+      </div>
+      <button id="btn-drawer-close" class="btn square" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="preview large" id="drawer-slot"></div>
+    <div class="drawer-status"><span class="track-status"><i></i><span class="track-label">카메라 꺼짐</span></span><span id="hand-side"></span></div>
+    <div class="field">
+      <div class="field-head"><span>핀치</span><span id="pinch-state"></span></div>
+      <div class="gauge" aria-hidden="true"><b></b><i class="tick down"></i><i class="tick up"></i></div>
+      <div class="gauge-labels"><span>붙임</span><span>밝은 선 집기 · 어두운 선 놓기</span><span>벌림</span></div>
+    </div>
+    <hr>
+    <div class="field">
+      <div class="field-head"><label for="tune-smooth">떨림 보정</label><output id="tune-smooth-value"></output></div>
+      <input id="tune-smooth" type="range" min="0" max="1" step="0.05">
+      <p>이 게임에서는 손 높이가 곧 칼 높이입니다.</p>
+    </div>
+    <div class="field">
+      <div class="field-head"><label for="tune-pinch">핀치 감도</label><output id="tune-pinch-value"></output></div>
+      <input id="tune-pinch" type="range" min="0.6" max="1.6" step="0.05">
+      <p>이 게임에서는 핀치를 쓰지 않습니다.</p>
+    </div>
+    <div class="field">
+      <div class="field-head"><label for="tune-wilor">WiLoR 3D 보정</label><input id="tune-wilor" type="checkbox"></div>
+      <p id="engine-state"></p>
+    </div>
+    <div class="drawer-foot">
+      <span id="log-status">진단 로그 대기 중</span>
+      <button id="btn-cam" class="btn small">카메라 켜기</button>
+    </div>
+  </aside>
+
+  <div id="cursor" hidden></div>
+  <div id="toast" hidden></div>
+
+  <section id="c-pause" class="modal" hidden>
+    <div class="card">
+      <div class="overline">PAUSED</div>
+      <h2>일시정지</h2>
+      <p id="c-pause-why">P를 누르면 계속합니다</p>
+      <div class="stack"><button id="c-resume" class="btn primary tall">계속하기</button><a class="btn" href="./">게임 선택으로</a></div>
+    </div>
+  </section>
+
+  <section id="c-end" class="modal" hidden>
+    <div class="card">
+      <div class="overline" id="c-end-over">CLEAR</div>
+      <h2 id="c-end-title">통과</h2>
+      <div class="c-stars" id="c-end-stars"></div>
+      <p id="c-end-line"></p>
+      <p class="fine" id="c-end-cuts"></p>
+      <div class="stack">
+        <button id="c-next" class="btn primary tall">다음 미션</button>
+        <button id="c-again" class="btn tall">다시 하기</button>
+        <button id="c-list" class="btn">미션 목록</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="modal-start" class="start">
+    <div class="start-copy">
+      <div class="overline">CHOP</div>
+      <h2>송송 썰기</h2>
+      <div class="ornament"><i class="gem"></i></div>
+      <p class="lead">도마 위 야채를 미션 두께대로 썹니다.<br>손을 들면 칼이 들리고 야채가 밀려 들어오며, 손을 내리면 썰립니다.</p>
+      <ol class="steps">
+        <li><b>01</b><div><strong>손을 들었다 내리기</strong><span>칼을 들고 있는 동안 야채가 칼 밑으로 나옵니다. 초록 선에 닿을 때 내리면 목표 두께입니다.</span></div></li>
+        <li><b>02</b><div><strong>정해진 조각 수를 시간 안에</strong><span>조각 대부분이 허용 범위 안이어야 통과합니다.</span></div></li>
+        <li><b>03</b><div><strong>다 썰면 멈추기</strong><span>칼을 든 채 2초 멈추면 통과. 손가락 마디까지 썰면 실패입니다.</span></div></li>
+      </ol>
+      <div class="row">
+        <button id="btn-start-cam" class="btn primary"><svg class="icon"><use href="#i-camera"/></svg><span>카메라로 시작</span></button>
+        <button id="btn-start-mouse" class="btn"><svg class="icon"><use href="#i-mouse"/></svg><span>마우스로 시작</span></button>
+      </div>
+      <div id="c-missions" class="c-missions"></div>
+      <p class="fine">마우스: 커서를 위로 올리면 칼이 들리고 아래로 내리면 썰립니다. P로 일시정지. 영상은 기기 밖으로 전송되지 않습니다.</p>
+      <p class="fine legal"><a href="./">게임 목록</a> · <a href="guide.html">게임 방법</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="credits.html">저작권 표기</a></p>
+    </div>
+  </section>
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    } }
+  </script>
+  <script defer src="app/i18n-apply.js"></script>
+  <script type="module" src="app/chop.js"></script>
+</body>
+</html>

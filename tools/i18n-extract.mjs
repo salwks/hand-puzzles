@@ -5,7 +5,7 @@
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 
-const JS = ['main', 'penta', 'mj', 'gs', 'water', 'parking', 'match', 'orbit', 'slice', 'shell', 'fx', 'mj-scene', 'hand', 'mj-logic', 'gs-logic', 'match-logic', 'orbit-logic', 'parking-db', 'site'].map((f) => `app/${f}.js`);
+const JS = ['main', 'penta', 'mj', 'gs', 'water', 'parking', 'match', 'orbit', 'slice', 'chop', 'shell', 'fx', 'mj-scene', 'hand', 'mj-logic', 'gs-logic', 'match-logic', 'orbit-logic', 'parking-db', 'site'].map((f) => `app/${f}.js`);
 const keys = {};
 const add = (k, src) => { (keys[k] ??= new Set()).add(src); };
 for (const f of JS) {
