@@ -769,3 +769,13 @@ html.i18n-pending body { visibility: hidden; }
 .hub-head .doc-nav { gap: 10px; margin-top: 6px; }
 .hub-head .doc-nav a { padding: 8px 18px; border: 1px solid var(--gold); border-radius: 2px; background: var(--surface); color: var(--gold-hi); font-size: 14px; }
 .hub-head .doc-nav a:hover { background: var(--gold); color: var(--bg, #14110c); text-decoration: none; }
+
+/* 칼질 한판 */
+body.slice { background: #1a120b; }
+body.slice .hud-tools { display: flex; gap: 6px; margin-top: 4px; }
+body.slice .hud-tools .btn.small { height: 34px; padding: 0 12px; font-size: 12px; margin: 0; }
+body.slice kbd { font-family: inherit; font-size: 10px; padding: 0 4px; margin-left: 2px; border: 1px solid var(--line); color: var(--muted); }
+body.slice .stats dd { font-size: 26px; }
+body.slice .o-row { margin-top: 10px; }
+body.slice .pips.hull i.on { background: var(--ruby); box-shadow: 0 0 8px rgba(201, 69, 75, 0.6); }
+#s-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 3; }

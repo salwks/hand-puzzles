@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="app/i18n-boot.js"></script>
+  <script async src="app/analytics.js"></script>
+  <title>과일 자르기 게임 - 카메라 손동작 인식 3D · Game Field</title>
+  <meta name="description" content="날아오르는 과일과 야채를 손가락으로 그어 자르는 무료 3D 게임. 벤 방향대로 실제로 잘립니다. 설치·로그인 없이 웹캠 손 인식이나 마우스·터치로 플레이.">
+  <link rel="canonical" href="https://games.serious-lab.com/slice">
+  <link rel="alternate" hreflang="ko" href="https://games.serious-lab.com/slice">
+  <link rel="alternate" hreflang="en" href="https://games.serious-lab.com/en/slice">
+  <link rel="alternate" hreflang="ja" href="https://games.serious-lab.com/ja/slice">
+  <link rel="alternate" hreflang="zh-Hans" href="https://games.serious-lab.com/zh/slice">
+  <link rel="alternate" hreflang="x-default" href="https://games.serious-lab.com/slice">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Game Field">
+  <meta property="og:title" content="과일 자르기 게임 - 카메라 손동작 인식 3D · Game Field">
+  <meta property="og:description" content="날아오르는 과일과 야채를 손가락으로 그어 자르는 무료 3D 게임. 벤 방향대로 실제로 잘립니다. 설치·로그인 없이 웹캠 손 인식이나 마우스·터치로 플레이.">
+  <meta property="og:url" content="https://games.serious-lab.com/slice">
+  <meta property="og:image" content="https://games.serious-lab.com/assets/og/slice.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "칼질 한판", "description": "날아오르는 과일과 야채를 손가락으로 그어 자르는 무료 3D 게임. 벤 방향대로 실제로 잘립니다. 설치·로그인 없이 웹캠 손 인식이나 마우스·터치로 플레이.", "url": "https://games.serious-lab.com/slice", "image": "https://games.serious-lab.com/assets/og/slice.jpg", "inLanguage": "ko", "isAccessibleForFree": true, "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "publisher": {"@type": "Organization", "name": "Serious Lab", "url": "https://serious-lab.com"}, "isPartOf": {"@type": "WebSite", "name": "Game Field", "url": "https://games.serious-lab.com/"}}</script>
+</head>
+<body class="slice">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.9 4.9l2.1 2.1"/><path d="M17 17l2.1 2.1"/><path d="M4.9 19.1L7 17"/><path d="M17 7l2.1-2.1"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14"/><path d="M16 5v14"/></symbol>
+    </defs>
+  </svg>
+
+  <canvas id="stage" aria-label="칼질 한판 도마"></canvas>
+  <canvas id="s-trail" aria-hidden="true"></canvas>
+
+  <div id="app">
+    <header id="hud">
+      <a class="back" href="./"><svg class="icon"><use href="#i-back"/></svg><span>게임 선택</span></a>
+      <div class="overline">SLICE</div>
+      <h1>칼질 한판</h1>
+      <div class="hud-tools">
+        <button id="b-sound" class="btn small sound-toggle" aria-label="소리 켜기/끄기"></button>
+        <button id="b-pause" class="btn small" aria-label="일시정지 (P)"><svg class="icon"><use href="#i-pause"/></svg><span>일시정지</span> <kbd>P</kbd></button>
+      </div>
+      <dl class="stats">
+        <div><dt>점수</dt><dd id="s-score" class="gold">0</dd></div>
+        <div><dt>최고</dt><dd id="s-best">0</dd></div>
+      </dl>
+      <div class="o-row"><span class="o-lbl">목숨</span><span id="s-lives" class="pips hull"></span></div>
+    </header>
+  </div>
+
+  <div id="big-say" hidden></div>
+  <div id="flash" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <aside id="cam" class="off">
+    <video id="video" playsinline muted></video>
+    <div class="preview" id="cam-slot">
+      <canvas id="cam-canvas" width="320" height="240"></canvas>
+      <div class="track-status"><i></i><span class="track-label">카메라 꺼짐</span></div>
+      <div id="cam-status"></div>
+    </div>
+    <div class="gauge" aria-hidden="true"><b></b><i class="tick down"></i><i class="tick up"></i></div>
+    <button id="btn-tune" class="btn small"><svg class="icon"><use href="#i-gear"/></svg><span>손 인식 보정</span></button>
+    <button id="btn-cam-on" class="btn small"><svg class="icon"><use href="#i-camera"/></svg><span>카메라 켜기</span></button>
+  </aside>
+
+  <aside id="drawer" hidden aria-label="손 인식 보정">
+    <div class="drawer-head">
+      <div>
+        <div class="overline">CALIBRATION</div>
+        <h2>손 인식 보정</h2>
+      </div>
+      <button id="btn-drawer-close" class="btn square" aria-label="닫기"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="preview large" id="drawer-slot"></div>
+    <div class="drawer-status"><span class="track-status"><i></i><span class="track-label">카메라 꺼짐</span></span><span id="hand-side"></span></div>
+    <div class="field">
+      <div class="field-head"><span>핀치</span><span id="pinch-state"></span></div>
+      <div class="gauge" aria-hidden="true"><b></b><i class="tick down"></i><i class="tick up"></i></div>
+      <div class="gauge-labels"><span>붙임</span><span>밝은 선 집기 · 어두운 선 놓기</span><span>벌림</span></div>
+    </div>
+    <hr>
+    <div class="field">
+      <div class="field-head"><label for="tune-smooth">떨림 보정</label><output id="tune-smooth-value"></output></div>
+      <input id="tune-smooth" type="range" min="0" max="1" step="0.05">
+      <p>이 게임에서는 칼끝(검지)을 따로 읽습니다.</p>
+    </div>
+    <div class="field">
+      <div class="field-head"><label for="tune-pinch">핀치 감도</label><output id="tune-pinch-value"></output></div>
+      <input id="tune-pinch" type="range" min="0.6" max="1.6" step="0.05">
+      <p>이 게임에서는 핀치를 쓰지 않습니다.</p>
+    </div>
+    <div class="field">
+      <div class="field-head"><label for="tune-wilor">WiLoR 3D 보정</label><input id="tune-wilor" type="checkbox"></div>
+      <p id="engine-state"></p>
+    </div>
+    <div class="drawer-foot">
+      <span id="log-status">진단 로그 대기 중</span>
+      <button id="btn-cam" class="btn small">카메라 켜기</button>
+    </div>
+  </aside>
+
+  <div id="cursor" hidden></div>
+  <div id="toast" hidden></div>
+
+  <section id="s-pause" class="modal" hidden>
+    <div class="card">
+      <div class="overline">PAUSED</div>
+      <h2>일시정지</h2>
+      <p id="s-pause-why">P를 누르면 계속합니다</p>
+      <div class="stack"><button id="s-resume" class="btn primary tall">계속하기</button><a class="btn" href="./">게임 선택으로</a></div>
+    </div>
+  </section>
+
+  <section id="s-end" class="modal" hidden>
+    <div class="card">
+      <div class="overline">GAME OVER</div>
+      <h2>칼을 내려놓습니다</h2>
+      <div class="ornament"><i class="gem"></i></div>
+      <dl class="stats large">
+        <div><dt>점수</dt><dd id="s-end-score" class="gold">0</dd></div>
+        <div><dt>자른 수</dt><dd id="s-end-cuts">0</dd></div>
+        <div><dt>최고 콤보</dt><dd id="s-end-combo">—</dd></div>
+      </dl>
+      <p id="s-end-best"></p>
+      <div class="stack"><button id="s-again" class="btn primary tall">다시 하기</button><a class="btn" href="./">게임 선택으로</a></div>
+    </div>
+  </section>
+
+  <section id="modal-start" class="start">
+    <div class="start-copy">
+      <div class="overline">SLICE</div>
+      <h2>칼질 한판</h2>
+      <div class="ornament"><i class="gem"></i></div>
+      <p class="lead">도마 앞으로 과일과 야채가 날아오릅니다.<br>검지 끝이 칼끝입니다. 빠르게 그으면 그은 방향대로 잘립니다.</p>
+      <ol class="steps">
+        <li><b>01</b><div><strong>검지를 펴고 빠르게 긋기</strong><span>한 번에 여러 개를 베면 콤보 점수가 붙습니다.</span></div></li>
+        <li><b>02</b><div><strong>떨어뜨리지 않기</strong><span>자르지 못하고 떨어진 과일·야채는 목숨 하나를 잃습니다.</span></div></li>
+        <li><b>03</b><div><strong>돌은 피하기</strong><span>회색 돌을 베면 목숨 하나를 잃습니다. 목숨은 셋.</span></div></li>
+      </ol>
+      <div class="row">
+        <button id="btn-start-cam" class="btn primary"><svg class="icon"><use href="#i-camera"/></svg><span>카메라로 시작</span></button>
+        <button id="btn-start-mouse" class="btn"><svg class="icon"><use href="#i-mouse"/></svg><span>마우스로 시작</span></button>
+      </div>
+      <p class="fine">마우스·터치: 누른 채 끌어서 자르기, P로 일시정지. 영상은 기기 밖으로 전송되지 않습니다.</p>
+      <p class="fine legal"><a href="./">게임 목록</a> · <a href="guide.html">게임 방법</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="credits.html">저작권 표기</a></p>
+    </div>
+  </section>
+
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+    } }
+  </script>
+  <script defer src="app/i18n-apply.js"></script>
+  <script type="module" src="app/slice.js"></script>
+</body>
+</html>
