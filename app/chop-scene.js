@@ -212,7 +212,7 @@ export class ChopScene extends Stage {
     });
     this.feed.position.set(KNIFE_X - 0.3, BOARD_TOP, 0);
     this.vegTop = bb.max.y;
-    this.knifeTop = bb.max.y + 4;
+    this.knifeTop = bb.max.y + 2.5;
     this.grip.position.set(-reach, bb.max.y, 0);
     this.grip.scale.setScalar(0.9);
     this.tip = 0; // the cut end, in feed space
